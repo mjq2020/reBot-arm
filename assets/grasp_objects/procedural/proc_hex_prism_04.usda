@@ -1,0 +1,51 @@
+#usda 1.0
+(
+    defaultPrim = "Object"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Object" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.046174683
+
+    def Material "Material"
+    {
+        token outputs:surface.connect = </Object/Material/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.5, 0.65, 0.3)
+            float inputs:roughness = 0.65
+            token outputs:surface
+        }
+    }
+
+    def Material "ContactMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.75
+        float physics:restitution = 0
+        float physics:staticFriction = 0.9
+    }
+
+    def Mesh "Part00" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+    )
+    {
+        int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        int[] faceVertexIndices = [1, 0, 4, 1, 4, 2, 2, 4, 5, 2, 5, 3, 4, 0, 6, 4, 6, 5, 5, 6, 7, 5, 7, 3, 6, 0, 8, 6, 8, 7, 7, 8, 9, 7, 9, 3, 8, 0, 10, 8, 10, 9, 9, 10, 11, 9, 11, 3, 10, 0, 12, 10, 12, 11, 11, 12, 13, 11, 13, 3, 12, 0, 1, 12, 1, 13, 13, 1, 2, 13, 2, 3]
+        rel material:binding = </Object/Material>
+        rel material:binding:physics = </Object/ContactMaterial>
+        uniform token physics:approximation = "convexHull"
+        custom float physxCollision:contactOffset = 0.0005
+        custom float physxCollision:restOffset = 0
+        point3f[] points = [(0, 0, -0.019817038), (0.022424737, 0, -0.019817038), (0.022424737, 0, 0.019817038), (0, 0, 0.019817038), (0.0112123685, 0.019420393, -0.019817038), (0.0112123685, 0.019420393, 0.019817038), (-0.0112123685, 0.019420393, -0.019817038), (-0.0112123685, 0.019420393, 0.019817038), (-0.022424737, 2.7462384e-18, -0.019817038), (-0.022424737, 2.7462384e-18, 0.019817038), (-0.0112123685, -0.019420393, -0.019817038), (-0.0112123685, -0.019420393, 0.019817038), (0.0112123685, -0.019420393, -0.019817038), (0.0112123685, -0.019420393, 0.019817038)]
+        uniform token subdivisionScheme = "none"
+    }
+}
+

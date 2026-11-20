@@ -1,0 +1,29 @@
+# Local dependencies and environment variables
+/IsaacLab/
+/third-party/
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Simulation output, training data and checkpoints
+/logs/
+/runs/
+/outputs/
+*.etli
+events.out.tfevents.*
+*.pt
+*.pth
+*.ckpt
+/isaac-sim-assets-complete-*/
+
+# YCB originals and converted meshes are restored using the source manifest.
+/assets/ycb/Axis_Aligned/
+/assets/grasp_objects/*.usda
+
+*.log
+/isaac-sim-assets-complete-*.zip

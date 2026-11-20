@@ -1,0 +1,34 @@
+{
+  "model": "Seeed Studio reCamera 2002 HQ PoE 8GB",
+  "sensor": "GC2053",
+  "resolution": [1920, 1080],
+  "nominal_fps": 30,
+  "focal_length_mm": 2.9,
+  "horizontal_fov_deg": 84.0,
+  "nominal_vertical_fov_deg": 54.0,
+  "nominal_diagonal_fov_deg": 93.0,
+  "nominal_f_number": 2.8,
+  "focus_distance_m": 0.5,
+  "documented_focus_range_m": [0.39, 0.695],
+  "body_size_m": [0.04, 0.04, 0.0458],
+  "lens_protrusion_m": 0.0073,
+  "mass_kg": 0.075,
+  "mount": {
+    "parent_link": "end_link",
+    "body_center_in_link_m": [-0.10, 0.0, 0.075],
+    "forward_in_link": [1.0, 0.0, -0.5773502691896257],
+    "up_in_link": [0.0, 0.0, 1.0],
+    "bracket_mass_kg": 0.015
+  },
+  "sources": [
+    "https://www.seeedstudio.com/reCamera-2002-HQ-PoE-8GB-p-6558.html",
+    "https://wiki.seeedstudio.com/cn/reCamera_hq_poe_hardware_and_specs/"
+  ],
+  "assumptions": [
+    "Stock M12 lens. Pinhole intrinsics derived from nominal horizontal FOV, square pixels and centered principal point; not calibrated.",
+    "Simplified enclosure and bracket; mounting offset, optical center and payload inertias are estimates.",
+    "Distortion, depth of field, rolling shutter, exposure/noise, ISP and network latency are not simulated.",
+    "30 fps is the nominal simulated sampling rate; wall-clock performance depends on rendering load.",
+    "75 g camera mass excludes the estimated 15 g bracket and excludes cables."
+  ]
+}

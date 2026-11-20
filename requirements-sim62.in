@@ -1,0 +1,12 @@
+# Isaac Sim 6.2 standalone compatibility probe, official CUDA 12.8 option.
+isaacsim[all]==6.2.0.0
+# Reuse the completed physics cache; Kit fetches other extensions on demand.
+isaacsim-extscache-physics==6.2.0.0
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+# Match the Warp release used by the Sim 6.2 / Lab 3.0 stack.
+warp-lang==1.17.0
+# Avoid unrelated prereleases while allowing Sim's explicitly pinned RC packages.
+PyOpenGL==3.1.10
+protobuf<7

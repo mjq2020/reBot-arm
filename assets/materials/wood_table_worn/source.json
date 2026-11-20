@@ -1,0 +1,20 @@
+{
+  "source": "https://polyhaven.com/a/wood_table_worn",
+  "license": "CC0",
+  "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+  ],
+  "files": [
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_diff_1k.jpg",
+      "file": "wood_table_worn_diff_1k.jpg",
+      "bytes": 761543
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_rough_1k.jpg",
+      "file": "wood_table_worn_rough_1k.jpg",
+      "bytes": 655232
+    }
+  ]
+}

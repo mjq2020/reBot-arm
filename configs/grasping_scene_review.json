@@ -1,0 +1,77 @@
+{
+  "status": "accepted_for_C3_training_preview_service_stopped",
+  "robot_config": "configs/grasping_v2.json",
+  "description": "Episode-randomized count, geometry identities, colors and poses from a 72-mesh candidate library",
+  "seed": 20261117,
+  "random_layout_xy_min_m": [
+    -0.24,
+    -0.075
+  ],
+  "random_layout_xy_max_m": [
+    -0.04,
+    0.23
+  ],
+  "admission": {
+    "commanded_opening_m": 0.08,
+    "max_grasp_cross_section_m": 0.07,
+    "measure": "local grasp cross section, not total object length",
+    "excluded": [
+      "cones",
+      "oversized_grasp_cross_section",
+      "no_feasible_grasp",
+      "unreachable"
+    ],
+    "pending": [
+      "full-library mesh grasp coverage",
+      "continuous clear-table evaluation",
+      "held-out random-object evaluation"
+    ]
+  },
+  "notes": [
+    "Objects are uniformly scaled miniatures with estimated masses; not calibrated replicas of the user's physical objects.",
+    "12 textured YCB meshes plus 60 procedural geometries; all are grasp candidates pending physical task validation.",
+    "This is scene review, not a learned-policy demonstration or a successful-grasp claim.",
+    "C3 household RGB training launched after physical and randomized-scene diagnostics; review service stopped to release GPU 5."
+  ],
+  "appearance": {
+    "sampling": "independent_per_object_per_reset_or_color_button",
+    "saturation": [
+      0.15,
+      0.95
+    ],
+    "value": [
+      0.3,
+      0.95
+    ],
+    "roughness": [
+      0.25,
+      0.9
+    ],
+    "texture_contrast": 0.65,
+    "texture_floor": 0.35,
+    "reference_mode": "original_textures_and_reference_rgb"
+  },
+  "lighting": {
+    "intensity_multiplier": [
+      0.75,
+      1.25
+    ],
+    "color_temperature_kelvin": [
+      4200,
+      6500
+    ],
+    "sampling": "random_scene_only"
+  },
+  "object_library": {
+    "path": "assets/grasp_objects/library.json",
+    "preview_split": "all",
+    "count_range": [
+      1,
+      8
+    ],
+    "sampling": "new_without_replacement_ids_each_episode_family_balanced",
+    "initial_count": 6,
+    "max_large_objects": 2,
+    "training_integration": "grasping/household.py with configs/grasping_v3.json; independent grasp-attempt RL; continuous clear-table evaluation pending"
+  }
+}

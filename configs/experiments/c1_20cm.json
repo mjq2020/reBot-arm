@@ -1,0 +1,6 @@
+{
+  "extends": "../grasping_v1.json",
+  "implementation": {
+    "start_height_above_table_m": 0.20
+  }
+}

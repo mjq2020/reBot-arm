@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/Seeed-Studio/OSHW-reCamera-Series",
+  "commit": "f5fcf0abce794806ffbd7a274686f022bb0acd4b",
+  "resources": [
+    {
+      "file": "product.jpg",
+      "url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-reCamera-Series/f5fcf0abce794806ffbd7a274686f022bb0acd4b/hardware/recamera-2002/products/hq-poe/images/product.jpg",
+      "bytes": 499772
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-reCamera-Series/f5fcf0abce794806ffbd7a274686f022bb0acd4b/LICENSE",
+      "bytes": 11357
+    },
+    {
+      "file": "b3_poe.stl",
+      "url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-reCamera-Series/f5fcf0abce794806ffbd7a274686f022bb0acd4b/hardware/recamera-2002/base/b301-poe/3D_Printed_Case/b3_poe.stl",
+      "bytes": 44084
+    }
+  ]
+}

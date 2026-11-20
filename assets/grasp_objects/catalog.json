@@ -1,0 +1,388 @@
+{
+  "banana": {
+    "usd": "assets/grasp_objects/banana.usda",
+    "source_asset": "011_banana",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/011_banana.usd",
+    "bounds_m": [
+      [
+        -0.09858697670876282,
+        -0.03703314459994855,
+        -0.019324664637640154
+      ],
+      [
+        0.09858697670876282,
+        0.03703314459994855,
+        0.019324664637640154
+      ]
+    ],
+    "size_m": [
+      0.19717395341752564,
+      0.0740662891998971,
+      0.03864932927528031
+    ],
+    "mass_kg": 0.07,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 14,
+    "vertices_per_hull": [
+      223,
+      581,
+      661,
+      535,
+      519,
+      508,
+      485,
+      461,
+      479,
+      494,
+      534,
+      651,
+      604,
+      518
+    ]
+  },
+  "bottle": {
+    "usd": "assets/grasp_objects/bottle.usda",
+    "source_asset": "006_mustard_bottle",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/006_mustard_bottle.usd",
+    "bounds_m": [
+      [
+        -0.0480120791194123,
+        -0.0956504991132654,
+        -0.02912446910609745
+      ],
+      [
+        0.0480120791194123,
+        0.0956504991132654,
+        0.02912446910609745
+      ]
+    ],
+    "size_m": [
+      0.0960241582388246,
+      0.1913009982265308,
+      0.0582489382121949
+    ],
+    "mass_kg": 0.08,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 10,
+    "vertices_per_hull": [
+      191,
+      372,
+      692,
+      643,
+      601,
+      387,
+      310,
+      391,
+      535,
+      811
+    ]
+  },
+  "can": {
+    "usd": "assets/grasp_objects/can.usda",
+    "source_asset": "005_tomato_soup_can",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/005_tomato_soup_can.usd",
+    "bounds_m": [
+      [
+        -0.0338296894618193,
+        -0.03385712905547478,
+        -0.050927499586474134
+      ],
+      [
+        0.0338296894618193,
+        0.03385712905547478,
+        0.050927499586474134
+      ]
+    ],
+    "size_m": [
+      0.0676593789236386,
+      0.06771425811094955,
+      0.10185499917294827
+    ],
+    "mass_kg": 0.045,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 4,
+    "vertices_per_hull": [
+      385,
+      501,
+      437,
+      590
+    ]
+  },
+  "carton": {
+    "usd": "assets/grasp_objects/carton.usda",
+    "source_asset": "009_gelatin_box",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/009_gelatin_box.usd",
+    "bounds_m": [
+      [
+        -0.044591583208927865,
+        -0.03655760325735202,
+        -0.014991669915802697
+      ],
+      [
+        0.044591583208927865,
+        0.03655760325735202,
+        0.014991669915802697
+      ]
+    ],
+    "size_m": [
+      0.08918316641785573,
+      0.07311520651470405,
+      0.029983339831605393
+    ],
+    "mass_kg": 0.025,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 2,
+    "vertices_per_hull": [
+      349,
+      246
+    ]
+  },
+  "marker": {
+    "usd": "assets/grasp_objects/marker.usda",
+    "source_asset": "040_large_marker",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/040_large_marker.usd",
+    "bounds_m": [
+      [
+        -0.009417069939887446,
+        -0.060443218787538555,
+        -0.009737964948908273
+      ],
+      [
+        0.009417069939887446,
+        0.060443218787538555,
+        0.009737964948908273
+      ]
+    ],
+    "size_m": [
+      0.01883413987977489,
+      0.12088643757507711,
+      0.019475929897816546
+    ],
+    "mass_kg": 0.015,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 8,
+    "vertices_per_hull": [
+      286,
+      245,
+      375,
+      237,
+      262,
+      254,
+      231,
+      479
+    ]
+  },
+  "cracker_box": {
+    "usd": "assets/grasp_objects/cracker_box.usda",
+    "source_asset": "003_cracker_box",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/003_cracker_box.usd",
+    "bounds_m": [
+      [
+        -0.08201800163049988,
+        -0.10671850442770481,
+        -0.035899998339265604
+      ],
+      [
+        0.08201800163049988,
+        0.10671850442770481,
+        0.035899998339265604
+      ]
+    ],
+    "size_m": [
+      0.16403600326099976,
+      0.21343700885540962,
+      0.07179999667853121
+    ],
+    "mass_kg": 0.025,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 2,
+    "vertices_per_hull": [
+      256,
+      386
+    ]
+  },
+  "sugar_box": {
+    "usd": "assets/grasp_objects/sugar_box.usda",
+    "source_asset": "004_sugar_box",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/004_sugar_box.usd",
+    "bounds_m": [
+      [
+        -0.046338664449632194,
+        -0.08812672894909834,
+        -0.02256706902607375
+      ],
+      [
+        0.046338664449632194,
+        0.08812672894909834,
+        0.02256706902607375
+      ]
+    ],
+    "size_m": [
+      0.09267732889926439,
+      0.17625345789819669,
+      0.0451341380521475
+    ],
+    "mass_kg": 0.03,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 2,
+    "vertices_per_hull": [
+      444,
+      875
+    ]
+  },
+  "tuna_can": {
+    "usd": "assets/grasp_objects/tuna_can.usda",
+    "source_asset": "007_tuna_fish_can",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/007_tuna_fish_can.usd",
+    "bounds_m": [
+      [
+        -0.042779499528270204,
+        -0.04276999854810537,
+        -0.016768999917007976
+      ],
+      [
+        0.042779499528270204,
+        0.04276999854810537,
+        0.016768999917007976
+      ]
+    ],
+    "size_m": [
+      0.08555899905654041,
+      0.08553999709621074,
+      0.03353799983401595
+    ],
+    "mass_kg": 0.04,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 3,
+    "vertices_per_hull": [
+      389,
+      496,
+      683
+    ]
+  },
+  "pudding_box": {
+    "usd": "assets/grasp_objects/pudding_box.usda",
+    "source_asset": "008_pudding_box",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/008_pudding_box.usd",
+    "bounds_m": [
+      [
+        -0.056827169578660186,
+        -0.04490847964044331,
+        -0.019235685037768957
+      ],
+      [
+        0.056827169578660186,
+        0.04490847964044331,
+        0.019235685037768957
+      ]
+    ],
+    "size_m": [
+      0.11365433915732037,
+      0.08981695928088662,
+      0.038471370075537914
+    ],
+    "mass_kg": 0.025,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 2,
+    "vertices_per_hull": [
+      433,
+      360
+    ]
+  },
+  "meat_can": {
+    "usd": "assets/grasp_objects/meat_can.usda",
+    "source_asset": "010_potted_meat_can",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/010_potted_meat_can.usd",
+    "bounds_m": [
+      [
+        -0.05082339888460785,
+        -0.041771499176960436,
+        -0.028800464224804978
+      ],
+      [
+        0.05082339888460785,
+        0.041771499176960436,
+        0.028800464224804978
+      ]
+    ],
+    "size_m": [
+      0.1016467977692157,
+      0.08354299835392087,
+      0.057600928449609956
+    ],
+    "mass_kg": 0.04,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 3,
+    "vertices_per_hull": [
+      233,
+      97,
+      241
+    ]
+  },
+  "cleanser": {
+    "usd": "assets/grasp_objects/cleanser.usda",
+    "source_asset": "021_bleach_cleanser",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/021_bleach_cleanser.usd",
+    "bounds_m": [
+      [
+        -0.05121649866067246,
+        -0.12529000002242618,
+        -0.03384949966111406
+      ],
+      [
+        0.05121649866067246,
+        0.12529000002242618,
+        0.03384949966111406
+      ]
+    ],
+    "size_m": [
+      0.10243299732134492,
+      0.25058000004485237,
+      0.06769899932222812
+    ],
+    "mass_kg": 0.06,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 10,
+    "vertices_per_hull": [
+      187,
+      619,
+      422,
+      458,
+      604,
+      646,
+      671,
+      622,
+      747,
+      1029
+    ]
+  },
+  "wood_block": {
+    "usd": "assets/grasp_objects/wood_block.usda",
+    "source_asset": "036_wood_block",
+    "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Props/YCB/Axis_Aligned/036_wood_block.usd",
+    "bounds_m": [
+      [
+        -0.044847904633404934,
+        -0.10304619081960187,
+        -0.04539020436875063
+      ],
+      [
+        0.044847904633404934,
+        0.10304619081960187,
+        0.04539020436875063
+      ]
+    ],
+    "size_m": [
+      0.08969580926680987,
+      0.20609238163920374,
+      0.09078040873750126
+    ],
+    "mass_kg": 0.035,
+    "collision": "sliced convex pieces; approximate; physical grasp validation pending",
+    "hulls": 2,
+    "vertices_per_hull": [
+      355,
+      359
+    ]
+  }
+}

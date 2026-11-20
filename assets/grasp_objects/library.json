@@ -1,0 +1,1307 @@
+{
+  "version": 1,
+  "seed": 20261118,
+  "geometry_count": 72,
+  "household_count": 12,
+  "procedural_count": 60,
+  "counting_rule": "distinct meshes; colors, lighting and episode copies do not count as additional objects",
+  "split_note": "YCB source identities are disjoint; procedural holdouts are new dimensions within known families",
+  "objects": [
+    {
+      "id": "banana",
+      "name": "banana",
+      "kind": "banana",
+      "usd": "assets/grasp_objects/banana.usda",
+      "scale": 0.8,
+      "size_m": [
+        0.15773916273402053,
+        0.05925303135991769,
+        0.03091946342022425
+      ],
+      "mass_kg": 0.07,
+      "family": "fruit",
+      "source": "YCB",
+      "source_identity": "011_banana",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "bottle",
+      "name": "bottle",
+      "kind": "bottle",
+      "usd": "assets/grasp_objects/bottle.usda",
+      "scale": 0.62,
+      "size_m": [
+        0.05953497810807125,
+        0.11860661890044909,
+        0.03611434169156084
+      ],
+      "mass_kg": 0.08,
+      "family": "bottle",
+      "source": "YCB",
+      "source_identity": "006_mustard_bottle",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "can",
+      "name": "can",
+      "kind": "can",
+      "usd": "assets/grasp_objects/can.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.0338296894618193,
+        0.03385712905547478,
+        0.050927499586474134
+      ],
+      "mass_kg": 0.045,
+      "family": "can",
+      "source": "YCB",
+      "source_identity": "005_tomato_soup_can",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "carton",
+      "name": "carton",
+      "kind": "carton",
+      "usd": "assets/grasp_objects/carton.usda",
+      "scale": 0.55,
+      "size_m": [
+        0.049050741529820654,
+        0.040213363583087226,
+        0.01649083690738297
+      ],
+      "mass_kg": 0.025,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "009_gelatin_box",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "marker",
+      "name": "marker",
+      "kind": "marker",
+      "usd": "assets/grasp_objects/marker.usda",
+      "scale": 0.8,
+      "size_m": [
+        0.015067311903819915,
+        0.0967091500600617,
+        0.015580743918253238
+      ],
+      "mass_kg": 0.015,
+      "family": "pen",
+      "source": "YCB",
+      "source_identity": "040_large_marker",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "cracker_box",
+      "name": "cracker_box",
+      "kind": "cracker_box",
+      "usd": "assets/grasp_objects/cracker_box.usda",
+      "scale": 0.32,
+      "size_m": [
+        0.05249152104351992,
+        0.06829984283373108,
+        0.022975998937129986
+      ],
+      "mass_kg": 0.025,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "003_cracker_box",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "sugar_box",
+      "name": "sugar_box",
+      "kind": "sugar_box",
+      "usd": "assets/grasp_objects/sugar_box.usda",
+      "scale": 0.4,
+      "size_m": [
+        0.037070931559705755,
+        0.07050138315927867,
+        0.018053655220859
+      ],
+      "mass_kg": 0.03,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "004_sugar_box",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "tuna_can",
+      "name": "tuna_can",
+      "kind": "tuna_can",
+      "usd": "assets/grasp_objects/tuna_can.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.042779499528270204,
+        0.04276999854810537,
+        0.016768999917007976
+      ],
+      "mass_kg": 0.04,
+      "family": "can",
+      "source": "YCB",
+      "source_identity": "007_tuna_fish_can",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "pudding_box",
+      "name": "pudding_box",
+      "kind": "pudding_box",
+      "usd": "assets/grasp_objects/pudding_box.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.056827169578660186,
+        0.04490847964044331,
+        0.019235685037768957
+      ],
+      "mass_kg": 0.025,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "008_pudding_box",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "meat_can",
+      "name": "meat_can",
+      "kind": "meat_can",
+      "usd": "assets/grasp_objects/meat_can.usda",
+      "scale": 0.45,
+      "size_m": [
+        0.04574105899614707,
+        0.037594349259264394,
+        0.025920417802324482
+      ],
+      "mass_kg": 0.04,
+      "family": "can",
+      "source": "YCB",
+      "source_identity": "010_potted_meat_can",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "cleanser",
+      "name": "cleanser",
+      "kind": "cleanser",
+      "usd": "assets/grasp_objects/cleanser.usda",
+      "scale": 0.45,
+      "size_m": [
+        0.046094848794605216,
+        0.11276100002018356,
+        0.030464549695002653
+      ],
+      "mass_kg": 0.06,
+      "family": "bottle",
+      "source": "YCB",
+      "source_identity": "021_bleach_cleanser",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "wood_block",
+      "name": "wood_block",
+      "kind": "wood_block",
+      "usd": "assets/grasp_objects/wood_block.usda",
+      "scale": 0.3,
+      "size_m": [
+        0.02690874278004296,
+        0.06182771449176112,
+        0.027234122621250377
+      ],
+      "mass_kg": 0.035,
+      "family": "wood",
+      "source": "YCB",
+      "source_identity": "036_wood_block",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cuboid_00",
+      "name": "proc_cuboid_00",
+      "kind": "proc_cuboid_00",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03471164321020422,
+        0.03958424202961869,
+        0.03545070105060253
+      ],
+      "mass_kg": 0.022517206684972986,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cuboid_01",
+      "name": "proc_cuboid_01",
+      "kind": "proc_cuboid_01",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03228051760065588,
+        0.04223652693401213,
+        0.028597852617980517
+      ],
+      "mass_kg": 0.022320709917594522,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cuboid_02",
+      "name": "proc_cuboid_02",
+      "kind": "proc_cuboid_02",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04511059291426646,
+        0.05153904101804045,
+        0.03926089721098697
+      ],
+      "mass_kg": 0.054976598822856035,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cuboid_03",
+      "name": "proc_cuboid_03",
+      "kind": "proc_cuboid_03",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.02839631439668996,
+        0.041771269331251665,
+        0.04372198776535351
+      ],
+      "mass_kg": 0.054362163717696116,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cuboid_04",
+      "name": "proc_cuboid_04",
+      "kind": "proc_cuboid_04",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.02732652860917596,
+        0.05188418599395736,
+        0.032780257865041657
+      ],
+      "mass_kg": 0.022863891545050502,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cuboid_05",
+      "name": "proc_cuboid_05",
+      "kind": "proc_cuboid_05",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04390603624782116,
+        0.05161529603858567,
+        0.02656380259598293
+      ],
+      "mass_kg": 0.04987706403443782,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_ellipsoid_00",
+      "name": "proc_ellipsoid_00",
+      "kind": "proc_ellipsoid_00",
+      "usd": "assets/grasp_objects/procedural/proc_ellipsoid_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.035070230078486475,
+        0.05113585726022276,
+        0.03084501724624586
+      ],
+      "mass_kg": 0.051657722400468925,
+      "family": "ellipsoid",
+      "source": "procedural",
+      "source_identity": "proc_ellipsoid_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_ellipsoid_01",
+      "name": "proc_ellipsoid_01",
+      "kind": "proc_ellipsoid_01",
+      "usd": "assets/grasp_objects/procedural/proc_ellipsoid_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.037687110764775794,
+        0.04443784221744515,
+        0.026362352449255354
+      ],
+      "mass_kg": 0.04494011156818709,
+      "family": "ellipsoid",
+      "source": "procedural",
+      "source_identity": "proc_ellipsoid_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_ellipsoid_02",
+      "name": "proc_ellipsoid_02",
+      "kind": "proc_ellipsoid_02",
+      "usd": "assets/grasp_objects/procedural/proc_ellipsoid_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03568232675939853,
+        0.04822162827513194,
+        0.03573735393382878
+      ],
+      "mass_kg": 0.021695402946262654,
+      "family": "ellipsoid",
+      "source": "procedural",
+      "source_identity": "proc_ellipsoid_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_ellipsoid_03",
+      "name": "proc_ellipsoid_03",
+      "kind": "proc_ellipsoid_03",
+      "usd": "assets/grasp_objects/procedural/proc_ellipsoid_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.028219387605908492,
+        0.03668839853741699,
+        0.041238694075409824
+      ],
+      "mass_kg": 0.04714728236788522,
+      "family": "ellipsoid",
+      "source": "procedural",
+      "source_identity": "proc_ellipsoid_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_ellipsoid_04",
+      "name": "proc_ellipsoid_04",
+      "kind": "proc_ellipsoid_04",
+      "usd": "assets/grasp_objects/procedural/proc_ellipsoid_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.0413950542789049,
+        0.051609249637700104,
+        0.04115297169548303
+      ],
+      "mass_kg": 0.027678147693448767,
+      "family": "ellipsoid",
+      "source": "procedural",
+      "source_identity": "proc_ellipsoid_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_ellipsoid_05",
+      "name": "proc_ellipsoid_05",
+      "kind": "proc_ellipsoid_05",
+      "usd": "assets/grasp_objects/procedural/proc_ellipsoid_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.02686128218531237,
+        0.04590034767853734,
+        0.026973985104745808
+      ],
+      "mass_kg": 0.06160389194679655,
+      "family": "ellipsoid",
+      "source": "procedural",
+      "source_identity": "proc_ellipsoid_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cylinder_00",
+      "name": "proc_cylinder_00",
+      "kind": "proc_cylinder_00",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03448443802092916,
+        0.03448443802092916,
+        0.03717304890403121
+      ],
+      "mass_kg": 0.05408939280406154,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cylinder_01",
+      "name": "proc_cylinder_01",
+      "kind": "proc_cylinder_01",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.025448796393556457,
+        0.025448796393556457,
+        0.04553720780278375
+      ],
+      "mass_kg": 0.03852587885944507,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cylinder_02",
+      "name": "proc_cylinder_02",
+      "kind": "proc_cylinder_02",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.031185288662645874,
+        0.031185288662645874,
+        0.048261775840513166
+      ],
+      "mass_kg": 0.05219478960075938,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cylinder_03",
+      "name": "proc_cylinder_03",
+      "kind": "proc_cylinder_03",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04158409479850243,
+        0.04158409479850243,
+        0.04271993107900729
+      ],
+      "mass_kg": 0.06912544440507583,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cylinder_04",
+      "name": "proc_cylinder_04",
+      "kind": "proc_cylinder_04",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.049224676882504474,
+        0.049224676882504474,
+        0.03182677432627078
+      ],
+      "mass_kg": 0.06493844720739902,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_cylinder_05",
+      "name": "proc_cylinder_05",
+      "kind": "proc_cylinder_05",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.0309065957852932,
+        0.0309065957852932,
+        0.04401946615694234
+      ],
+      "mass_kg": 0.03453060516277423,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_hex_prism_00",
+      "name": "proc_hex_prism_00",
+      "kind": "proc_hex_prism_00",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03878816567944962,
+        0.03359153684460307,
+        0.03178053635926073
+      ],
+      "mass_kg": 0.03526812466690582,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_hex_prism_01",
+      "name": "proc_hex_prism_01",
+      "kind": "proc_hex_prism_01",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.0502933763924661,
+        0.04355534159796822,
+        0.0327705725940684
+      ],
+      "mass_kg": 0.03461343539707808,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_hex_prism_02",
+      "name": "proc_hex_prism_02",
+      "kind": "proc_hex_prism_02",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04888424842022336,
+        0.04233500097682276,
+        0.025883219745501312
+      ],
+      "mass_kg": 0.035643904574872896,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_hex_prism_03",
+      "name": "proc_hex_prism_03",
+      "kind": "proc_hex_prism_03",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04832100969476259,
+        0.04184722193217856,
+        0.05148985765865386
+      ],
+      "mass_kg": 0.04250879157161644,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_hex_prism_04",
+      "name": "proc_hex_prism_04",
+      "kind": "proc_hex_prism_04",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04484947528568783,
+        0.038840784943808014,
+        0.03963407580748411
+      ],
+      "mass_kg": 0.046174682163992245,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_hex_prism_05",
+      "name": "proc_hex_prism_05",
+      "kind": "proc_hex_prism_05",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04113151796845532,
+        0.035620939456898426,
+        0.028727757110964973
+      ],
+      "mass_kg": 0.026594538219058172,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_capsule_00",
+      "name": "proc_capsule_00",
+      "kind": "proc_capsule_00",
+      "usd": "assets/grasp_objects/procedural/proc_capsule_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.07882302856833373,
+        0.032304148870868084,
+        0.032304148870868084
+      ],
+      "mass_kg": 0.057781531243007445,
+      "family": "capsule",
+      "source": "procedural",
+      "source_identity": "proc_capsule_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_capsule_01",
+      "name": "proc_capsule_01",
+      "kind": "proc_capsule_01",
+      "usd": "assets/grasp_objects/procedural/proc_capsule_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.06067556974654892,
+        0.026342858919690456,
+        0.026342858919690456
+      ],
+      "mass_kg": 0.04792513269793129,
+      "family": "capsule",
+      "source": "procedural",
+      "source_identity": "proc_capsule_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_capsule_02",
+      "name": "proc_capsule_02",
+      "kind": "proc_capsule_02",
+      "usd": "assets/grasp_objects/procedural/proc_capsule_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.06836727586756533,
+        0.030605923723756173,
+        0.030605923723756173
+      ],
+      "mass_kg": 0.045736526991522045,
+      "family": "capsule",
+      "source": "procedural",
+      "source_identity": "proc_capsule_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_capsule_03",
+      "name": "proc_capsule_03",
+      "kind": "proc_capsule_03",
+      "usd": "assets/grasp_objects/procedural/proc_capsule_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.06081549699131383,
+        0.02544192532254548,
+        0.02544192532254548
+      ],
+      "mass_kg": 0.04874320093289554,
+      "family": "capsule",
+      "source": "procedural",
+      "source_identity": "proc_capsule_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_capsule_04",
+      "name": "proc_capsule_04",
+      "kind": "proc_capsule_04",
+      "usd": "assets/grasp_objects/procedural/proc_capsule_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.06335014899979116,
+        0.020069177011777677,
+        0.020069177011777677
+      ],
+      "mass_kg": 0.044515918304506505,
+      "family": "capsule",
+      "source": "procedural",
+      "source_identity": "proc_capsule_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_capsule_05",
+      "name": "proc_capsule_05",
+      "kind": "proc_capsule_05",
+      "usd": "assets/grasp_objects/procedural/proc_capsule_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.07944829503210016,
+        0.029645244925833543,
+        0.029645244925833543
+      ],
+      "mass_kg": 0.05612291314104466,
+      "family": "capsule",
+      "source": "procedural",
+      "source_identity": "proc_capsule_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_rounded_box_00",
+      "name": "proc_rounded_box_00",
+      "kind": "proc_rounded_box_00",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.025176976969055357,
+        0.038440502230187024,
+        0.04784459196128657
+      ],
+      "mass_kg": 0.05401165122454554,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_rounded_box_01",
+      "name": "proc_rounded_box_01",
+      "kind": "proc_rounded_box_01",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.031628181062631,
+        0.049328037697224186,
+        0.026803721913459526
+      ],
+      "mass_kg": 0.04586741368120653,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_rounded_box_02",
+      "name": "proc_rounded_box_02",
+      "kind": "proc_rounded_box_02",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.030924907806293908,
+        0.04704438331634242,
+        0.035496508838538374
+      ],
+      "mass_kg": 0.059136866580268524,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_rounded_box_03",
+      "name": "proc_rounded_box_03",
+      "kind": "proc_rounded_box_03",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.036792778430329826,
+        0.04849005762571455,
+        0.04440742111640876
+      ],
+      "mass_kg": 0.020731921196667617,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_rounded_box_04",
+      "name": "proc_rounded_box_04",
+      "kind": "proc_rounded_box_04",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.032280121715425644,
+        0.03764670897008508,
+        0.03772190974076141
+      ],
+      "mass_kg": 0.02938115707357678,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_rounded_box_05",
+      "name": "proc_rounded_box_05",
+      "kind": "proc_rounded_box_05",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03792377436039829,
+        0.027768676017071045,
+        0.042382059214379146
+      ],
+      "mass_kg": 0.058912072997965095,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_l_block_00",
+      "name": "proc_l_block_00",
+      "kind": "proc_l_block_00",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04654269336301724,
+        0.03199995298249826,
+        0.02011163432492367
+      ],
+      "mass_kg": 0.0472448411202528,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_l_block_01",
+      "name": "proc_l_block_01",
+      "kind": "proc_l_block_01",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03992473750934022,
+        0.027479576291672744,
+        0.026543336259536882
+      ],
+      "mass_kg": 0.02145035726067546,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_l_block_02",
+      "name": "proc_l_block_02",
+      "kind": "proc_l_block_02",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.028486293239318068,
+        0.04376140433374898,
+        0.020637586761227282
+      ],
+      "mass_kg": 0.02010199364895127,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_l_block_03",
+      "name": "proc_l_block_03",
+      "kind": "proc_l_block_03",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04377620764636726,
+        0.050840535464884096,
+        0.029072671242141006
+      ],
+      "mass_kg": 0.04865662492711474,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_l_block_04",
+      "name": "proc_l_block_04",
+      "kind": "proc_l_block_04",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.038305715261682784,
+        0.02981023890873119,
+        0.023790305249802104
+      ],
+      "mass_kg": 0.03587725730164321,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_l_block_05",
+      "name": "proc_l_block_05",
+      "kind": "proc_l_block_05",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.030339107012476538,
+        0.0342370450764068,
+        0.029337996272099598
+      ],
+      "mass_kg": 0.058542752402262685,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_t_block_00",
+      "name": "proc_t_block_00",
+      "kind": "proc_t_block_00",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.035811363091945936,
+        0.051808822554007934,
+        0.022563264914599233
+      ],
+      "mass_kg": 0.04651711542899046,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_t_block_01",
+      "name": "proc_t_block_01",
+      "kind": "proc_t_block_01",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04847513716981229,
+        0.03268940551198248,
+        0.02483241887942517
+      ],
+      "mass_kg": 0.028992261664771063,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_t_block_02",
+      "name": "proc_t_block_02",
+      "kind": "proc_t_block_02",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04848588898954133,
+        0.03908620162333349,
+        0.015396951530058245
+      ],
+      "mass_kg": 0.02530258978584305,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_t_block_03",
+      "name": "proc_t_block_03",
+      "kind": "proc_t_block_03",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.05018790701137245,
+        0.04180637144841385,
+        0.030265949326127764
+      ],
+      "mass_kg": 0.0614024808468792,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_t_block_04",
+      "name": "proc_t_block_04",
+      "kind": "proc_t_block_04",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04725158738886222,
+        0.04182808574336842,
+        0.02008836394089334
+      ],
+      "mass_kg": 0.05135206943015658,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_t_block_05",
+      "name": "proc_t_block_05",
+      "kind": "proc_t_block_05",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03795526265950078,
+        0.05352915121570724,
+        0.03114387481862934
+      ],
+      "mass_kg": 0.030414655680253616,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_dumbbell_00",
+      "name": "proc_dumbbell_00",
+      "kind": "proc_dumbbell_00",
+      "usd": "assets/grasp_objects/procedural/proc_dumbbell_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.08252204551243766,
+        0.03461152184579372,
+        0.03461152184579372
+      ],
+      "mass_kg": 0.06923385871611884,
+      "family": "dumbbell",
+      "source": "procedural",
+      "source_identity": "proc_dumbbell_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_dumbbell_01",
+      "name": "proc_dumbbell_01",
+      "kind": "proc_dumbbell_01",
+      "usd": "assets/grasp_objects/procedural/proc_dumbbell_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.07782593834690657,
+        0.030408065148872197,
+        0.030408065148872197
+      ],
+      "mass_kg": 0.06625358554702615,
+      "family": "dumbbell",
+      "source": "procedural",
+      "source_identity": "proc_dumbbell_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_dumbbell_02",
+      "name": "proc_dumbbell_02",
+      "kind": "proc_dumbbell_02",
+      "usd": "assets/grasp_objects/procedural/proc_dumbbell_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.08311862244090179,
+        0.033438478856924574,
+        0.033438478856924574
+      ],
+      "mass_kg": 0.05149659093730337,
+      "family": "dumbbell",
+      "source": "procedural",
+      "source_identity": "proc_dumbbell_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_dumbbell_03",
+      "name": "proc_dumbbell_03",
+      "kind": "proc_dumbbell_03",
+      "usd": "assets/grasp_objects/procedural/proc_dumbbell_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.08041301023434512,
+        0.03118075946293711,
+        0.03118075946293711
+      ],
+      "mass_kg": 0.052732609210537726,
+      "family": "dumbbell",
+      "source": "procedural",
+      "source_identity": "proc_dumbbell_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_dumbbell_04",
+      "name": "proc_dumbbell_04",
+      "kind": "proc_dumbbell_04",
+      "usd": "assets/grasp_objects/procedural/proc_dumbbell_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.08403261045617819,
+        0.030403181148212013,
+        0.030403181148212013
+      ],
+      "mass_kg": 0.037027735312808244,
+      "family": "dumbbell",
+      "source": "procedural",
+      "source_identity": "proc_dumbbell_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_dumbbell_05",
+      "name": "proc_dumbbell_05",
+      "kind": "proc_dumbbell_05",
+      "usd": "assets/grasp_objects/procedural/proc_dumbbell_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.09171655283058584,
+        0.03596169288525762,
+        0.03596169288525762
+      ],
+      "mass_kg": 0.06559574012683383,
+      "family": "dumbbell",
+      "source": "procedural",
+      "source_identity": "proc_dumbbell_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_curved_bar_00",
+      "name": "proc_curved_bar_00",
+      "kind": "proc_curved_bar_00",
+      "usd": "assets/grasp_objects/procedural/proc_curved_bar_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03428092395992848,
+        0.08308483205883514,
+        0.01942488417232555
+      ],
+      "mass_kg": 0.035032453470806225,
+      "family": "curved_bar",
+      "source": "procedural",
+      "source_identity": "proc_curved_bar_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_curved_bar_01",
+      "name": "proc_curved_bar_01",
+      "kind": "proc_curved_bar_01",
+      "usd": "assets/grasp_objects/procedural/proc_curved_bar_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04504158486058679,
+        0.11191366438640521,
+        0.02366457475453982
+      ],
+      "mass_kg": 0.06283811379168289,
+      "family": "curved_bar",
+      "source": "procedural",
+      "source_identity": "proc_curved_bar_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_curved_bar_02",
+      "name": "proc_curved_bar_02",
+      "kind": "proc_curved_bar_02",
+      "usd": "assets/grasp_objects/procedural/proc_curved_bar_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04356208841283654,
+        0.10678196875875484,
+        0.023871009992821053
+      ],
+      "mass_kg": 0.04842568961926275,
+      "family": "curved_bar",
+      "source": "procedural",
+      "source_identity": "proc_curved_bar_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_curved_bar_03",
+      "name": "proc_curved_bar_03",
+      "kind": "proc_curved_bar_03",
+      "usd": "assets/grasp_objects/procedural/proc_curved_bar_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03789834012580724,
+        0.09507022500812415,
+        0.019299800906179214
+      ],
+      "mass_kg": 0.03203105500980008,
+      "family": "curved_bar",
+      "source": "procedural",
+      "source_identity": "proc_curved_bar_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_curved_bar_04",
+      "name": "proc_curved_bar_04",
+      "kind": "proc_curved_bar_04",
+      "usd": "assets/grasp_objects/procedural/proc_curved_bar_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04268581805392346,
+        0.10822175689550871,
+        0.02096613249715585
+      ],
+      "mass_kg": 0.057995444219784836,
+      "family": "curved_bar",
+      "source": "procedural",
+      "source_identity": "proc_curved_bar_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending"
+    },
+    {
+      "id": "proc_curved_bar_05",
+      "name": "proc_curved_bar_05",
+      "kind": "proc_curved_bar_05",
+      "usd": "assets/grasp_objects/procedural/proc_curved_bar_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.041865770823790685,
+        0.10683038517962756,
+        0.02009857965613547
+      ],
+      "mass_kg": 0.064530647995113,
+      "family": "curved_bar",
+      "source": "procedural",
+      "source_identity": "proc_curved_bar_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending"
+    }
+  ]
+}
