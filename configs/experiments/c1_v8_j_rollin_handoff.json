@@ -1,0 +1,9 @@
+{
+  "extends": "c1_v8_i_guided_handoff.json",
+  "implementation": {"stage": "C1_V8_J_rollin_mesh_handoff"},
+  "handoff_rollin": {
+    "lane_fractions": [0.3125, 0.15625, 0.25, 0.28125],
+    "far_distance_m": 0.050,
+    "near_distance_m": 0.018
+  }
+}

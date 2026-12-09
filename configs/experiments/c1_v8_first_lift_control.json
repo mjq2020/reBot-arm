@@ -1,0 +1,4 @@
+{
+  "extends": "c1_v8_recamera_single_objects.json",
+  "reward": {"first_lift": {"height_m": 0.01, "weight": 0.0}}
+}

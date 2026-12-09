@@ -41,7 +41,14 @@ def configure_household(cfg, spec, seed):
                              PhysxRigidBodyCfg(linear_damping=.1, angular_damping=1.)],
                 mass_props=sim.MassCfg(mass=item["mass_kg"]), activate_contact_sensors=True),
             init_state=RigidObjectCfg.InitialStateCfg(pos=(3 + .2 * (i % 10), 3 + .2 * (i // 10), 10.)))
+        if spec["implementation"].get("visibility_control"):
+            objects[item["id"]].spawn.semantic_tags = [("class", "grasp_target")]
     cfg.scene.object = RigidObjectCollectionCfg(rigid_objects=objects)
+    if spec["implementation"].get("visibility_control"):
+        # Temporal antialiasing can leave the previous identity superimposed
+        # on the first wrist image after a tabletop reset.
+        cfg.scene.camera.renderer_cfg.antialiasing_mode = "FXAA"
+        cfg.num_rerenders_on_reset = settings.get("reset_render_frames", cfg.num_rerenders_on_reset)
     filters = [v.prim_path for v in objects.values()]
     cfg.scene.left_contact.filter_prim_paths_expr = filters
     cfg.scene.right_contact.filter_prim_paths_expr = filters
@@ -131,6 +138,8 @@ class HouseholdGraspEnv(GraspEnv):
         self.gravity_enabled = torch.zeros_like(self.active)
         self.object = SimpleNamespace(data=TargetData(self))
         geometry = [geometry_points(x) for x in self.items]
+        self.spawn_sizes = np.stack([2 * np.max(np.abs(v), axis=0) for v, _ in geometry])
+        self.spawn_bottoms = np.array([v[:, 2].min() for v, _ in geometry])
         vcount, rcount = max(len(v) for v, _ in geometry), max(len(r) for _, r in geometry)
         vertices = np.zeros((len(self.items), vcount, 3), np.float32)
         refs = np.zeros((len(self.items), rcount, 3), np.float32)
@@ -153,6 +162,7 @@ class HouseholdGraspEnv(GraspEnv):
         self.count_max = 1
         self.episodes_since_promotion = 0
         self.fixed_ids = None
+        self.fixed_validation_layout = True
         self.fixed_count = None
         self.approach = None
         if "approach" in spec["reward"]:
@@ -174,6 +184,15 @@ class HouseholdGraspEnv(GraspEnv):
         return pose[:, :, None, :3] + quat_apply(rotations.reshape(-1, 4), refs.reshape(-1, 3)).reshape_as(refs)
 
     def select_target(self):
+        if self.visibility is not None:
+            # A camera-gated episode owns exactly one object. For concave shapes
+            # target a point inside a collision component rather than an empty gap.
+            pose = self.object.data.root_link_pose_w.torch
+            local_tcp = quat_apply_inverse(pose[:, 3:7], self.tcp_pose()[0] - pose[:, :3])
+            nearest = (self.refs[self.target] - local_tcp[:, None]).square().sum(-1).argmin(-1)
+            self.reference_index = torch.where(self.was_grasped, self.reference_index, nearest)
+            self.initial_object_z = self.initial_z[self.rows, self.target]
+            return
         refs = self._world_refs()
         distance = (refs - self.tcp_pose()[0][:, None, None]).norm(dim=-1)
         best_distance, best_ref = distance.min(-1)
@@ -286,6 +305,9 @@ class HouseholdGraspEnv(GraspEnv):
             dot = (self.orientation_history * self.orientation_history[:, self.hold_cursor, None]).sum(-1)
             self.success &= dot.abs().amin(-1) >= np.cos(np.deg2rad(self.pad_settings["max_relative_rotation_deg"]) / 2)
             self.extras["log"]["Grasp/inner_pad_coverage"] = self.pad_history.float().mean()
+        if self.visibility is not None:
+            self.extras["log"]["Scene/active_objects"] = self.active.sum(-1).float().mean()
+            return terminated, timeout
         positions = self.pool.data.body_link_pose_w.torch[:, :, :3] - self.scene.env_origins[:, None]
         fallen = self.active & ((positions[:, :, 2] < .735) | (positions[:, :, 0].abs() > .6)
                                 | (positions[:, :, 1].abs() > .35))
@@ -296,6 +318,26 @@ class HouseholdGraspEnv(GraspEnv):
         if self.validation_mode:
             return terminated, timeout
         return self.unsafe | self.lost | self.success, timeout & ~self.unsafe
+
+    def _camera_object_layout(self, ids):
+        from grasping.visible_spawn import InstalledCameraSpawns
+
+        if self.count_max != 1 or self.fixed_count not in (None, 1):
+            raise ValueError("Camera-gated mesh placement expects exactly one object")
+        selected = []
+        for lane in ids.tolist():
+            item = self.samplers[lane].sample(1)[0]
+            if self.fixed_ids:
+                item = self.items[self.id_index[self.fixed_ids[lane % len(self.fixed_ids)]]]
+            selected.append(self.id_index[item["id"]])
+        if self.visible_spawn is None:
+            self.visible_spawn = InstalledCameraSpawns(self)
+            self.camera.reset(ids)
+        heights = self.spec["scripted_cycle"]["table_top_world_z_m"] + .001 - self.spawn_bottoms[selected]
+        rng = np.random.default_rng(torch.randint(2**32, (), device=self.device).item())
+        poses = self.visible_spawn.sample_reset(self, ids, heights, rng, self.fixed_reset_xy, self.spawn_sizes[selected])
+        self.visibility.place(self, ids, poses, rng)
+        return selected, poses, heights
 
     def _reset_idx(self, env_ids):
         if not hasattr(self, "pool"):
@@ -309,6 +351,11 @@ class HouseholdGraspEnv(GraspEnv):
         finished = env_ids[self.episode_length_buf[env_ids] > 0]
         if hasattr(self, "table_done"):
             finished = finished[self.table_done[finished]]
+        if self.visibility is not None and len(finished):
+            from grasping.visibility_control import VISIBLE
+            stages = (self.first_lift.had_bilateral, self.was_grasped) if self.first_lift is not None else ()
+            self.visibility.finish(finished, self.success, stages)
+            finished = finished[self.visibility.mode[finished] == VISIBLE]
         if len(finished):
             results = self.success[finished].tolist()
             self.completed.extend(results)
@@ -331,55 +378,66 @@ class HouseholdGraspEnv(GraspEnv):
                 self.episodes_since_promotion = 0
                 self.completed.clear()
             break
-        q = self.robot.data.default_joint_pos.torch[env_ids].clone()
-        if self.transfer is not None:
-            variation = self.transfer.reset(self, env_ids, q)
-        self.robot.write_joint_position_to_sim_index(position=q, env_ids=env_ids)
-        self.robot.write_joint_velocity_to_sim_index(velocity=torch.zeros_like(q), env_ids=env_ids)
-        self.robot.actuators.target_command.set_position_index(value=q, env_ids=env_ids)
-        self.joint_targets[env_ids] = q
+        q, variation = self.reset_robot(env_ids)
+        camera_layout = self._camera_object_layout(env_ids) if self.visibility is not None else None
+        if camera_layout is not None:
+            from grasping.visibility_control import EMPTY
+            empty = (self.visibility.mode[env_ids] == EMPTY).tolist()
         poses = self.pool.data.default_body_pose.torch[env_ids].clone()
         poses[:, :, :3] += self.scene.env_origins[env_ids, None]
         self.active[env_ids] = False
         for row, eid in enumerate(env_ids.tolist()):
             sampler = self.samplers[eid]
-            count = int(sampler.rng.integers(1, self.count_max + 1))
-            if self.fixed_count is not None:
-                count = self.fixed_count
-            chosen = sampler.sample(count)
-            if self.fixed_ids is not None:
-                chosen = [self.items[self.id_index[self.fixed_ids[eid % len(self.fixed_ids)]]]]
-            edge = self.spec.get("table_training", {})
-            band = None
-            if edge and sampler.rng.random() < edge["edge_table_probability"]:
-                band = edge["edge_band_fraction"]
-            layout = sample_separated_layout(chosen, sampler.rng, self.settings["xy_min"],
-                                             self.settings["xy_max"], edge_band=band,
-                                             yaw_range=self.settings.get("object_yaw_limits_rad", (-np.pi, np.pi)))
+            if camera_layout is not None:
+                indices, xy_yaw, heights = camera_layout
+                chosen = [] if empty[row] else [self.items[indices[row]]]
+                layout = [(xy_yaw[row, :2], xy_yaw[row, 2])]
+                self.target[eid] = indices[row]
+            else:
+                count = int(sampler.rng.integers(1, self.count_max + 1))
+                if self.fixed_count is not None:
+                    count = self.fixed_count
+                chosen = sampler.sample(count)
+                if self.fixed_ids is not None:
+                    chosen = [self.items[self.id_index[self.fixed_ids[eid % len(self.fixed_ids)]]]]
+                edge = self.spec.get("table_training", {})
+                band = None
+                if edge and sampler.rng.random() < edge["edge_table_probability"]:
+                    band = edge["edge_band_fraction"]
+                layout = sample_separated_layout(chosen, sampler.rng, self.settings["xy_min"],
+                                                 self.settings["xy_max"], edge_band=band,
+                                                 yaw_range=self.settings.get("object_yaw_limits_rad", (-np.pi, np.pi)))
             for item, (xy, angle) in zip(chosen, layout):
                 index = self.id_index[item["id"]]
-                if self.fixed_ids is not None:
+                if camera_layout is None and self.fixed_ids is not None and self.fixed_validation_layout:
                     xy = np.array([-.10, .08]); angle = 0.
-                local = [*xy, .7602 + item["size_m"][2] / 2]
+                height = float(heights[row]) if camera_layout is not None else .7602 + item["size_m"][2] / 2
+                local = [*xy, height]
                 poses[row, index, :3] = torch.tensor(local, device=self.device) + self.scene.env_origins[eid]
                 poses[row, index, 3:7] = torch.tensor([0., 0., np.sin(angle/2), np.cos(angle/2)], device=self.device)
-                self.initial_z[eid, index] = .76 + item["size_m"][2] / 2
+                self.initial_z[eid, index] = height - (.001 if camera_layout is not None else .0002)
                 self.active[eid, index] = True
             self.records[eid] = {"env": eid, "episode": sampler.episode, "count": len(chosen),
                                  "ids": [x["id"] for x in chosen], "objects": []}
             if self.transfer is not None:
                 self.records[eid]["variation"] = variation[row]
             active_set = {self.id_index[x["id"]] for x in chosen}
-            for i, item in enumerate(self.items):
+            if camera_layout is None:
+                for i in range(len(self.items)):
+                    prim = self.scene.stage.GetPrimAtPath(f"/World/envs/env_{eid}/Objects/Obj_{i:02d}")
+                    UsdGeom.Imageable(prim).GetVisibilityAttr().Set("inherited" if i in active_set else "invisible")
+            # For the camera-gated task the other actors are physically parked
+            # 10 m above the table with gravity disabled. Swapping USD visibility
+            # as well can leave stale semantic masks on the Fabric render path.
+            for i in sorted(active_set):
+                item = self.items[i]
                 prim = self.scene.stage.GetPrimAtPath(f"/World/envs/env_{eid}/Objects/Obj_{i:02d}")
-                UsdGeom.Imageable(prim).GetVisibilityAttr().Set("inherited" if i in active_set else "invisible")
-                if i in active_set:
-                    appearance = set_object_appearance(prim, sampler.rng, self.settings["appearance"])
-                    self.records[eid]["objects"].append({"id": item["id"], "appearance": appearance,
-                        "pose_local": (poses[row, i] - torch.cat((self.scene.env_origins[eid],
-                                              torch.zeros(4, device=self.device)))).tolist()})
-                    if self.transfer is not None:
-                        self.records[eid]["objects"][-1]["physics"] = self.transfer.object_physics[eid][item["id"]]
+                appearance = set_object_appearance(prim, sampler.rng, self.settings["appearance"])
+                self.records[eid]["objects"].append({"id": item["id"], "appearance": appearance,
+                    "pose_local": (poses[row, i] - torch.cat((self.scene.env_origins[eid],
+                                          torch.zeros(4, device=self.device)))).tolist()})
+                if self.transfer is not None:
+                    self.records[eid]["objects"][-1]["physics"] = self.transfer.object_physics[eid][item["id"]]
         self.pool.write_body_pose_to_sim_index(body_poses=poses, env_ids=env_ids)
         self.pool.write_body_velocity_to_sim_index(body_velocities=torch.zeros(len(env_ids), len(self.items), 6,
                                                                               device=self.device), env_ids=env_ids)
@@ -393,6 +451,12 @@ class HouseholdGraspEnv(GraspEnv):
         self.yaw[env_ids] = 0; self.opening[env_ids] = .044
         self.success[env_ids] = False; self.unsafe[env_ids] = False; self.lost[env_ids] = False
         self.was_grasped[env_ids] = False; self.hold_valid[env_ids] = False
+        if self.first_lift is not None:
+            self.first_lift.reset(env_ids)
         self.hold_relative[env_ids] = 0; self.samples[env_ids] = 0
         self.episode_return[env_ids] = 0; self.history_new[env_ids] = True
+        if self.visibility is not None:
+            self.sim.forward()
+            self.camera.reset(env_ids)
+            self.visibility.reset(self, env_ids, q)
         self.select_target()

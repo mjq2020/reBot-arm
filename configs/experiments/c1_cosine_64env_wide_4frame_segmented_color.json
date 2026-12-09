@@ -1,0 +1,6 @@
+{
+  "extends": "c1_cosine_64env_wide_4frame_segmented.json",
+  "implementation": {
+    "cube_color_randomization": { "enabled": true }
+  }
+}

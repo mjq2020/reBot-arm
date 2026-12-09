@@ -261,6 +261,40 @@ gamma = 0.99
 
 当前模型未模拟镜头畸变、景深、滚动快门、ISP、曝光噪声或通信延迟。资料中的镜头对焦范围约为 39–69.5 cm，而接近夹爪时物体可能离相机仅约 10 cm；实机近距离清晰度需要单独验证，必要时重新调焦或调整镜头与安装位置。即使目标仍在图像范围内，也可能模糊或被夹指遮挡。参数来源见 [Seeed 硬件规格](https://wiki.seeedstudio.com/cn/reCamera_hq_poe_hardware_and_specs/)。
 
+#### 2026-11-23 真机观察位的视野对照
+
+对照使用四帧、224 × 126、帧间隔 300 ms 的 `model_575.pt`。现场确认圆柱位于底座旋转轴正前方约 34 cm。使用当次实测关节角和归档训练场景的标称相机，在同一位置渲染直径和高度均为 30 mm 的参考圆柱（真机圆柱尺寸未测）。仿真中圆柱中心约在像素 (112, 22)，真机同姿态画面未见圆柱。板端连续 15 次推理的动作门控均小于零。该点可作为以后标定和更改安装方式后的复查点。[同尺度画面对照](logs/deployment/sg2002-224x126-300ms-575/cylinder-center-20261123T064601Z/optics/sim-real-34cm.png) · [投影数据](logs/deployment/sg2002-224x126-300ms-575/cylinder-center-20261123T064601Z/optics/projection.json)
+
+训练场景使用 GC2053 标称镜头参数，水平视场 84°、垂直约 53.7°。该实验对相机安装平移和旋转分别做每轴 ±5 mm 和 ±4° 的随机化，镜头内参固定。现场设备的视觉服务报告初始化 OV5647，视频输入为 1920 × 1080，抓取视频通道输出 1280 × 720。检查时 VI 和 VPSS 抓取通道的裁剪均关闭，VI 水平镜像开启。真机有效视场、腕部相机外参和最终图像的左右方向仍需用标定板核实。[训练配置](logs/grasping/20261122T150747Z_actor2x_224x126_300ms/train/input-config.json) · [设备视频状态](logs/deployment/sg2002-224x126-300ms-575/cylinder-center-20261123T064601Z/optics/device-video.txt)
+
+后续先用实际送入策略的视频流测量相机内参、畸变和相对腕部的安装位姿。用 34 cm 点及其前后左右的已知桌面点检验投影与夹爪遮挡，再按实测的设备和安装波动设置随机范围。清桌评估需分别记录单一观察位可见的桌面区域，以及机械臂可达但该观察位看不到的区域。
+
+#### V8 支架与 OV5647 的设计值复核
+
+以夹爪 `end_link` 的 +X 为前方、+Z 为上方。旧场景光轴向夹爪下倾 30°，V8 设计值为 38°。V5 零倾角和 V8 顶条 STEP 中对应安装平面的法向夹角为 38.00°。旧 USD 的光心在末端坐标中为 (−73.41, 0, 59.65) mm；上游 V8 仿真假定光心为 (−73.1, 0.5, 66.0) mm。单台真机的安装角、光心与图像左右方向仍需测量。设备在本次复核时报告 `calibrated=false`。[V8 图纸及读出窗口说明](https://github.com/Seeed-Solution/rebot-armd/blob/fae6f289e5fd05957d02de845af3e0fe78004f49/kits/recamera-b601dm/hardware/README.md) · [V8 仿真光心与相机模型](https://github.com/Seeed-Solution/rebot-armd/blob/fae6f289e5fd05957d02de845af3e0fe78004f49/sim/mujoco/src/rebot_sim/camera.py)
+
+V8 设计按 OV5647 的 1080p 读出窗口 2.688 × 1.512 mm、焦距 3.46 mm 推算，水平和垂直视场约为 42.46°、24.65°。传感器读出窗口位于 VI 和 VPSS 之前，因此下游裁剪关闭仍可得到窄视场。对照预设沿用原实验的关节姿态、网络输入与控制参数，仅替换相机安装和针孔内参。[V8 光学对照配置](configs/diagnostics/camera_v8_ov5647_nominal.json)
+
+在 224 × 126 画面中，34 cm 处参考圆柱中心的行号从上往下计算。旧模型为 22；固定原光心仅改倾角为 2；固定原安装仅换读出视场为 −32；使用 V8 全部设计值为 −70。最后一种条件的 Isaac Sim 渲染和腕部实拍均看不到圆柱。按 V8 名义模型，这一观察位沿底座正前方在桌面中心线最远约看到 27.5 cm（几何视锥，未扣夹爪遮挡）。重新训练前，先实测相机，再调整观察位并核对目标采样范围。[逐项投影](logs/deployment/sg2002-224x126-300ms-575/cylinder-center-20261123T064601Z/optics/v8/comparison.json) · [渲染与实拍](logs/deployment/sg2002-224x126-300ms-575/cylinder-center-20261123T064601Z/optics/v8/views-34cm.png)
+
+实测可使用套件标定向导的 4 × 3 ArUco 板。按原尺寸打印 A4，复核 100 mm 标尺和 25 mm 黑框边长，固定在桌面上，记录实测边长与板厚。多视角拟合内参、畸变与手眼位姿，并在保留视角和已知桌面点检验重投影及左右方向。将 640 × 360 的标定结果用于 224 × 126 策略时，先核对两路取景和镜像一致，再按比例换算像素内参。[可打印标定板](logs/deployment/sg2002-224x126-300ms-575/cylinder-center-20261123T064601Z/optics/v8/calibration-board-a4.pdf) · [套件标定说明](https://github.com/Seeed-Solution/rebot-armd/blob/fae6f289e5fd05957d02de845af3e0fe78004f49/kits/recamera-b601dm/calibration/README.md)
+
+#### 2026-11-23 腕部实拍标定
+
+按实测阵列宽 110 mm 换算，黑框边长取 23.9 mm，间隙取 4.78 mm。腕部视频以 1280 × 720 采集，抓取策略将同一视频缩小到 224 × 126。在训练观察位只识别到第 8 至 11 号标记。另采集了 24 个不同姿态，每个姿态识别到 7 至 12 个标记，并复拍 3 次检查重复性。原始画面中标记的编码和排列顺序均与印刷板一致。[不同姿态的实拍](logs/deployment/sg2002-224x126-300ms-575/mount-calibration-20261123T081610Z/wrist-views.jpg)
+
+用套件求解器和固定像素宽高比的 OpenCV 模型分别估计内参，再用畸变模型将图像中心行、中心列的两端反投影。两种拟合给出的水平视场为 41.8° 和 44.4°，垂直视场为 25.0° 和 26.0°。训练观察位的画面上边缘沿标定板中线穿过阵列中心附近，两种模型给出的交点都在中心靠近机械臂约 1 mm 处。现场测得底座轴心到黑框近边和远边分别为 20.0 cm 和 28.3 cm，中心为 24.15 cm。由此估计，在这一姿态沿底座前方中心线，画面上边缘在桌面上的位置约为 24 cm，在离桌面 1.5 cm 高的平面上约为 25 cm。[光学测量与可见边界](logs/deployment/sg2002-224x126-300ms-575/mount-calibration-20261123T081610Z/observation-footprint.json)
+
+套件求解器保留了 22 个视角。在 640 × 360 尺度上，光学重投影 RMS 为 0.73 px，4 个留出视角为 0.74 px。手眼平移残差约 13 mm、旋转残差约 3°，超过套件的 3 mm 和 1° 限值。独立拟合在固定关节零位时得到约 44.5° 的下倾角。允许第 2 至 5 轴零位参与估计后，拟合得到约 38.8°，四个留出视角的固定板投影 RMS 从 21.2 降至 10.4 px（1280 × 720）。两种解分别预测阵列中心位于底座前方 27.82 cm 和 23.77 cm，相对现场独立测量分别偏远 36.7 mm 和偏近 3.8 mm。这支持优先检查机械臂零位，现场光轴下倾角仍不能作为精确测量值。本次结果用于仿真对照，设备仍使用原控制参数。[套件质量检查](logs/deployment/sg2002-224x126-300ms-575/mount-calibration-20261123T081610Z/calibration-offline.json) · [关节零位对照实验](logs/deployment/sg2002-224x126-300ms-575/mount-calibration-20261123T081610Z/kinematic-crosscheck.json)
+
+底座距离换算使用标记阵列中心线，假设板面与桌面平行。两次现场边距读数之差为 83 mm，按黑框边长和间隙算出的阵列短边为 81.26 mm，因此桌面边界按厘米报告。[底座尺量与视野边界](logs/deployment/sg2002-224x126-300ms-575/mount-calibration-20261123T081610Z/measured-base-reference.json)
+
+#### V8 窄视场抓取实验
+
+本轮在 Isaac Sim 中使用 V8 名义光心、38° 安装下倾角以及约 42.5° × 24.7° 的视场。观察位的夹爪 TCP 位于底座正前方 40 cm、桌面上方 19 cm。工具轴从水平方向向下俯 75°，下降时沿高度平滑转为垂直，在桌面上方 10 cm 及以下保持垂直。这是新的仿真观察位，真机部署需要复核同一姿态的实际画面，并使用对应的高度与俯仰控制。[可调实验配置](configs/experiments/c1_actor2x_224x126_300ms_v8_observation.json)
+
+16 组相机安装随机化下，底座前方 34 cm 处的参考矩形块均出现在策略画面；另有 320 次复位通过语义掩码检查，其中 223 次可见、51 次空桌、46 次物体在画面外。PPO 从旧 224 × 126、300 ms 实验的第 575 轮继承策略和价值网络，重新初始化优化器。新旧权重在新环境上使用相同评估种子和每个环境的固定回合数。比较时分别使用可见目标抓稳率、空桌误启动率和视野外误启动率。[渲染画面](logs/grasping/20261123T083553Z_actor2x_v8_34cm_300ms/preflight/34cm-wrist-grid.jpg) · [可见性检查](logs/grasping/20261123T083553Z_actor2x_v8_34cm_300ms/preflight/visibility.json) · [训练与评估参数](logs/grasping/20261123T083553Z_actor2x_v8_34cm_300ms/launch.json)
+
 ### 6.3 运行记录与复查
 
 本次文档对应的场景记录是 [scene-status.json](logs/webrtc/20261117T073809Z/scene-status.json)，相机画面见 [recamera_rgb.png](logs/webrtc/20261117T073809Z/recamera_rgb.png)。`logs/webrtc/latest` 指向最近启动目录；实际服务是否仍在运行应检查对应进程和日志，不能仅凭 `ready` 文件判断。

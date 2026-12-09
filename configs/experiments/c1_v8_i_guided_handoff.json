@@ -1,0 +1,13 @@
+{
+  "extends": "c1_v8_h_mesh_handoff.json",
+  "implementation": {"stage": "C1_V8_I_guided_mesh_handoff"},
+  "ppo": {"learning_rate": 0.00005},
+  "handoff_guidance": {
+    "reference_steps": 530, "random_steps": 900,
+    "train_capacity_per_group": 1536, "validation_capacity_per_group": 192,
+    "sample_stride": 6, "near_distance_m": 0.035, "hover_height_m": 0.055,
+    "pretrain_steps": 1200, "pretrain_batch_size": 96, "pretrain_lr": 0.00015,
+    "anchor_samples_per_group": 320, "auxiliary_steps": 6, "auxiliary_batch_size": 96,
+    "auxiliary_lr_ratio": 0.6, "motion_std": 0.28, "decision_std": 0.18
+  }
+}

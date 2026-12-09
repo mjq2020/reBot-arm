@@ -1,0 +1,4594 @@
+{
+  "provider": "Google Scanned Objects (Kubric)",
+  "heldout_families": [
+    "mouse",
+    "miniature_furniture"
+  ],
+  "objects": [
+    {
+      "id": "gso_BUNNY_RACER",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "BUNNY_RACER",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/BUNNY_RACER.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "c8eddbb381da63727f67bc9253f945f783efe07a4e3521a39d8c94389767fd96",
+      "usd": "assets/grasp_objects/scanned/gso_BUNNY_RACER.usdc",
+      "size_m": [
+        0.06712143130198141,
+        0.055,
+        0.04924822703095331
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5816748504336894,
+      "grasp_local": {
+        "surface": [
+          0.005369714504158511,
+          0.0006013499999999996,
+          0.0076505
+        ],
+        "width": 0.026675499999999998,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_CHICKEN_RACER",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "CHICKEN_RACER",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/CHICKEN_RACER.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "293e7c8b95576719b7177f3aa020536d524d87445da473257a8f614d6c3dc86c",
+      "usd": "assets/grasp_objects/scanned/gso_CHICKEN_RACER.usdc",
+      "size_m": [
+        0.05756280679457199,
+        0.05499999999999999,
+        0.06198885571592109
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6248663487374914,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.004747750000000001,
+          0.0223171
+        ],
+        "width": 0.0321129,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_CAR_CARRIER_TRAIN",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "CAR_CARRIER_TRAIN",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/CAR_CARRIER_TRAIN.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "03d653d831d4f7b5230213f8bf0664a41eea03718165cc8ac22f88440cb65dcf",
+      "usd": "assets/grasp_objects/scanned/gso_CAR_CARRIER_TRAIN.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.026213535105524325,
+        0.01903099454679333
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.49345926922005034,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          -0.0019344500000000008,
+          0.0052062
+        ],
+        "width": 0.0213115,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_CITY_TAXI_POLICE_CAR",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "CITY_TAXI_POLICE_CAR",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/CITY_TAXI_POLICE_CAR.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "87afcb4a58eab892c70e648e6b1481bfd488efbfdaa8932647ac67b1a8aadbf6",
+      "usd": "assets/grasp_objects/scanned/gso_CITY_TAXI_POLICE_CAR.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.04994966734359626,
+        0.02569347300010226
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8692658119750707,
+      "grasp_local": {
+        "surface": [
+          -0.018699999999999994,
+          -0.00931835,
+          0.0076237
+        ],
+        "width": 0.0282385,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_COAST_GUARD_BOAT",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "COAST_GUARD_BOAT",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/COAST_GUARD_BOAT.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d11e6fbd56c2c16253830eefaa467afb391025186b09fc08815d1ece4b1b287f",
+      "usd": "assets/grasp_objects/scanned/gso_COAST_GUARD_BOAT.usdc",
+      "size_m": [
+        0.08395856145672356,
+        0.055,
+        0.054724758349925684
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7222879615440613,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00037240000000000016,
+          0.0273073
+        ],
+        "width": 0.0180677,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_FIRE_ENGINE",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "FIRE_ENGINE",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/FIRE_ENGINE.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "f45c0b339d39dcb871ef055d726dd67033e6496658698132ec52bac76e196614",
+      "usd": "assets/grasp_objects/scanned/gso_FIRE_ENGINE.usdc",
+      "size_m": [
+        0.09822891632054262,
+        0.055,
+        0.020948781950611103
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6159375727893713,
+      "grasp_local": {
+        "surface": [
+          -0.016698915774492236,
+          0.008094500000000001,
+          0.0061974
+        ],
+        "width": 0.0193943,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_FIRE_TRUCK",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "FIRE_TRUCK",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/FIRE_TRUCK.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "058f368211d80cb72f7ca9b527a0ee1c17ef99c31ed4bc1a356492edcc57ca8d",
+      "usd": "assets/grasp_objects/scanned/gso_FIRE_TRUCK.usdc",
+      "size_m": [
+        0.08586439484475689,
+        0.048159229643686075,
+        0.07200000000000001
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6918093030425411,
+      "grasp_local": {
+        "surface": [
+          -0.006869151587580551,
+          0.0005409,
+          0.0338722
+        ],
+        "width": 0.015029999999999998,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_HAPPY_ENGINE",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "HAPPY_ENGINE",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/HAPPY_ENGINE.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "b9df75aaa2ba73f1d02871f59b1961efb2a82e07afbb010fb884264dddec7156",
+      "usd": "assets/grasp_objects/scanned/gso_HAPPY_ENGINE.usdc",
+      "size_m": [
+        0.07635892424121274,
+        0.05500000000000001,
+        0.02063755963900419
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.2779521442061644,
+      "grasp_local": {
+        "surface": [
+          -0.006108713939297017,
+          -0.0161887,
+          0.0085089
+        ],
+        "width": 0.0143499,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_HELICOPTER",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "HELICOPTER",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/HELICOPTER.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "1376017e89e6295e87a3b83b9d9ca775dce28de6cc2595e908349a138c9580cd",
+      "usd": "assets/grasp_objects/scanned/gso_HELICOPTER.usdc",
+      "size_m": [
+        0.0730752044902005,
+        0.05499999999999999,
+        0.030434873713650987
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4358385218715228,
+      "grasp_local": {
+        "surface": [
+          0.01242278476333409,
+          0.012537650000000001,
+          0.0001377
+        ],
+        "width": 0.0122429,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_MINI_EXCAVATOR",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "MINI_EXCAVATOR",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/MINI_EXCAVATOR.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "fd79d98e737de94f3e737e60c0d789e647e29498b633d791d98e3ae896c06fda",
+      "usd": "assets/grasp_objects/scanned/gso_MINI_EXCAVATOR.usdc",
+      "size_m": [
+        0.10976822232893547,
+        0.05499999999999999,
+        0.045796735044026024
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.497261695409878,
+      "grasp_local": {
+        "surface": [
+          -0.01866059779591902,
+          -0.00183205,
+          0.0141186
+        ],
+        "width": 0.047820299999999996,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_MINI_FIRE_ENGINE",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "MINI_FIRE_ENGINE",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/MINI_FIRE_ENGINE.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "00ea4c7426ac44dca9bfd71c337c247f63ff30afdd3838b5b65f1341f39b5bbf",
+      "usd": "assets/grasp_objects/scanned/gso_MINI_FIRE_ENGINE.usdc",
+      "size_m": [
+        0.055,
+        0.06703652945395733,
+        0.030417248370627762
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.34658394688449323,
+      "grasp_local": {
+        "surface": [
+          -0.016851249999999998,
+          0.011396210007172738,
+          0.0138456
+        ],
+        "width": 0.0199631,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_MINI_ROLLER",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "MINI_ROLLER",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/MINI_ROLLER.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d3802ac2cee90f3eb5e6e0bd3de92558072e42051ca38ecaa69235892814bf63",
+      "usd": "assets/grasp_objects/scanned/gso_MINI_ROLLER.usdc",
+      "size_m": [
+        0.08869232290239965,
+        0.05500000000000001,
+        0.06463147934207228
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6177327649658338,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          3.349999999999187e-06,
+          0.0227188
+        ],
+        "width": 0.043468,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_SCHOOL_BUS",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "SCHOOL_BUS",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/SCHOOL_BUS.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "611de313e90b9bc7fa4482d7b037c8f3b61c69752da54095a81850d6753b812c",
+      "usd": "assets/grasp_objects/scanned/gso_SCHOOL_BUS.usdc",
+      "size_m": [
+        0.09996596406789227,
+        0.04244100691628981,
+        0.0319800610358153
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 1.0,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0012566,
+          0.0146301
+        ],
+        "width": 0.0350814,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_SPEED_BOAT",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "SPEED_BOAT",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/SPEED_BOAT.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "a4816caa7cf5844282d735356580efaf18bce9adcc5bcb8fe7988f0aa81b94ed",
+      "usd": "assets/grasp_objects/scanned/gso_SPEED_BOAT.usdc",
+      "size_m": [
+        0.06764188461727585,
+        0.05499999999999999,
+        0.03101601072267384
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4651537131089409,
+      "grasp_local": {
+        "surface": [
+          -0.005411350769382071,
+          -0.0012106999999999986,
+          0.0110058
+        ],
+        "width": 0.053557999999999995,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_SORTING_BUS",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "SORTING_BUS",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/SORTING_BUS.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "0fe004680f4deb4bfe427f9a2b7453f5dfaa1e64d084038675433b24b989a706",
+      "usd": "assets/grasp_objects/scanned/gso_SORTING_BUS.usdc",
+      "size_m": [
+        0.06683306479647064,
+        0.05500000000000001,
+        0.045119641536511684
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.22954054940080584,
+      "grasp_local": {
+        "surface": [
+          0.005346645183717656,
+          -0.006750549999999999,
+          0.0067258
+        ],
+        "width": 0.0148797,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_SORTING_TRAIN",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "SORTING_TRAIN",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/SORTING_TRAIN.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "95d3b4d3693eaa46bb8896c3df10b3cd3a12267b6eb00e702aefede4cc63829e",
+      "usd": "assets/grasp_objects/scanned/gso_SORTING_TRAIN.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.048704634162348784,
+        0.06298121113612695
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.45924773258676466,
+      "grasp_local": {
+        "surface": [
+          -0.00880000000000001,
+          0.0008564499999999999,
+          0.0112763
+        ],
+        "width": 0.0159874,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Sonny_School_Bus",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "Sonny_School_Bus",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Sonny_School_Bus.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "0b0f9c6d68c1d677f5c2e3d088c0145d9e187892f9a998aa8123fcd305192b0e",
+      "usd": "assets/grasp_objects/scanned/gso_Sonny_School_Bus.usdc",
+      "size_m": [
+        0.07614035143551257,
+        0.05249160790990823,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.31670993839913036,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          -0.0003797999999999996,
+          0.0110745
+        ],
+        "width": 0.0373039,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Thomas_Friends_Woodan_Railway_Henry",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "Thomas_Friends_Woodan_Railway_Henry",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Thomas_Friends_Woodan_Railway_Henry.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "b5c0811fbe30363467fbf3c11b7c1fa0f1f8789c249f8925dc82b4f3db51a7c4",
+      "usd": "assets/grasp_objects/scanned/gso_Thomas_Friends_Woodan_Railway_Henry.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.03269747105617862,
+        0.02288569789856236
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6146325442185154,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          -0.0016190499999999995,
+          0.0059545
+        ],
+        "width": 0.0265529,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Thomas_Friends_Wooden_Railway_Porter_5JzRhMm3a9o",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "Thomas_Friends_Wooden_Railway_Porter_5JzRhMm3a9o",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Thomas_Friends_Wooden_Railway_Porter_5JzRhMm3a9o.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "61c9a9a2a060b3cfd53b6488496ba7d86bc7213f89ec2a6118b1721f035824c5",
+      "usd": "assets/grasp_objects/scanned/gso_Thomas_Friends_Wooden_Railway_Porter_5JzRhMm3a9o.usdc",
+      "size_m": [
+        0.0873109558233651,
+        0.05500000000000001,
+        0.03783895116860733
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.9954804584327624,
+      "grasp_local": {
+        "surface": [
+          -0.006984876465869212,
+          -0.0026296500000000007,
+          0.009481
+        ],
+        "width": 0.040619199999999994,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Vtech_Cruise_Learn_Car_25_Years",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "Vtech_Cruise_Learn_Car_25_Years",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Vtech_Cruise_Learn_Car_25_Years.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ae87f722f467c6fad5524afe070212d9d8cabae9987937fb4f1d0c2053308168",
+      "usd": "assets/grasp_objects/scanned/gso_Vtech_Cruise_Learn_Car_25_Years.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.0439007753586472,
+        0.04234486649155891
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.29286890041423036,
+      "grasp_local": {
+        "surface": [
+          0.01870000000000001,
+          -0.00396875,
+          0.0111394
+        ],
+        "width": 0.021436999999999998,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_TURBOPROP_AIRPLANE_WITH_PILOT",
+      "family": "vehicle",
+      "source": "GSO",
+      "source_identity": "TURBOPROP_AIRPLANE_WITH_PILOT",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/TURBOPROP_AIRPLANE_WITH_PILOT.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "cacf2701af556d9a106de5a7dced5b5012642c1aa66fa5b7b256cf1bfa8dc5b1",
+      "usd": "assets/grasp_objects/scanned/gso_TURBOPROP_AIRPLANE_WITH_PILOT.usdc",
+      "size_m": [
+        0.06739775567994485,
+        0.05500000000000001,
+        0.04861467241973723
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6508781466369743,
+      "grasp_local": {
+        "surface": [
+          0.005391820454395582,
+          -0.008758,
+          0.0124828
+        ],
+        "width": 0.0183257,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_BIRD_RATTLE",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "BIRD_RATTLE",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/BIRD_RATTLE.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "af1409205fc5a04084447d80df5479c62d5bedf77b3b6b3e79dd0d4bfe2ef150",
+      "usd": "assets/grasp_objects/scanned/gso_BIRD_RATTLE.usdc",
+      "size_m": [
+        0.09499298459038602,
+        0.05096578948588072,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.853701141366129,
+      "grasp_local": {
+        "surface": [
+          0.007599438767230883,
+          0.01067615,
+          0.0240682
+        ],
+        "width": 0.027374000000000002,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_BUNNY_RATTLE",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "BUNNY_RATTLE",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/BUNNY_RATTLE.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "4ed8f3a407660801aa21a0391ad93e564f4b7b087258b3de517cee16492deb9f",
+      "usd": "assets/grasp_objects/scanned/gso_BUNNY_RATTLE.usdc",
+      "size_m": [
+        0.10408608184421722,
+        0.055,
+        0.04514808965902464
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7437860786678089,
+      "grasp_local": {
+        "surface": [
+          0.01769463391351693,
+          0.010455800000000001,
+          0.0066654
+        ],
+        "width": 0.0166275,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_DANCING_ALLIGATOR",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "DANCING_ALLIGATOR",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/DANCING_ALLIGATOR.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "96556a7b51d59e9b0633646ded9fdbb78b5f684dda5d07ed6bde1bb4ecd5f261",
+      "usd": "assets/grasp_objects/scanned/gso_DANCING_ALLIGATOR.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.037977064883099404,
+        0.026276972470682974
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.37277820160938496,
+      "grasp_local": {
+        "surface": [
+          -0.018699999999999994,
+          0.0012257499999999994,
+          0.0129908
+        ],
+        "width": 0.0185061,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_LACING_SHEEP",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "LACING_SHEEP",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/LACING_SHEEP.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "cbd9a91172143cba02fd73e399e15bc44f8d8d6bf4a55f65c8a7dde9bfa6fbff",
+      "usd": "assets/grasp_objects/scanned/gso_LACING_SHEEP.usdc",
+      "size_m": [
+        0.07784997601617687,
+        0.055,
+        0.04900966671663727
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5828004489449093,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0012701000000000014,
+          0.022739
+        ],
+        "width": 0.0489398,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_LADYBUG_BEAD",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "LADYBUG_BEAD",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/LADYBUG_BEAD.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "76f40ef176d6ab1bc17b057eb5cd17d0f4786b283ae201789b52f18d776310bb",
+      "usd": "assets/grasp_objects/scanned/gso_LADYBUG_BEAD.usdc",
+      "size_m": [
+        0.08129215204238306,
+        0.05500000000000001,
+        0.029093444927102405
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.9646511708987419,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          0.00012060000000000022,
+          0.014242
+        ],
+        "width": 0.0493536,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_My_First_Wiggle_Crocodile",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "My_First_Wiggle_Crocodile",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/My_First_Wiggle_Crocodile.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "c8b4f8903fed6f18d7155c75e1a037f0151961abe42746bcdfe9c4797453a048",
+      "usd": "assets/grasp_objects/scanned/gso_My_First_Wiggle_Crocodile.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.03823549687056655,
+        0.034210029816556964
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.559499270124412,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          -0.00035229999999999984,
+          0.0124523
+        ],
+        "width": 0.0192933,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Vtech_Roll_Learn_Turtle",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Vtech_Roll_Learn_Turtle",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Vtech_Roll_Learn_Turtle.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "5b5b1c7a138a9b048d69f506dbe629c2431e5f0c44267dae76f74e5e5955ddc4",
+      "usd": "assets/grasp_objects/scanned/gso_Vtech_Roll_Learn_Turtle.usdc",
+      "size_m": [
+        0.07536211893268926,
+        0.055,
+        0.03806534542583684
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.32420181516444,
+      "grasp_local": {
+        "surface": [
+          -0.006028969514615144,
+          -0.00018515000000000024,
+          0.0189658
+        ],
+        "width": 0.0450561,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Dog",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Dog",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Dog.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "293205f45b31fb02808e6719d9b5e133318dc7c88447601d4ea1c59c7ee8c9f7",
+      "usd": "assets/grasp_objects/scanned/gso_Dog.usdc",
+      "size_m": [
+        0.05671418307679864,
+        0.055,
+        0.04216142695850751
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.2233263206748612,
+      "grasp_local": {
+        "surface": [
+          -0.0045371346461438936,
+          -0.001641450000000001,
+          0.01165
+        ],
+        "width": 0.033667,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Racoon",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Racoon",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Racoon.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "626d7831285bcee5e399823c17279b9242335a2abd599dd4b83997b815b8a2fb",
+      "usd": "assets/grasp_objects/scanned/gso_Racoon.usdc",
+      "size_m": [
+        0.0973368674848327,
+        0.055,
+        0.04751591380041041
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.2920655200604706,
+      "grasp_local": {
+        "surface": [
+          -0.007786949398786616,
+          -0.0021515500000000003,
+          0.0107518
+        ],
+        "width": 0.027734300000000003,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Elephant",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Elephant",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Elephant.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "fdc453ec0c527b05e3adbd0c746d7bc7009e34bdc03181d4110bba609634f951",
+      "usd": "assets/grasp_objects/scanned/gso_Elephant.usdc",
+      "size_m": [
+        0.08797643520964707,
+        0.05500000000000001,
+        0.049247666936326664
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.2714529954635088,
+      "grasp_local": {
+        "surface": [
+          -0.007038114816771759,
+          -0.0028514499999999993,
+          0.0117193
+        ],
+        "width": 0.0336033,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Shark",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Shark",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Shark.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "14c949e1a834c6b5ff277e575ac575be9e2d605e4c509d1cdf7033e03273310e",
+      "usd": "assets/grasp_objects/scanned/gso_Shark.usdc",
+      "size_m": [
+        0.11,
+        0.053006597644679646,
+        0.04465430142280921
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.2766458526243675,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          0.0013748500000000004,
+          0.0091912
+        ],
+        "width": 0.023783,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Squirrel",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Squirrel",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Squirrel.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "a9e48c3cfa3e5cc65599584c34260a17dcbbacf996578ae0999c6d8893b6a8b5",
+      "usd": "assets/grasp_objects/scanned/gso_Squirrel.usdc",
+      "size_m": [
+        0.0609379823221695,
+        0.05499999999999999,
+        0.03984913826946895
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3839032640770629,
+      "grasp_local": {
+        "surface": [
+          -3.469446951953614e-18,
+          -0.0010814500000000012,
+          0.0018056
+        ],
+        "width": 0.0515132,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_African_Black_Rhino",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_African_Black_Rhino",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_African_Black_Rhino.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "050d22eebcf8da63ad731e6d80bcb636270373deb6b4a541bfbc43f8e31fa1f3",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_African_Black_Rhino.usdc",
+      "size_m": [
+        0.11,
+        0.050957554178272524,
+        0.03252373581922767
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7886415856116952,
+      "grasp_local": {
+        "surface": [
+          -0.008800000000000002,
+          -0.00577415,
+          0.0150912
+        ],
+        "width": 0.0304785,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Schleich_Allosaurus",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_Allosaurus",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_Allosaurus.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "9a84ee4721dc367396307cce1ac951e86e7d685b3c36fb2a4cc2d01eb2ab7491",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_Allosaurus.usdc",
+      "size_m": [
+        0.08757558613624944,
+        0.05499999999999999,
+        0.027364691834801964
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4070174186326003,
+      "grasp_local": {
+        "surface": [
+          0.007006046890899953,
+          -0.00021674999999999993,
+          0.0054298
+        ],
+        "width": 0.0164131,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_Bald_Eagle",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_Bald_Eagle",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_Bald_Eagle.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "217c723d39454b34c517c7f80f9287297e709822273a1c67d23214e35d435493",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_Bald_Eagle.usdc",
+      "size_m": [
+        0.07148824862647993,
+        0.05500000000000001,
+        0.038843930550269995
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7247390279625715,
+      "grasp_local": {
+        "surface": [
+          -0.005719059890118394,
+          -0.0021105499999999997,
+          0.0086592
+        ],
+        "width": 0.0130515,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_Hereford_Bull",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_Hereford_Bull",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_Hereford_Bull.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "a47e524f8217a673dd2851288b3a861d36fe339ae74bfaef3b1214f6efd2e004",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_Hereford_Bull.usdc",
+      "size_m": [
+        0.07904397962252563,
+        0.05500000000000001,
+        0.025677449558304193
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5917056911222858,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00579235,
+          0.0126179
+        ],
+        "width": 0.028439899999999997,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_S_Bayala_Unicorn_70432",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_S_Bayala_Unicorn_70432",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_S_Bayala_Unicorn_70432.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "afc5248eeb29019c67d98394e3df3f4c55228a93d44896811620385bcfda6227",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_S_Bayala_Unicorn_70432.usdc",
+      "size_m": [
+        0.09301542570261598,
+        0.05500000000000001,
+        0.02804636300203995
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5459109479336767,
+      "grasp_local": {
+        "surface": [
+          0.007441234056209271,
+          -0.00795105,
+          0.010121
+        ],
+        "width": 0.0213205,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_Therizinosaurus_ln9cruulPqc",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_Therizinosaurus_ln9cruulPqc",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_Therizinosaurus_ln9cruulPqc.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "c40377f480e57ab0b4df0a82c22343387c064d6090a3d8ae01cb7ae50841fe49",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_Therizinosaurus_ln9cruulPqc.usdc",
+      "size_m": [
+        0.10054610962473873,
+        0.05499999999999999,
+        0.04908904946890313
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.40210966352167643,
+      "grasp_local": {
+        "surface": [
+          -0.008043688769979108,
+          -0.007608,
+          0.0021993
+        ],
+        "width": 0.016239299999999998,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Great_Dinos_Triceratops_Toy",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Great_Dinos_Triceratops_Toy",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Great_Dinos_Triceratops_Toy.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "1501e16512754b172bc636e91be43c64f9bade1bdac8dfffc468421c28d4dac4",
+      "usd": "assets/grasp_objects/scanned/gso_Great_Dinos_Triceratops_Toy.usdc",
+      "size_m": [
+        0.06341104303291158,
+        0.054999999999999986,
+        0.04307560999541268
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7930471637943775,
+      "grasp_local": {
+        "surface": [
+          -0.005072883442632927,
+          0.0018186500000000015,
+          0.01495
+        ],
+        "width": 0.035953,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_Lion_Action_Figure",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_Lion_Action_Figure",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_Lion_Action_Figure.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "b2c3127a2e56d07a86a22f71824e4edd190bc1b13f62e0fd00bf2d71400734ea",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_Lion_Action_Figure.usdc",
+      "size_m": [
+        0.09579634689106106,
+        0.055,
+        0.03357101558408161
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7579022845489763,
+      "grasp_local": {
+        "surface": [
+          0.016285378971480385,
+          -0.0013005999999999998,
+          0.0056249
+        ],
+        "width": 0.0238435,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Schleich_Spinosaurus_Action_Figure",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Schleich_Spinosaurus_Action_Figure",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Schleich_Spinosaurus_Action_Figure.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "57fb68d7b9fb7488aee19ff528744ad4e9616b9e62398ea34bc0c7e74de25ba6",
+      "usd": "assets/grasp_objects/scanned/gso_Schleich_Spinosaurus_Action_Figure.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.03230477638809147,
+        0.0555527457623161
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.41703980596583756,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00043484999999999965,
+          0.0169339
+        ],
+        "width": 0.0202366,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Dino_3",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Dino_3",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Dino_3.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "1bcf390dfb82623ed1c206e65265d01eb8b6a562d653751e58f9e621b3e67d67",
+      "usd": "assets/grasp_objects/scanned/gso_Dino_3.usdc",
+      "size_m": [
+        0.08974818247107197,
+        0.05499999999999999,
+        0.022650624549644054
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.32521242941074097,
+      "grasp_local": {
+        "surface": [
+          -0.007179854597685761,
+          -0.0031647000000000003,
+          0.0032827
+        ],
+        "width": 0.015728,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Dino_4",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Dino_4",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Dino_4.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "6796f15a7813035e07b5ff3ea5c0abac7a2f82ab47aac470f6897936c79319d9",
+      "usd": "assets/grasp_objects/scanned/gso_Dino_4.usdc",
+      "size_m": [
+        0.09078463451302965,
+        0.05500000000000001,
+        0.04004526645665671
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.629759864632702,
+      "grasp_local": {
+        "surface": [
+          -0.007262770761042377,
+          -0.0093495,
+          0.0062374
+        ],
+        "width": 0.0315272,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Dino_5",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Dino_5",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Dino_5.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "b2cdcec894330f1de42b81ebe7057b152e9a05332971ae1fca886d836e7b62e6",
+      "usd": "assets/grasp_objects/scanned/gso_Dino_5.usdc",
+      "size_m": [
+        0.10643661163813294,
+        0.05499999999999999,
+        0.03202108067072133
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.46084311981741327,
+      "grasp_local": {
+        "surface": [
+          -0.008514928931050637,
+          -0.011229949999999999,
+          0.014085
+        ],
+        "width": 0.032008299999999996,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Fisher_price_Classic_Toys_Buzzy_Bee",
+      "family": "animal",
+      "source": "GSO",
+      "source_identity": "Fisher_price_Classic_Toys_Buzzy_Bee",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Fisher_price_Classic_Toys_Buzzy_Bee.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ea2dd3d1a885c69f00e0816fcb4e6d74d18353344bfef973d7e59d992c425b92",
+      "usd": "assets/grasp_objects/scanned/gso_Fisher_price_Classic_Toys_Buzzy_Bee.usdc",
+      "size_m": [
+        0.08397175614193679,
+        0.05500000000000001,
+        0.04492420429623881
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.40683892682586525,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          0.0033067,
+          0.0119546
+        ],
+        "width": 0.0151586,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_3D_Dollhouse_Happy_Brother",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "3D_Dollhouse_Happy_Brother",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/3D_Dollhouse_Happy_Brother.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "be448e23ab92f41e960433e1f64d339bf234e613bad8f0a0552b8d86f80bb3c0",
+      "usd": "assets/grasp_objects/scanned/gso_3D_Dollhouse_Happy_Brother.usdc",
+      "size_m": [
+        0.08830399779743317,
+        0.05500000000000001,
+        0.027553638021504456
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.9252224560307324,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0005835500000000004,
+          0.0126838
+        ],
+        "width": 0.0524386,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_GRANDFATHER_DOLL",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "GRANDFATHER_DOLL",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/GRANDFATHER_DOLL.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "af5af519be39a738264ac7bb659e12ad939234f7b4d8fb2adb302a21fbab44ee",
+      "usd": "assets/grasp_objects/scanned/gso_GRANDFATHER_DOLL.usdc",
+      "size_m": [
+        0.049190989619083726,
+        0.01748242503934997,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5584821996719178,
+      "grasp_local": {
+        "surface": [
+          3.469446951953614e-18,
+          -0.0008679499999999997,
+          0.0355525
+        ],
+        "width": 0.0149068,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_GRANDMOTHER",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "GRANDMOTHER",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/GRANDMOTHER.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "7964a4663fc727b2caa90d402b39415ae5ade93c0eb90c89a35e8fba45e1b9b2",
+      "usd": "assets/grasp_objects/scanned/gso_GRANDMOTHER.usdc",
+      "size_m": [
+        0.09280481686667734,
+        0.05499999999999999,
+        0.02541057935416963
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.726779823185979,
+      "grasp_local": {
+        "surface": [
+          -0.007424385349334185,
+          0.0009788499999999999,
+          0.006939
+        ],
+        "width": 0.0225904,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nintendo_Mario_Action_Figure",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "Nintendo_Mario_Action_Figure",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nintendo_Mario_Action_Figure.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "3f622adc32581c9f32ba1898b4df2524292ab82503f88bf51f2a5e1aa81cef49",
+      "usd": "assets/grasp_objects/scanned/gso_Nintendo_Mario_Action_Figure.usdc",
+      "size_m": [
+        0.09311807078851464,
+        0.05500000000000001,
+        0.05209944030460886
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.910972169354332,
+      "grasp_local": {
+        "surface": [
+          -0.007449445663081172,
+          0.0055837000000000005,
+          0.0054154
+        ],
+        "width": 0.0225151,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nintendo_Yoshi_Action_Figure",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "Nintendo_Yoshi_Action_Figure",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nintendo_Yoshi_Action_Figure.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d68a5902b258edb4961069cdbdea8e7329f1d87afee23bc23228f09a28580623",
+      "usd": "assets/grasp_objects/scanned/gso_Nintendo_Yoshi_Action_Figure.usdc",
+      "size_m": [
+        0.09674560011445654,
+        0.05499999999999999,
+        0.053002858489307615
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8577662522258073,
+      "grasp_local": {
+        "surface": [
+          -0.0077396480091565245,
+          0.0034646499999999997,
+          0.0056133
+        ],
+        "width": 0.0237465,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Imaginext_Castle_Ogre",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "Imaginext_Castle_Ogre",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Imaginext_Castle_Ogre.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "67c08d7af51c70376318c721883f00a847e627039af12b7c47ae204296a3904d",
+      "usd": "assets/grasp_objects/scanned/gso_Imaginext_Castle_Ogre.usdc",
+      "size_m": [
+        0.0844771014437849,
+        0.05499999999999999,
+        0.04138877751134874
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.20439405230923977,
+      "grasp_local": {
+        "surface": [
+          0.00675816811550279,
+          -0.0125987,
+          0.0091115
+        ],
+        "width": 0.0198649,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nickelodeon_Teenage_Mutant_Ninja_Turtles_Leonardo",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "Nickelodeon_Teenage_Mutant_Ninja_Turtles_Leonardo",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nickelodeon_Teenage_Mutant_Ninja_Turtles_Leonardo.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "54d75456413772846f5320f98280f97ae5b9995498e4467e7001a876c050d759",
+      "usd": "assets/grasp_objects/scanned/gso_Nickelodeon_Teenage_Mutant_Ninja_Turtles_Leonardo.usdc",
+      "size_m": [
+        0.0727066040701283,
+        0.055,
+        0.048784142859145646
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.547760366116,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.0009011000000000002,
+          0.013016
+        ],
+        "width": 0.0211732,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Marvel_Avengers_Titan_Hero_Series_Doctor_Doom",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "Marvel_Avengers_Titan_Hero_Series_Doctor_Doom",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Marvel_Avengers_Titan_Hero_Series_Doctor_Doom.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "012694c1e04e23b655d19f4dd8a0f9e3bc54cdd5c1ae70e1ed9d1379fa6743a8",
+      "usd": "assets/grasp_objects/scanned/gso_Marvel_Avengers_Titan_Hero_Series_Doctor_Doom.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.03097310908855006,
+        0.059963200741927784
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.36535390523177375,
+      "grasp_local": {
+        "surface": [
+          -0.00880000000000001,
+          0.0005368999999999999,
+          0.0043732
+        ],
+        "width": 0.0143882,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+      "family": "figure",
+      "source": "GSO",
+      "source_identity": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "f32cf699b268a9ee534460c99889f749ab451244cb790d5601f9e2246ba13ecd",
+      "usd": "assets/grasp_objects/scanned/gso_Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure.usdc",
+      "size_m": [
+        0.06361176920402198,
+        0.055,
+        0.02522392181303225
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5533194966380965,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          -0.0086338,
+          0.0103372
+        ],
+        "width": 0.0234499,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_HeavyDuty_Flashlight",
+      "family": "tool",
+      "source": "GSO",
+      "source_identity": "HeavyDuty_Flashlight",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/HeavyDuty_Flashlight.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "7224266d72581fe1bbfba5af3e5afabcb01a76812db193db47fb7109df269a0e",
+      "usd": "assets/grasp_objects/scanned/gso_HeavyDuty_Flashlight.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.0362602826149719,
+        0.03505496266034162
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.47702435148524036,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          0.0035089,
+          0.005794
+        ],
+        "width": 0.0197057,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_SNAIL_MEASURING_TAPE",
+      "family": "tool",
+      "source": "GSO",
+      "source_identity": "SNAIL_MEASURING_TAPE",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/SNAIL_MEASURING_TAPE.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "6685e1b9242539e81c4e50ffbea35ca160b236c30b6777da7fa6f688b6422460",
+      "usd": "assets/grasp_objects/scanned/gso_SNAIL_MEASURING_TAPE.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.03617213711805961,
+        0.03717089567549416
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5657633689136833,
+      "grasp_local": {
+        "surface": [
+          0.01870000000000001,
+          -1.885000000000081e-05,
+          0.0183409
+        ],
+        "width": 0.0359709,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_OXO_Soft_Works_Can_Opener_SnapLock",
+      "family": "tool",
+      "source": "GSO",
+      "source_identity": "OXO_Soft_Works_Can_Opener_SnapLock",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/OXO_Soft_Works_Can_Opener_SnapLock.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "320dad387474473124a93dd21574a554ed97a4ab81f05363c02a9829711d70f1",
+      "usd": "assets/grasp_objects/scanned/gso_OXO_Soft_Works_Can_Opener_SnapLock.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.046021595761828224,
+        0.03583909241676331
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6236625521884748,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00102645,
+          0.0060667
+        ],
+        "width": 0.0120917,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Kingston_DT4000MR_G2_Management_Ready_USB_64GB",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Kingston_DT4000MR_G2_Management_Ready_USB_64GB",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Kingston_DT4000MR_G2_Management_Ready_USB_64GB.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ce0cde9759ed871db802522e8ae755eeb00e47a2698e0de7e25283ce2954388d",
+      "usd": "assets/grasp_objects/scanned/gso_Kingston_DT4000MR_G2_Management_Ready_USB_64GB.usdc",
+      "size_m": [
+        0.07946811713575863,
+        0.021996707103499043,
+        0.012838884154910968
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 1.0,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00033900000000000076,
+          0.005641
+        ],
+        "width": 0.0209348,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Seagate_1TB_Backup_Plus_portable_drive_Blue",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Seagate_1TB_Backup_Plus_portable_drive_Blue",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Seagate_1TB_Backup_Plus_portable_drive_Blue.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "4c76dc9327166c1603e583146d96ce101bd9c13dadfc96c57469e683e4219e2b",
+      "usd": "assets/grasp_objects/scanned/gso_Seagate_1TB_Backup_Plus_portable_drive_Blue.usdc",
+      "size_m": [
+        0.1093770005347281,
+        0.016637143650863363,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8809208109995965,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00035994999999999994,
+          0.035938
+        ],
+        "width": 0.0133999,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Seagate_1TB_Wireless_Plus_mobile_device_storage",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Seagate_1TB_Wireless_Plus_mobile_device_storage",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Seagate_1TB_Wireless_Plus_mobile_device_storage.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "5b1d517d05d3d8fdace1d328d7a7d063befccfbad1f332c9b5160087140d7138",
+      "usd": "assets/grasp_objects/scanned/gso_Seagate_1TB_Wireless_Plus_mobile_device_storage.usdc",
+      "size_m": [
+        0.07515478633351422,
+        0.055,
+        0.011615520115106255
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5641343784336906,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -4.90000000000039e-06,
+          0.0057535
+        ],
+        "width": 0.0504657,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Deskstar_Desk_Top_Hard_Drive_1_TB",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Deskstar_Desk_Top_Hard_Drive_1_TB",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Deskstar_Desk_Top_Hard_Drive_1_TB.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "25f22ebfa2bd47bce2bc7cd244b3d22d64780ad2a41dc557a3a6360cda1c8357",
+      "usd": "assets/grasp_objects/scanned/gso_Deskstar_Desk_Top_Hard_Drive_1_TB.usdc",
+      "size_m": [
+        0.06890490618683333,
+        0.05499999999999999,
+        0.025396719586935096
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3365073594964911,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -5.374999999999998e-05,
+          0.0124552
+        ],
+        "width": 0.0514139,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_JBL_Charge_Speaker_portable_wireless_wired_Green",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "JBL_Charge_Speaker_portable_wireless_wired_Green",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/JBL_Charge_Speaker_portable_wireless_wired_Green.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "a3130583f1fd9d13ade2bb01a15b2f77a106f05caee63ca9950aa388e3f052d4",
+      "usd": "assets/grasp_objects/scanned/gso_JBL_Charge_Speaker_portable_wireless_wired_Green.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.04596911731325107,
+        0.04693569331172949
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6256585880946461,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          -0.0001632000000000005,
+          0.0233553
+        ],
+        "width": 0.043127399999999996,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Logitech_Ultimate_Ears_Boom_Wireless_Speaker_Night_Black",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Logitech_Ultimate_Ears_Boom_Wireless_Speaker_Night_Black",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Logitech_Ultimate_Ears_Boom_Wireless_Speaker_Night_Black.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "fd90e91baf56531490ea90e17a9223a15c750b58a5a272456938bf8e0f35fc00",
+      "usd": "assets/grasp_objects/scanned/gso_Logitech_Ultimate_Ears_Boom_Wireless_Speaker_Night_Black.usdc",
+      "size_m": [
+        0.11,
+        0.044236735946630135,
+        0.043013447927097874
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.42256186020179254,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -6.495000000000112e-05,
+          0.0214068
+        ],
+        "width": 0.0429212,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nikon_1_AW1_w11275mm_Lens_Silver",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Nikon_1_AW1_w11275mm_Lens_Silver",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nikon_1_AW1_w11275mm_Lens_Silver.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "15c517ae2e56dd9f0f9805ac7b873e2e65840ca23cc0f49c119bef03efcad540",
+      "usd": "assets/grasp_objects/scanned/gso_Nikon_1_AW1_w11275mm_Lens_Silver.usdc",
+      "size_m": [
+        0.05499999999999999,
+        0.055061648270386065,
+        0.06869731497221693
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8756921789493288,
+      "grasp_local": {
+        "surface": [
+          -2.404999999999942e-05,
+          0.0,
+          0.0340616
+        ],
+        "width": 0.054777,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Fujifilm_instax_SHARE_SP1_10_photos",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Fujifilm_instax_SHARE_SP1_10_photos",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Fujifilm_instax_SHARE_SP1_10_photos.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ade634b4e8fc84552408237db2e8ae5351b2447210be94f4cbdac06b8200f50e",
+      "usd": "assets/grasp_objects/scanned/gso_Fujifilm_instax_SHARE_SP1_10_photos.usdc",
+      "size_m": [
+        0.06486023727199897,
+        0.05499999999999998,
+        0.022165691790976296
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5140633702395174,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          -0.00045894999999999964,
+          0.0107684
+        ],
+        "width": 0.0524862,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Crosley_Alarm_Clock_Vintage_Metal",
+      "family": "electronics",
+      "source": "GSO",
+      "source_identity": "Crosley_Alarm_Clock_Vintage_Metal",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Crosley_Alarm_Clock_Vintage_Metal.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "c412d559d5a3d1f121829c07ec01d73766c08c500f5d52a334e7d00d9132cd0c",
+      "usd": "assets/grasp_objects/scanned/gso_Crosley_Alarm_Clock_Vintage_Metal.usdc",
+      "size_m": [
+        0.08165495086180828,
+        0.055,
+        0.025506071788604232
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5026704606310504,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          9.464999999999994e-05,
+          0.0084905
+        ],
+        "width": 0.0537252,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Razer_Abyssus_Ambidextrous_Gaming_Mouse",
+      "family": "mouse",
+      "source": "GSO",
+      "source_identity": "Razer_Abyssus_Ambidextrous_Gaming_Mouse",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Razer_Abyssus_Ambidextrous_Gaming_Mouse.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "6ac8a7f43b22cddb00253285ed5994301a4b1c118fec2c4438e1ed9157705f09",
+      "usd": "assets/grasp_objects/scanned/gso_Razer_Abyssus_Ambidextrous_Gaming_Mouse.usdc",
+      "size_m": [
+        0.07816544235279221,
+        0.055,
+        0.02592784721112251
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5403082939120623,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0003259500000000002,
+          0.0047129
+        ],
+        "width": 0.032473600000000005,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Razer_Naga_MMO_Gaming_Mouse",
+      "family": "mouse",
+      "source": "GSO",
+      "source_identity": "Razer_Naga_MMO_Gaming_Mouse",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Razer_Naga_MMO_Gaming_Mouse.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "fa62f549b03792562df4db8699bc3dc14f4bb197a819ede0976b51d42214c00c",
+      "usd": "assets/grasp_objects/scanned/gso_Razer_Naga_MMO_Gaming_Mouse.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.032066423029707025,
+        0.01854566132188816
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4306632874248528,
+      "grasp_local": {
+        "surface": [
+          0.01870000000000001,
+          -0.0020926999999999994,
+          0.0053861
+        ],
+        "width": 0.0267091,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Razer_Taipan_Black_Ambidextrous_Gaming_Mouse",
+      "family": "mouse",
+      "source": "GSO",
+      "source_identity": "Razer_Taipan_Black_Ambidextrous_Gaming_Mouse",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Razer_Taipan_Black_Ambidextrous_Gaming_Mouse.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ba4bf2b1841b43e22972a942e05a9283170fb0edd4829a5e88edaf30b50c5fd8",
+      "usd": "assets/grasp_objects/scanned/gso_Razer_Taipan_Black_Ambidextrous_Gaming_Mouse.usdc",
+      "size_m": [
+        0.07283481224826323,
+        0.05499999999999999,
+        0.020526808332437654
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4062748521069652,
+      "grasp_local": {
+        "surface": [
+          0.005826784979861055,
+          -0.0024979499999999996,
+          0.0043327
+        ],
+        "width": 0.024259,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_3D_Dollhouse_Lamp",
+      "family": "miniature_furniture",
+      "source": "GSO",
+      "source_identity": "3D_Dollhouse_Lamp",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/3D_Dollhouse_Lamp.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "92fd740966a87b63e74c970820ccd905c7b3a115880e8821776f95799151d71c",
+      "usd": "assets/grasp_objects/scanned/gso_3D_Dollhouse_Lamp.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.03049977085498584,
+        0.030519031362296892
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6592530958979944,
+      "grasp_local": {
+        "surface": [
+          -0.008800000000000002,
+          -0.00024080000000000022,
+          0.0049746
+        ],
+        "width": 0.011402200000000001,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_3D_Dollhouse_Refrigerator",
+      "family": "miniature_furniture",
+      "source": "GSO",
+      "source_identity": "3D_Dollhouse_Refrigerator",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/3D_Dollhouse_Refrigerator.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "9d281bb1262833b528ca75cc93568746bdd5174a70583f47de45a4d4328b654f",
+      "usd": "assets/grasp_objects/scanned/gso_3D_Dollhouse_Refrigerator.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.04606077597617437,
+        0.03861181713280104
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5220619288586225,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00015394999999999992,
+          0.0170385
+        ],
+        "width": 0.0406763,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_3D_Dollhouse_Sink",
+      "family": "miniature_furniture",
+      "source": "GSO",
+      "source_identity": "3D_Dollhouse_Sink",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/3D_Dollhouse_Sink.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "2e7803f739148b71f23e457544271ce2931a441a8f7dee3ca3d3cc27ca7037e9",
+      "usd": "assets/grasp_objects/scanned/gso_3D_Dollhouse_Sink.usdc",
+      "size_m": [
+        0.08207240388610301,
+        0.055,
+        0.04794250873254524
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6240434018930175,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -5.714999999999887e-05,
+          0.0209436
+        ],
+        "width": 0.0518754,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_3D_Dollhouse_Sofa",
+      "family": "miniature_furniture",
+      "source": "GSO",
+      "source_identity": "3D_Dollhouse_Sofa",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/3D_Dollhouse_Sofa.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "9a49d867aec3e3859f2f49802746b02942c6f0dd241083f9003f22e4a0b7fbac",
+      "usd": "assets/grasp_objects/scanned/gso_3D_Dollhouse_Sofa.usdc",
+      "size_m": [
+        0.10999999999999997,
+        0.045649326349854545,
+        0.05265192043442747
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5238704119876876,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          -0.00011085000000000088,
+          0.0007078
+        ],
+        "width": 0.0436966,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_3D_Dollhouse_TablePurple",
+      "family": "miniature_furniture",
+      "source": "GSO",
+      "source_identity": "3D_Dollhouse_TablePurple",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/3D_Dollhouse_TablePurple.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "a55ac413faa64684dfb4bd52ade168b944d1b1ab8e2814bcc280fc16c34c2c3d",
+      "usd": "assets/grasp_objects/scanned/gso_3D_Dollhouse_TablePurple.usdc",
+      "size_m": [
+        0.0688453640485047,
+        0.05499999999999999,
+        0.06921105657124646
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8340634390898876,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0082947,
+          0.0096489
+        ],
+        "width": 0.0304541,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_CHICKEN_NESTING",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "CHICKEN_NESTING",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/CHICKEN_NESTING.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d1fdab6353a2c3e280c04c126ec8aa8ef1f4c875d1d2c07ce1eb4df031131b7d",
+      "usd": "assets/grasp_objects/scanned/gso_CHICKEN_NESTING.usdc",
+      "size_m": [
+        0.05266173560241211,
+        0.0526698584992768,
+        0.07200000000000001
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3699017897623173,
+      "grasp_local": {
+        "surface": [
+          -0.0004588000000000005,
+          3.469446951953614e-18,
+          0.0180236
+        ],
+        "width": 0.032812,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_STACKING_BEAR",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "STACKING_BEAR",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/STACKING_BEAR.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "8aa593ff76980dba63c8bc24585f83a5059637b2ce0c20ccd170734e8ff261e4",
+      "usd": "assets/grasp_objects/scanned/gso_STACKING_BEAR.usdc",
+      "size_m": [
+        0.10153934169110178,
+        0.05500000000000001,
+        0.0576901862821976
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5359184059614289,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          1.4150000000000967e-05,
+          0.0197629
+        ],
+        "width": 0.0479687,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_PEEKABOO_ROLLER",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "PEEKABOO_ROLLER",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/PEEKABOO_ROLLER.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "90ef14ab97891213510d85094e49e706960593d0d03e0d9036ea6f23a5ac2022",
+      "usd": "assets/grasp_objects/scanned/gso_PEEKABOO_ROLLER.usdc",
+      "size_m": [
+        0.05499999999999999,
+        0.057878417275929656,
+        0.040473811953330746
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.9087011328435861,
+      "grasp_local": {
+        "surface": [
+          0.0010096500000000008,
+          0.004630273382074369,
+          0.0189745
+        ],
+        "width": 0.052914600000000006,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_STACKING_RING",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "STACKING_RING",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/STACKING_RING.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d667d6182625986278c192875b872b608c07fc821dd6bceab88ae7bebed293ac",
+      "usd": "assets/grasp_objects/scanned/gso_STACKING_RING.usdc",
+      "size_m": [
+        0.030682202153561513,
+        0.0304892255070417,
+        0.07200000000000001
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3845462602352258,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00069505,
+          0.035968
+        ],
+        "width": 0.0226541,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_BUILD_A_ROBOT",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "BUILD_A_ROBOT",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/BUILD_A_ROBOT.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d6cd979cbd216bb7e8841bf3816dae3fac368107b97a609c7ee286a52f91485a",
+      "usd": "assets/grasp_objects/scanned/gso_BUILD_A_ROBOT.usdc",
+      "size_m": [
+        0.104896445938858,
+        0.05499999999999999,
+        0.04250975532292409
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3584722070327782,
+      "grasp_local": {
+        "surface": [
+          -0.008391715675108657,
+          0.0028382500000000005,
+          0.0142666
+        ],
+        "width": 0.0190063,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_BALANCING_CACTUS",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "BALANCING_CACTUS",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/BALANCING_CACTUS.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "957fef01f5719e8df4b698edf02b16567817625a85e11523c51f9f2a87898333",
+      "usd": "assets/grasp_objects/scanned/gso_BALANCING_CACTUS.usdc",
+      "size_m": [
+        0.0895623101151451,
+        0.04364339460233045,
+        0.07200000000000001
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.344469438968407,
+      "grasp_local": {
+        "surface": [
+          -0.01522559271957467,
+          0.0013885499999999997,
+          0.0097221
+        ],
+        "width": 0.0151192,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_POUNDING_MUSHROOMS",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "POUNDING_MUSHROOMS",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/POUNDING_MUSHROOMS.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "a03f3b1d94bef214fd90c34ce044f756fbd5cf0a047d8607a53ecf60fa8cfbb2",
+      "usd": "assets/grasp_objects/scanned/gso_POUNDING_MUSHROOMS.usdc",
+      "size_m": [
+        0.06082112705175839,
+        0.05500000000000001,
+        0.026484738221265472
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.2700709519121793,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00524235,
+          0.000524
+        ],
+        "width": 0.0343211,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_WHALE_WHISTLE_6PCS_SET",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "WHALE_WHISTLE_6PCS_SET",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/WHALE_WHISTLE_6PCS_SET.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "8c6c9d500eda1a5edfd53147e2136f44d64e88f29898141c5d04503d06ccb871",
+      "usd": "assets/grasp_objects/scanned/gso_WHALE_WHISTLE_6PCS_SET.usdc",
+      "size_m": [
+        0.06696154644193819,
+        0.05500000000000001,
+        0.03813481519173552
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.9433725567625268,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          0.0001177499999999998,
+          0.0120123
+        ],
+        "width": 0.054714,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Kong_Puppy_Teething_Rubber_Small_Pink",
+      "family": "play_object",
+      "source": "GSO",
+      "source_identity": "Kong_Puppy_Teething_Rubber_Small_Pink",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Kong_Puppy_Teething_Rubber_Small_Pink.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d1d78efbaf284b525c43e845ebd19cae419de5c475e6d129c289ff355964a32e",
+      "usd": "assets/grasp_objects/scanned/gso_Kong_Puppy_Teething_Rubber_Small_Pink.usdc",
+      "size_m": [
+        0.04446933338649596,
+        0.04447813960047463,
+        0.07149882101999028
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 1.0,
+      "grasp_local": {
+        "surface": [
+          -4.2099999999999776e-05,
+          0.0,
+          0.0284221
+        ],
+        "width": 0.0381856,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Crayola_Crayons_24_count",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Crayola_Crayons_24_count",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Crayola_Crayons_24_count.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "90cb7cdab7fe22c892d64ee81868681d95dadaea4f37702852f77595325a4f20",
+      "usd": "assets/grasp_objects/scanned/gso_Crayola_Crayons_24_count.usdc",
+      "size_m": [
+        0.08510960213883785,
+        0.05499999999999999,
+        0.02098639494144385
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7129031739496139,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0003858999999999998,
+          0.0096672
+        ],
+        "width": 0.051557,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Crayola_Crayons_120_crayons",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Crayola_Crayons_120_crayons",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Crayola_Crayons_120_crayons.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ff58432e7574285e79eae24cb5b6406cc5f62b91813ae1793e9fc4b26de32c53",
+      "usd": "assets/grasp_objects/scanned/gso_Crayola_Crayons_120_crayons.usdc",
+      "size_m": [
+        0.09040416551490191,
+        0.055,
+        0.02587297680729654
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.38677990729590234,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00011334999999999991,
+          0.0128016
+        ],
+        "width": 0.051908300000000004,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Crayola_Washable_Sidewalk_Chalk_16_pack",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Crayola_Washable_Sidewalk_Chalk_16_pack",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Crayola_Washable_Sidewalk_Chalk_16_pack.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "e3ee0604e614cbc3e340449a97bf301c74abcea20db6d5b7e264a711e93f0b14",
+      "usd": "assets/grasp_objects/scanned/gso_Crayola_Washable_Sidewalk_Chalk_16_pack.usdc",
+      "size_m": [
+        0.08806362815521826,
+        0.05500000000000001,
+        0.05348629550163933
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5824290778135757,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          0.00032569999999999995,
+          0.025045
+        ],
+        "width": 0.0516206,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "b5c7bee5f0ae1f4edd7b0d6ca2d4616f0461d0cc9e01a05410cbe27607361395",
+      "usd": "assets/grasp_objects/scanned/gso_KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces.usdc",
+      "size_m": [
+        0.0570705000675998,
+        0.05499999999999999,
+        0.05248239648759397
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3061089365068842,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0005441500000000002,
+          0.0193248
+        ],
+        "width": 0.0456294,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Mattel_SKIP_BO_Card_Game",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Mattel_SKIP_BO_Card_Game",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Mattel_SKIP_BO_Card_Game.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "099e73d645b9f97c94e31ec7a824fef529b395bcf809d32648c18b4a8e6a91be",
+      "usd": "assets/grasp_objects/scanned/gso_Mattel_SKIP_BO_Card_Game.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.05353851752608933,
+        0.013057528467614033
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5340088775872331,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          8.38499999999999e-05,
+          0.0065191
+        ],
+        "width": 0.0517351,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "943891d2a64b76ea730e6612dc697925d66cee4b60118441c0d7bdefda9af267",
+      "usd": "assets/grasp_objects/scanned/gso_Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules.usdc",
+      "size_m": [
+        0.054999999999999986,
+        0.05521109212689194,
+        0.040122938972740635
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3223223845955163,
+      "grasp_local": {
+        "surface": [
+          -0.00025950000000000105,
+          0.0,
+          0.0192548
+        ],
+        "width": 0.048864000000000005,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "c3a15f34c59373fe43cfcf2b6d86ac6e62f98389c9368c6f63de5a83d7738dfc",
+      "usd": "assets/grasp_objects/scanned/gso_Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ.usdc",
+      "size_m": [
+        0.06891846266331925,
+        0.055,
+        0.02384607260092684
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.33540575200940304,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          7.254999999999935e-05,
+          0.0117648
+        ],
+        "width": 0.0501403,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nestle_Nips_Hard_Candy_Peanut_Butter",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Nestle_Nips_Hard_Candy_Peanut_Butter",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nestle_Nips_Hard_Candy_Peanut_Butter.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "cf4b1e8300b26bd25865caf77f352de977cf6ec645b61f654a02f42fde9f4036",
+      "usd": "assets/grasp_objects/scanned/gso_Nestle_Nips_Hard_Candy_Peanut_Butter.usdc",
+      "size_m": [
+        0.08547542107459234,
+        0.055,
+        0.022406243165726564
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5304750153018432,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -5.044999999999876e-05,
+          0.0111588
+        ],
+        "width": 0.046996800000000005,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "518e6325d4118e21037ae03403e372f19b661329737806e9185548e4f2450743",
+      "usd": "assets/grasp_objects/scanned/gso_Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count.usdc",
+      "size_m": [
+        0.08338515548524641,
+        0.05500000000000001,
+        0.055974505386603854
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5528579786233215,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00017299999999999954,
+          0.0275591
+        ],
+        "width": 0.0545988,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nips_Hard_Candy_Rich_Creamy_Butter_Rum_4_oz_1133_g",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Nips_Hard_Candy_Rich_Creamy_Butter_Rum_4_oz_1133_g",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nips_Hard_Candy_Rich_Creamy_Butter_Rum_4_oz_1133_g.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "373c95e5b505d0ff0d12916dbf282739749ff084d86db95153055fc993176716",
+      "usd": "assets/grasp_objects/scanned/gso_Nips_Hard_Candy_Rich_Creamy_Butter_Rum_4_oz_1133_g.usdc",
+      "size_m": [
+        0.09261805109966909,
+        0.055,
+        0.024584300235535823
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5983310660321101,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          -9.460000000000024e-05,
+          0.0121908
+        ],
+        "width": 0.052338800000000005,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Black_Forest_Fruit_Snacks_28_Pack_Grape",
+      "family": "carton",
+      "source": "GSO",
+      "source_identity": "Black_Forest_Fruit_Snacks_28_Pack_Grape",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Black_Forest_Fruit_Snacks_28_Pack_Grape.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "ef65e514539789864dd72151872c9ed81fffc4e62eafe66a76c1135a9f50542c",
+      "usd": "assets/grasp_objects/scanned/gso_Black_Forest_Fruit_Snacks_28_Pack_Grape.usdc",
+      "size_m": [
+        0.06308771853188767,
+        0.05500000000000001,
+        0.019043934961136204
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.22366860751429457,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -7.750000000000118e-05,
+          0.0094877
+        ],
+        "width": 0.0487183,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "6285ef608220efd0d21a7e5d55c604103440f776b5392afdee29a30249116fc8",
+      "usd": "assets/grasp_objects/scanned/gso_Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.039727377157206784,
+        0.027310719212892055
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4929199003105896,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.00020954999999999932,
+          0.0131955
+        ],
+        "width": 0.038681,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Marc_Anthony_True_Professional_Oil_of_Morocco_Argan_Oil_Treatment",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "Marc_Anthony_True_Professional_Oil_of_Morocco_Argan_Oil_Treatment",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Marc_Anthony_True_Professional_Oil_of_Morocco_Argan_Oil_Treatment.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "47ff38edf0270b0ce7ffbe8b029c3eb4628c36cc01757ed6037e10d41a213761",
+      "usd": "assets/grasp_objects/scanned/gso_Marc_Anthony_True_Professional_Oil_of_Morocco_Argan_Oil_Treatment.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.045367336623233084,
+        0.027078805946306465
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6774292506863968,
+      "grasp_local": {
+        "surface": [
+          -6.938893903907228e-18,
+          3.415000000000015e-05,
+          0.0129461
+        ],
+        "width": 0.044159000000000004,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Krill_Oil",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "Krill_Oil",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Krill_Oil.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "43a1922e1231df8b2c0e9c528f1abe6e855117bb8fee9db49c62a88f06dcabcf",
+      "usd": "assets/grasp_objects/scanned/gso_Krill_Oil.usdc",
+      "size_m": [
+        0.04010411746777941,
+        0.040030965369650076,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7405070722658137,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          6.644999999999915e-05,
+          0.0358622
+        ],
+        "width": 0.0397297,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_JarroSil_Activated_Silicon",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "JarroSil_Activated_Silicon",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/JarroSil_Activated_Silicon.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "dca8bb2c983120ad97822203e0bd9f52138c97c5c0582e698cb778093ec3cdd0",
+      "usd": "assets/grasp_objects/scanned/gso_JarroSil_Activated_Silicon.usdc",
+      "size_m": [
+        0.0993065777320516,
+        0.05499999999999999,
+        0.04230561110131205
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.9101242713938469,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.0001198500000000012,
+          0.0210807
+        ],
+        "width": 0.0542622,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_YumYum_D3_Liquid",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "YumYum_D3_Liquid",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/YumYum_D3_Liquid.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "20a5cc943b2f66f950c243377e11529ecdf64c20c5f84dcf700ad0e7e3916649",
+      "usd": "assets/grasp_objects/scanned/gso_YumYum_D3_Liquid.usdc",
+      "size_m": [
+        0.10014876897441066,
+        0.03443014905960829,
+        0.032456669168736935
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 1.0,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0005179999999999994,
+          0.0154504
+        ],
+        "width": 0.0318837,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Black_Elderberry_Syrup_54_oz_Gaia_Herbs",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "Black_Elderberry_Syrup_54_oz_Gaia_Herbs",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Black_Elderberry_Syrup_54_oz_Gaia_Herbs.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "7c7b87daa4dbe8ae64c44afe0fa6a12679ecdcfdf382df2eef456a0e0bcaa938",
+      "usd": "assets/grasp_objects/scanned/gso_Black_Elderberry_Syrup_54_oz_Gaia_Herbs.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.04527555847115575,
+        0.04402005516590925
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7573469022639993,
+      "grasp_local": {
+        "surface": [
+          6.938893903907228e-18,
+          0.00011105000000000143,
+          0.0218107
+        ],
+        "width": 0.0428464,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Orbit_Bubblemint_Mini_Bottle_6_ct",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "Orbit_Bubblemint_Mini_Bottle_6_ct",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Orbit_Bubblemint_Mini_Bottle_6_ct.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "849bb294ddf4b8e5472d6ed4a91cf422fa2eaeb21cacd31c040ff79b4387cf33",
+      "usd": "assets/grasp_objects/scanned/gso_Orbit_Bubblemint_Mini_Bottle_6_ct.usdc",
+      "size_m": [
+        0.08786850021168174,
+        0.05499999999999999,
+        0.02887203379651508
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.41574503725591816,
+      "grasp_local": {
+        "surface": [
+          0.007029480016934542,
+          0.001812649999999999,
+          0.0143863
+        ],
+        "width": 0.0467506,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original",
+      "family": "bottle",
+      "source": "GSO",
+      "source_identity": "Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "099eaa6294253b68ee1e0e3a7fdc2e9467eee625fdd6398072f00ff87d98524f",
+      "usd": "assets/grasp_objects/scanned/gso_Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original.usdc",
+      "size_m": [
+        0.10999999999999999,
+        0.045486106268153616,
+        0.035963012337332984
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6332983605653424,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          4.550000000000734e-06,
+          0.0172329
+        ],
+        "width": 0.044444,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_5_HTP",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "5_HTP",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/5_HTP.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "0cdd0eed451a554915429ea61261d6c065efd3a1adcc6e0166c5a6a5a92d8547",
+      "usd": "assets/grasp_objects/scanned/gso_5_HTP.usdc",
+      "size_m": [
+        0.04277655373239093,
+        0.04284346259087272,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8123956853888895,
+      "grasp_local": {
+        "surface": [
+          2.3499999999999216e-05,
+          0.0,
+          0.035788
+        ],
+        "width": 0.042658100000000004,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Beta_Glucan",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Beta_Glucan",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Beta_Glucan.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "361bd86a712c2cb03d262d8f4fecb819c4de68c51a1e2f8695e867b8ac1fcbbb",
+      "usd": "assets/grasp_objects/scanned/gso_Beta_Glucan.usdc",
+      "size_m": [
+        0.040000068945900594,
+        0.03981713742072554,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7394121993168631,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          1.370000000000017e-05,
+          0.035709
+        ],
+        "width": 0.039764900000000006,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Creatine_Monohydrate",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Creatine_Monohydrate",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Creatine_Monohydrate.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "97c08a9be497ff96db9abecfb79f543adc2e1bbb4ddbe86c4f4b5bf0ac44dbda",
+      "usd": "assets/grasp_objects/scanned/gso_Creatine_Monohydrate.usdc",
+      "size_m": [
+        0.05035172938228824,
+        0.050336157696538444,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.392065662016551,
+      "grasp_local": {
+        "surface": [
+          3.469446951953614e-18,
+          5.6250000000000744e-05,
+          0.0352346
+        ],
+        "width": 0.0498161,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_NattoMax",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "NattoMax",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/NattoMax.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "5d7a676b62dfebc97f052c9b1696da22d9ac71a55c40b22165b33cae27697dc2",
+      "usd": "assets/grasp_objects/scanned/gso_NattoMax.usdc",
+      "size_m": [
+        0.04289611661956519,
+        0.04285141985456861,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8123405197234433,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          2.3350000000000107e-05,
+          0.0357285
+        ],
+        "width": 0.042686100000000005,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Bifidus_Balance_FOS",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Bifidus_Balance_FOS",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Bifidus_Balance_FOS.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "5d81afcff0893547fce78d41a3cd5eb0f80094514ee4dbacd1ce67597aafeec4",
+      "usd": "assets/grasp_objects/scanned/gso_Bifidus_Balance_FOS.usdc",
+      "size_m": [
+        0.04025070944431175,
+        0.039804240953252634,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.74699569761964,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          2.0499999999999685e-05,
+          0.0358848
+        ],
+        "width": 0.03964,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_IsoRich_Soy",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "IsoRich_Soy",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/IsoRich_Soy.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "212c9286c3809cf0b1230ef430639be43f0d6afbfd7e5aa343cb2af5c20c02d5",
+      "usd": "assets/grasp_objects/scanned/gso_IsoRich_Soy.usdc",
+      "size_m": [
+        0.052241648796205034,
+        0.051862992335321635,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4276875120420815,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -3.709999999999998e-05,
+          0.0356618
+        ],
+        "width": 0.0513302,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Folic_Acid",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Folic_Acid",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Folic_Acid.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "be946dd7774dff8083b8f58e3869f5744a7cfcd64cd9f38d1ba131fc959765df",
+      "usd": "assets/grasp_objects/scanned/gso_Folic_Acid.usdc",
+      "size_m": [
+        0.0409045817103639,
+        0.04093556233761517,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8607529362879182,
+      "grasp_local": {
+        "surface": [
+          -9.099999999999733e-06,
+          3.469446951953614e-18,
+          0.0356335
+        ],
+        "width": 0.040500400000000006,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Lactoferrin",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Lactoferrin",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Lactoferrin.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "bcdfcac08ef3939d6cf3c0e07983f350d7882bf4cc6b84af3f625cd2581ff0b6",
+      "usd": "assets/grasp_objects/scanned/gso_Lactoferrin.usdc",
+      "size_m": [
+        0.04137355627664993,
+        0.04137520682968067,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7254346821212527,
+      "grasp_local": {
+        "surface": [
+          0.00012024999999999883,
+          0.0,
+          0.0356528
+        ],
+        "width": 0.0409735,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Mastic_Gum",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Mastic_Gum",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Mastic_Gum.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "4e7f4d8264cb7a3c48bc5db434f8a1263e2ee1e0c0be3fb66f17f503cb5f8749",
+      "usd": "assets/grasp_objects/scanned/gso_Mastic_Gum.usdc",
+      "size_m": [
+        0.040084175464450755,
+        0.04007648180737437,
+        0.07200000000000001
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7410779300958501,
+      "grasp_local": {
+        "surface": [
+          3.469446951953614e-18,
+          -3.879999999999856e-05,
+          0.0358984
+        ],
+        "width": 0.0396216,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "10dacfea3a43c935dff7dd1f81b8b4c59d35754bd2e5ef08ee2cf20f4ddc0093",
+      "usd": "assets/grasp_objects/scanned/gso_Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold.usdc",
+      "size_m": [
+        0.11000000000000001,
+        0.037725245838086854,
+        0.03735922716306125
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.8169406893583445,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -9.884999999999929e-05,
+          0.0171351
+        ],
+        "width": 0.0352908,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "11f27bdee8447addd7063468f9987ccedc5deba695292326ff0a5b5d72071596",
+      "usd": "assets/grasp_objects/scanned/gso_Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister.usdc",
+      "size_m": [
+        0.07430591750157917,
+        0.05499999999999999,
+        0.031158310263880912
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.4981444538663751,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.0008380000000000002,
+          0.0134914
+        ],
+        "width": 0.0490706,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_QAbsorb_CoQ10",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "QAbsorb_CoQ10",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/QAbsorb_CoQ10.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "08fd6a5f26fd3cfa05b03cb6690a46656721013d702e27b84df8b265c2962ea9",
+      "usd": "assets/grasp_objects/scanned/gso_QAbsorb_CoQ10.usdc",
+      "size_m": [
+        0.04129598903528148,
+        0.04133878548571002,
+        0.072
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.724505994227016,
+      "grasp_local": {
+        "surface": [
+          -4.4000000000000636e-05,
+          -3.469446951953614e-18,
+          0.0357096
+        ],
+        "width": 0.0410617,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Pet_Dophilus_powder",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Pet_Dophilus_powder",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Pet_Dophilus_powder.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "fa67177e6ddebd21f817cf5798a9d79f346d909b1f133b2ea3786771d5351ba7",
+      "usd": "assets/grasp_objects/scanned/gso_Pet_Dophilus_powder.usdc",
+      "size_m": [
+        0.0390083349509655,
+        0.039160978590760065,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7044552026282634,
+      "grasp_local": {
+        "surface": [
+          1.9949999999999482e-05,
+          3.469446951953614e-18,
+          0.0355813
+        ],
+        "width": 0.038868799999999995,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": false,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz",
+      "family": "canister",
+      "source": "GSO",
+      "source_identity": "Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "d11b1468564efbdd8c0ba7d410710929a395d34c9383c033bc208c60903e3d0d",
+      "usd": "assets/grasp_objects/scanned/gso_Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz.usdc",
+      "size_m": [
+        0.10715902267288363,
+        0.05499999999999999,
+        0.045337267828703676
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5767778632384756,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -4.239999999999973e-05,
+          0.0226107
+        ],
+        "width": 0.048093899999999995,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Brother_Ink_Cartridge_Magenta_LC75M",
+      "family": "cartridge",
+      "source": "GSO",
+      "source_identity": "Brother_Ink_Cartridge_Magenta_LC75M",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Brother_Ink_Cartridge_Magenta_LC75M.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "44af3d27df1730a4b51f8c3e1c4ff080bbd5817d2847ec60fed46f2c350e861e",
+      "usd": "assets/grasp_objects/scanned/gso_Brother_Ink_Cartridge_Magenta_LC75M.usdc",
+      "size_m": [
+        0.09212488621299038,
+        0.05500000000000001,
+        0.017370102749298434
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.6266924906550653,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          2.0799999999999638e-05,
+          0.007385
+        ],
+        "width": 0.054808800000000005,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Dell_Ink_Cartridge",
+      "family": "cartridge",
+      "source": "GSO",
+      "source_identity": "Dell_Ink_Cartridge",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Dell_Ink_Cartridge.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "5206aad503b70a5c7fb90755b1c44769f20a22ca091e2e230a0ab5df172992d0",
+      "usd": "assets/grasp_objects/scanned/gso_Dell_Ink_Cartridge.usdc",
+      "size_m": [
+        0.06998220712489156,
+        0.055,
+        0.023551928448753267
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.45528749459737206,
+      "grasp_local": {
+        "surface": [
+          -0.005598576569991326,
+          -0.0004788999999999991,
+          0.0115616
+        ],
+        "width": 0.04704,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Canon_Ink_Cartridge_Green_6",
+      "family": "cartridge",
+      "source": "GSO",
+      "source_identity": "Canon_Ink_Cartridge_Green_6",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Canon_Ink_Cartridge_Green_6.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "0589ee4ecd1d7331b24bbd9ebc0e9e7880b52aff04362bab6dc400b1257bb044",
+      "usd": "assets/grasp_objects/scanned/gso_Canon_Ink_Cartridge_Green_6.usdc",
+      "size_m": [
+        0.08874136223824092,
+        0.05499999999999999,
+        0.020642239845503618
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.5755589862557993,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          -0.0004911499999999992,
+          0.0101734
+        ],
+        "width": 0.0459316,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "gso_Canon_Pixma_Ink_Cartridge_251_M",
+      "family": "cartridge",
+      "source": "GSO",
+      "source_identity": "Canon_Pixma_Ink_Cartridge_251_M",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Canon_Pixma_Ink_Cartridge_251_M.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "b6881599f7c8c612d991e02e38627f65c26321a7d125094cd2c50bc36efb0f2e",
+      "usd": "assets/grasp_objects/scanned/gso_Canon_Pixma_Ink_Cartridge_251_M.usdc",
+      "size_m": [
+        0.08302536678800287,
+        0.017961913542896973,
+        0.07199999999999998
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7429369775609194,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.0003408999999999999,
+          0.0014458
+        ],
+        "width": 0.0162511,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield",
+      "family": "cartridge",
+      "source": "GSO",
+      "source_identity": "Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "7402b26bc4ef0acaea2e162e5795ab7fb347fb60d1b5e8fd4febefc00fbdcfa2",
+      "usd": "assets/grasp_objects/scanned/gso_Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield.usdc",
+      "size_m": [
+        0.10242675966106352,
+        0.05499999999999999,
+        0.02977615898861943
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.7449123719847527,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00042230000000000045,
+          0.0141156
+        ],
+        "width": 0.0513267,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Epson_UltraChrome_T0543_Ink_Cartridge_Magenta_1pack",
+      "family": "cartridge",
+      "source": "GSO",
+      "source_identity": "Epson_UltraChrome_T0543_Ink_Cartridge_Magenta_1pack",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Epson_UltraChrome_T0543_Ink_Cartridge_Magenta_1pack.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "e9ce67e231199f7badf9230b7a76730269c3155c1575a77072f2c7dad0fcd8dc",
+      "usd": "assets/grasp_objects/scanned/gso_Epson_UltraChrome_T0543_Ink_Cartridge_Magenta_1pack.usdc",
+      "size_m": [
+        0.0713643937418606,
+        0.015693852015082575,
+        0.07200000000000001
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.631529637673666,
+      "grasp_local": {
+        "surface": [
+          0.0,
+          0.00033964999999999993,
+          0.0179738
+        ],
+        "width": 0.0133653,
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": false
+      },
+      "split": "train"
+    },
+    {
+      "id": "gso_Shurtape_Gaffers_Tape_Silver_2_x_60_yd",
+      "family": "tape_roll",
+      "source": "GSO",
+      "source_identity": "Shurtape_Gaffers_Tape_Silver_2_x_60_yd",
+      "source_url": "https://storage.googleapis.com/kubric-public/assets/GSO/Shurtape_Gaffers_Tape_Silver_2_x_60_yd.tar.gz",
+      "license": "CC BY-SA 4.0",
+      "credit": "Google Scanned Objects via Kubric",
+      "archive_sha256": "37ddeee7dee9a3301ed744009d8e80fdfcfdf53a0e936696cf55c81ef2fe288f",
+      "usd": "assets/grasp_objects/scanned/gso_Shurtape_Gaffers_Tape_Silver_2_x_60_yd.usdc",
+      "size_m": [
+        0.05514334819795744,
+        0.05500000000000001,
+        0.01769540327635475
+      ],
+      "scale": 1.0,
+      "source_to_model_scale": 0.3600904285588302,
+      "grasp_local": {
+        "surface": [
+          0.020693200000000002,
+          0.0,
+          0.0088274
+        ],
+        "width": 0.013816100000000001,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "annulus_00",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_00",
+      "usd": "assets/grasp_objects/scanned/annulus_00.usdc",
+      "size_m": [
+        0.06486668191450914,
+        0.06486668191450914,
+        0.020219122612247974
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.023897099999999998,
+          0.0,
+          0.0101096
+        ],
+        "width": 0.0172052,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_01",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_01",
+      "usd": "assets/grasp_objects/scanned/annulus_01.usdc",
+      "size_m": [
+        0.06771847010515343,
+        0.06771847010515343,
+        0.028930558386330726
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.026025649999999997,
+          0.0,
+          0.0144653
+        ],
+        "width": 0.0157505,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_02",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_02",
+      "usd": "assets/grasp_objects/scanned/annulus_02.usdc",
+      "size_m": [
+        0.06325051240139132,
+        0.06325051240139132,
+        0.028690614242976902
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.02401155,
+          0.0,
+          0.0143453
+        ],
+        "width": 0.015342000000000001,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_03",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_03",
+      "usd": "assets/grasp_objects/scanned/annulus_03.usdc",
+      "size_m": [
+        0.06906915086467998,
+        0.06906915086467998,
+        0.019321983600130842
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.0261983,
+          0.0,
+          0.009661
+        ],
+        "width": 0.016761699999999997,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_04",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_04",
+      "usd": "assets/grasp_objects/scanned/annulus_04.usdc",
+      "size_m": [
+        0.053036105247640575,
+        0.053036105247640575,
+        0.016330033253354925
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.01986285,
+          0.0,
+          0.008165
+        ],
+        "width": 0.013480599999999999,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_05",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_05",
+      "usd": "assets/grasp_objects/scanned/annulus_05.usdc",
+      "size_m": [
+        0.05864131400879698,
+        0.05864131400879698,
+        0.02001677698774626
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.0213945,
+          0.0,
+          0.0100084
+        ],
+        "width": 0.0160179,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_06",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_06",
+      "usd": "assets/grasp_objects/scanned/annulus_06.usdc",
+      "size_m": [
+        0.06927484740900253,
+        0.06927484740900253,
+        0.02092625731360375
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.02661535,
+          0.0,
+          0.0104631
+        ],
+        "width": 0.016120600000000002,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_07",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_07",
+      "usd": "assets/grasp_objects/scanned/annulus_07.usdc",
+      "size_m": [
+        0.06393605684960364,
+        0.06393605684960364,
+        0.027171984223677538
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.0255024,
+          0.0,
+          0.013586
+        ],
+        "width": 0.012999899999999998,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_08",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_08",
+      "usd": "assets/grasp_objects/scanned/annulus_08.usdc",
+      "size_m": [
+        0.06484679333558147,
+        0.06484679333558147,
+        0.01774504498691223
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.02607475,
+          0.0,
+          0.0088725
+        ],
+        "width": 0.012754000000000001,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_09",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_09",
+      "usd": "assets/grasp_objects/scanned/annulus_09.usdc",
+      "size_m": [
+        0.05188156859660241,
+        0.05188156859660241,
+        0.019813663631602342
+      ],
+      "scale": 1.0,
+      "split": "train",
+      "grasp_local": {
+        "surface": [
+          0.01975725,
+          0.0,
+          0.0099068
+        ],
+        "width": 0.012530899999999998,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_10",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_10",
+      "usd": "assets/grasp_objects/scanned/annulus_10.usdc",
+      "size_m": [
+        0.06103223084761275,
+        0.06103223084761275,
+        0.014084328940059242
+      ],
+      "scale": 1.0,
+      "split": "holdout",
+      "grasp_local": {
+        "surface": [
+          0.023500800000000002,
+          0.0,
+          0.0070422
+        ],
+        "width": 0.014143799999999998,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    },
+    {
+      "id": "annulus_11",
+      "family": "tape_roll",
+      "source": "procedural",
+      "source_identity": "annulus_11",
+      "usd": "assets/grasp_objects/scanned/annulus_11.usdc",
+      "size_m": [
+        0.06358435107215034,
+        0.06358435107215034,
+        0.028756578602652606
+      ],
+      "scale": 1.0,
+      "split": "holdout",
+      "grasp_local": {
+        "surface": [
+          0.02326155,
+          0.0,
+          0.0143783
+        ],
+        "width": 0.0172049,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "yaw_valid": true,
+        "radial_rim": true
+      }
+    }
+  ],
+  "rejected": [
+    "BABY_CAR",
+    "My_First_Rolling_Lion",
+    "Android_Figure_Panda",
+    "Craftsman_Grip_Screwdriver_Phillips_Cushion",
+    "Cole_Hardware_Mini_Honey_Dipper",
+    "Cole_Hardware_Hammer_Black",
+    "OXO_Cookie_Spatula",
+    "Pony_C_Clamp_1440",
+    "Magnifying_Glassassrt",
+    "Nintendo_2DS_Crimson_Red",
+    "BlackBlack_Nintendo_3DSXL",
+    "3D_Dollhouse_Swing",
+    "BAGEL_WITH_CHEESE",
+    "TWIST_SHAPE",
+    "TWISTED_PUZZLE",
+    "Google_Cardboard_Original_package",
+    "3M_Vinyl_Tape_Green_1_x_36_yd",
+    "Shurtape_30_Day_Removal_UV_Delct_15",
+    "Shurtape_Tape_Purple_CP28"
+  ]
+}

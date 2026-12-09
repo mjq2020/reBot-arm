@@ -1,0 +1,15 @@
+{
+  "extends": "c1_v9_b3_stable.json",
+  "implementation": {
+    "stage": "C1_V9_C_yaw_stable"
+  },
+  "observation": {
+    "policy_state": "gripper_z_dyaw"
+  },
+  "model": {
+    "spatial_projection": "spatial_moments"
+  },
+  "handoff_guidance": {
+    "yaw_loss_weight": 4.0
+  }
+}

@@ -8,11 +8,61 @@ from pxr import Usd, UsdGeom
 from tensordict import TensorDict
 
 from grasping.approach import ApproachReward
+from grasping.config import load_config
 from grasping.history import RGBHistory
 from grasping.model import GraspActor, runner_config
 
 
 class TestPolicyExpansion(unittest.TestCase):
+    def test_chunked_visual_backward_matches_full_minibatch(self):
+        torch.manual_seed(19)
+        rgb = torch.randint(256, (7, 12, 48, 80), dtype=torch.uint8)
+        obs = TensorDict({"rgb": rgb, "policy": torch.randn(7, 27)}, [7])
+        actor = GraspActor(obs, {"actor": ["policy", "rgb"]}, "actor", 6)
+        actions = actor(obs)
+        actions.square().mean().backward()
+        reference = {n: v.grad.clone() for n, v in actor.named_parameters() if v.grad is not None}
+        actor.zero_grad(set_to_none=True)
+        actor.visual_microbatch_size = 3
+        chunked = actor(obs)
+        torch.testing.assert_close(chunked, actions)
+        chunked.square().mean().backward()
+        for name, value in actor.named_parameters():
+            if name in reference:
+                torch.testing.assert_close(value.grad, reference[name], atol=1e-7, rtol=1e-4)
+
+    def test_double_capacity_preserves_actions_and_activates_new_units(self):
+        torch.manual_seed(47)
+        presets = Path(__file__).resolve().parents[1] / "configs/experiments"
+        old, wide = [load_config(presets / f"c1_visible_or_hold_tabletops_sim2real_moderate{suffix}.json")
+                     for suffix in ("", "_actor2x")]
+        obs = TensorDict({"rgb": torch.randint(256, (8, 12, 90, 160), dtype=torch.uint8),
+                          "policy": torch.randn(8, 27)}, [8])
+
+        def actor(spec):
+            runner = runner_config(spec)
+            args = runner["actor"].copy()
+            args.pop("class_name")
+            return GraspActor(obs, runner["obs_groups"], "actor", 6, **args)
+
+        teacher, student = actor(old), actor(wide)
+        teacher.obs_normalizer.update(obs["policy"] * 3 + 2)
+        student.initialize_wider_actor(teacher.state_dict(), old, wide)
+        actions = student(obs)
+        torch.testing.assert_close(actions, teacher(obs), atol=1e-6, rtol=1e-5)
+        torch.testing.assert_close(student.distribution.std_param, teacher.distribution.std_param)
+        n = old["model"]["actor_hidden_dims"][-1]
+        optim = torch.optim.SGD(student.parameters(), lr=.01)
+        actions.square().mean().backward()
+        self.assertGreater(student.mlp[-1].weight.grad[:, n:].abs().sum().item(), 0.)
+        optim.step()
+        optim.zero_grad()
+        student(obs).square().mean().backward()
+        self.assertGreater(student.encoder[0].weight.grad[24:].abs().sum().item(), 0.)
+        with self.assertRaisesRegex(ValueError, "adaptive_pool_hw"):
+            student.initialize_wider_actor(teacher.state_dict(), old,
+                                           {**wide, "model": {**wide["model"], "adaptive_pool_hw": [10, 6]}})
+
     def test_old_actions_match_and_finer_grid_can_learn(self):
         torch.manual_seed(32)
         rgb = torch.randint(256, (2, 12, 90, 160), dtype=torch.uint8)
@@ -36,6 +86,22 @@ class TestPolicyExpansion(unittest.TestCase):
 
 
 class TestHistory(unittest.TestCase):
+    def test_camera_skew_with_partial_same_step_reset(self):
+        cfg = {"image_history_policy_steps": 4}
+        history = RGBHistory(cfg, 3, 1, 1, "cpu", max_delay=4)
+        delay = torch.tensor([1, 0, 4])
+        for t in range(12):
+            frame = torch.full((3, 3, 1, 1), t, dtype=torch.uint8)
+            obs = history.sample(frame, t, torch.full((3,), t == 0), delay)
+            for lane, lag in enumerate(delay.tolist()):
+                self.assertEqual(obs[lane, ::3, 0, 0].tolist(), [max(0, t-lag-age) for age in (3, 2, 1, 0)])
+        reset = history.sample(torch.full_like(frame, 90), t, torch.tensor([True, False, True]), delay)
+        self.assertTrue(reset[0].eq(90).all())
+        self.assertTrue(torch.equal(reset[1], obs[1]))
+        after = history.sample(torch.full_like(frame, 80), t+1, torch.zeros(3, dtype=torch.bool), delay)
+        self.assertTrue(after[0].eq(90).all())
+        self.assertTrue(after[2].eq(90).all())
+
     def test_temporal_order_and_reset_inside_same_step(self):
         for ages in ([1, 0], [6, 3, 1, 0]):
             cfg = {"image_history_policy_steps": len(ages), "image_history_offsets": ages}

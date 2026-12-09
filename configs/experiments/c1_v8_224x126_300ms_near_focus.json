@@ -1,0 +1,11 @@
+{
+  "extends": "c1_actor2x_224x126_300ms_v8_observation.json",
+  "observation": {
+    "near_focus_blur": {
+      "episode_probability": 0.5,
+      "full_blur_distance_m": 0.08,
+      "clear_distance_m": 0.18,
+      "sigma_px": 1.2
+    }
+  }
+}

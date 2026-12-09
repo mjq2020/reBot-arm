@@ -1,0 +1,9 @@
+{
+  "extends": "c1_cosine.json",
+  "ppo": {
+    "learning_rate": 0.00015,
+    "num_envs": 64,
+    "num_mini_batches": 16,
+    "save_interval": 25
+  }
+}

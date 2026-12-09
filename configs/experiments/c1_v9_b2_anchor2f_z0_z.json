@@ -1,0 +1,9 @@
+{
+  "extends": "c1_v9_b1_anchor2f_no_z.json",
+  "implementation": {
+    "stage": "C1_V9_B2_anchor2f_z0_z"
+  },
+  "observation": {
+    "policy_state": "gripper_z0_z"
+  }
+}

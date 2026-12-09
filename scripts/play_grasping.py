@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 parser = argparse.ArgumentParser()
 parser.add_argument("--checkpoint", required=True)
 parser.add_argument("--outdir", required=True)
-parser.add_argument("--objects", type=int, choices=range(9), default=3)
+parser.add_argument("--objects", type=int, choices=range(9))
 parser.add_argument("--cycles", type=int, default=1, help="0 repeats until stopped")
 parser.add_argument("--stream", action="store_true")
 parser.add_argument("--realtime", action="store_true")
@@ -29,6 +29,18 @@ config = Path(args.config) if args.config else (run_config if run_config.exists(
 from grasping.config import load_config
 spec = load_config(config)
 household = spec.get("household_training", {}).get("enabled", False)
+handoff = bool(spec["implementation"].get("pose_handoff"))
+visible_block = not household and bool(spec["implementation"].get("camera_visible_spawn"))
+single_mesh = household and bool(spec["implementation"].get("visibility_control"))
+if args.objects is None:
+    args.objects = 1 if visible_block or single_mesh else 3
+if single_mesh and args.objects != 1:
+    parser.error("This camera-gated mesh experiment places one object per tabletop")
+sampled_block = visible_block and args.objects == 1
+if spec["implementation"].get("visibility_control") and not (sampled_block or single_mesh):
+    parser.error("The visible-or-hold policy was trained with one randomized object slot")
+size_mm = [round(x * 1000) for x in spec["implementation"]["object_size_xyz_m"]]
+object_label = "household objects" if household else " x ".join(map(str, size_mm)) + " mm block"
 if args.trace_last and not household:
     parser.error("--trace-last requires a household config")
 if not household and args.objects not in (1, 2, 3):
@@ -38,7 +50,7 @@ out = Path(args.outdir).resolve()
 out.mkdir(parents=True, exist_ok=True)
 (out / "demo-config.json").write_text(json.dumps({
     "args": vars(args), "policy": spec["implementation"]["stage"],
-    "scope": "random household objects" if household else "fixed 3 cm cubes",
+    "scope": object_label, "sample_training_placement": sampled_block,
     "drop_side": "negative world X, beyond x=-0.60m table edge",
     "drop_joint1_rad": -2.72 if household else -2.5, "transfer_minimum_cube_bottom_world_z_m": .91,
     "objects_preserved_between_grasps": True,
@@ -114,10 +126,32 @@ try:
             from grasping.diagnosis import configure_diagnostics, record_last
             from grasping.scene import wrist_camera_mount
             configure_diagnostics(cfg)
-        env = HouseholdClearingDemo(cfg, spec)
+        if handoff:
+            from grasping.mesh_handoff import MeshPoseHandoffEnv
+
+            class MeshHandoffDemo(HouseholdClearingDemo, MeshPoseHandoffEnv):
+                def reset_policy_history(self):
+                    super().reset_policy_history()
+                    self.reset_handoff(slice(None))
+
+            env = MeshHandoffDemo(cfg, spec)
+            env.execute_grasp = True
+        else:
+            env = HouseholdClearingDemo(cfg, spec)
     else:
         add_demo_objects(cfg, args.objects)
-        env = ClearingDemoEnv(cfg, spec, args.objects)
+        if handoff:
+            from grasping.pose_handoff import PoseHandoffEnv
+
+            class HandoffDemo(ClearingDemoEnv, PoseHandoffEnv):
+                def reset_policy_history(self):
+                    super().reset_policy_history()
+                    self.reset_handoff(slice(None))
+
+            env = HandoffDemo(cfg, spec, args.objects)
+            env.execute_grasp = True
+        else:
+            env = ClearingDemoEnv(cfg, spec, args.objects)
     env.reset()
     wrapped = RslRlVecEnvWrapper(env, clip_actions=1.0)
     runner = OnPolicyRunner(wrapped, runner_config(spec), log_dir=None, device=env.device)
@@ -154,8 +188,9 @@ try:
         window = ui.Window("Grasp policy demo", width=390, height=150)
         with window.frame:
             with ui.VStack(spacing=8):
-                ui.Label(f"RGB grasp policy | {Path(args.checkpoint).stem} | " + ("household objects" if household else "3 cm cubes"))
-                ui.Label("Grasp: learned policy. Transfer / return: fixed controller.")
+                ui.Label(f"RGB grasp policy | {Path(args.checkpoint).stem} | {object_label}")
+                ui.Label("Policy aligns. Controller closes and lifts." if handoff else
+                         "Grasp: learned policy. Transfer / return: fixed controller.")
                 phase_label = ui.Label("Starting...", word_wrap=True)
         for panel in ("Layer", "Render Settings", "Content", "Console"):
             ui.Workspace.show_window(panel, False)
@@ -278,7 +313,7 @@ try:
         for _ in range(15):
             physical_joint_step(opened)
         released = env.object_position(index)
-        landed = env.in_receiver(index) if household else (float(released[0]) < -.62 and float(released[2]) < .74)
+        landed = env.in_receiver(index) if household or sampled_block else (float(released[0]) < -.62 and float(released[2]) < .74)
         if not landed:
             raise MotionFailure(f"Object removal was not confirmed: {released.tolist()}")
         env.confirm_removed(index)
@@ -301,23 +336,38 @@ try:
         while not stopping and (args.cycles == 0 or cycle < args.cycles):
             cycle += 1
             table_count = args.objects or (3 if cycle == 1 else count_rng.randint(1, 8))
-            env.begin_cycle(table_count if household else layout)
+            env.begin_cycle(table_count if household else (None if sampled_block else layout))
+            if env.transfer is not None:
+                home = env.transfer.home_q.clone()
+            wait_case = None
+            if env.visibility is not None:
+                from grasping.visibility_control import VISIBLE, EMPTY, MODES
+                mode = int(env.visibility.mode[0])
+                wait_case = MODES[mode] if mode != VISIBLE else None
+                if mode == EMPTY:
+                    table_count = 0
+                    env.remaining.clear()
             indices = sorted(env.remaining)
-            identities = {i: env.items[i]["id"] if household else f"cube_{i}" for i in indices}
-            for _ in range(5):
-                physical_joint_step(home)
-            env.reset_policy_history()
-            phase("cycle_started", cycle=cycle, objects=identities, positions=positions())
+            identities = {i: env.items[i]["id"] if household else (object_label if sampled_block else f"cube_{i}") for i in indices}
+            if not sampled_block:
+                for _ in range(5):
+                    physical_joint_step(home)
+                env.reset_policy_history()
+            phase("cycle_started", cycle=cycle, objects=identities, positions=positions(), wait_case=wait_case)
             picture(f"cycle{cycle}_initial")
             failed_attempts = 0
             failure = None
             try:
-                while env.remaining and not stopping:
-                    phase("policy_grasp", attempt=failed_attempts + 1)
+                while (env.remaining or wait_case) and not stopping:
+                    phase("policy_observe" if wait_case else "policy_grasp", attempt=failed_attempts + 1)
                     obs = env._get_observations()
                     picture(f"cycle{cycle}_remaining{len(env.remaining)}_attempt{failed_attempts+1}")
                     succeeded = False
-                    for step in range(200):
+                    horizon = env.max_episode_length + env.macro_limit if handoff else 200
+                    for step in range(env.visibility.horizon if wait_case else horizon):
+                        if handoff and ((step >= env.max_episode_length and not env.committed[0])
+                                        or env.macro_ticks[0] >= env.macro_limit):
+                            break
                         started = time.perf_counter()
                         action = policy(TensorDict(obs, batch_size=[1]))
                         obs, _, _, _, _ = env.step(action)
@@ -332,7 +382,7 @@ try:
                                    contact_n=env.finger_forces()[0].tolist(), success=bool(env.success[0]))
                         if env.success[0]:
                             index = env.active_index
-                            phase("learned_grasp_success", object=index, policy_steps=step + 1)
+                            phase("scripted_grasp_success" if handoff else "learned_grasp_success", object=index, policy_steps=step + 1)
                             picture(f"cycle{cycle}_object{index}_grasp")
                             transfer(index)
                             succeeded = True
@@ -340,6 +390,8 @@ try:
                             break
                         if env.unsafe[0] or env.lost[0] or stopping:
                             break
+                    if wait_case:
+                        break
                     if not succeeded:
                         failed_attempts += 1
                         phase("grasp_failed", consecutive_failures=failed_attempts, unsafe=bool(env.unsafe[0]),
@@ -351,18 +403,24 @@ try:
             except MotionFailure as exc:
                 failure = str(exc)
                 phase("execution_failed", detail=failure, remaining=sorted(env.remaining))
-            if household and not env.remaining and not all(env.in_receiver(i) for i in indices):
+            if (household or sampled_block) and not env.remaining and not all(env.in_receiver(i) for i in indices):
                 failure = "One or more released objects left the receiver"
             result = {"cycle": cycle, "cleared": not env.remaining and failure is None, "failure": failure,
                       "removed": table_count - len(env.remaining), "objects": table_count, "identities": identities,
                       "positions": positions(), "remaining": sorted(env.remaining)}
+            if wait_case:
+                result.update(scene=wait_case, false_start=bool(env.visibility.false_start[0]),
+                              max_tcp_drift_mm=1000 * float(env.visibility.peak_drift[0]))
+                event = "false_start" if result["false_start"] else "remained_idle"
+            else:
+                event = "table_cleared" if result["cleared"] else "cycle_incomplete"
             results.append(result)
             (out / "demo-results.json").write_text(json.dumps(results, indent=2))
-            phase("table_cleared" if result["cleared"] else "cycle_incomplete", **result)
+            phase(event, **result)
             picture(f"cycle{cycle}_finished")
             for _ in range(50 if args.stream else 5):
                 # Keep the outcome visible without driving through an obstruction.
-                if failure:
+                if failure or wait_case:
                     env.sim.render()
                     if args.realtime:
                         time.sleep(.1)

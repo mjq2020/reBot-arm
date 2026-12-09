@@ -1,9 +1,9 @@
 """PPO credits table returns across fixed motions while only learning grasp actions."""
-import math
 from collections import deque
 
 import torch
 
+from grasping.config import learning_rate_at as learning_rate_at
 from grasping.model import GraspActor, GraspPPO
 
 
@@ -32,12 +32,6 @@ class VisibilityPenaltySchedule:
             self.enabled = state["enabled"]
             self.window.clear()
             self.window.extend(state["window"])
-
-
-def learning_rate_at(ppo, iteration):
-    progress = min(1., max(0., iteration / max(1, ppo["initial_max_iterations"] - 1)))
-    return ppo["min_learning_rate"] + .5 * (ppo["learning_rate"] - ppo["min_learning_rate"]) * (
-        1 + math.cos(math.pi * progress))
 
 
 class TableActor(GraspActor):

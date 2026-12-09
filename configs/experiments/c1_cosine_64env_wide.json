@@ -1,0 +1,11 @@
+{
+  "extends": "c1_cosine_64env.json",
+  "ppo": {
+    "learning_rate": 0.00013
+  },
+  "model": {
+    "vision_encoder": "wide_cnn",
+    "conv_channels": [24, 48, 96],
+    "adaptive_pool_hw": [6, 10]
+  }
+}

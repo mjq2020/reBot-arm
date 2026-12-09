@@ -1,0 +1,21 @@
+{
+  "extends": "c1_v8_224x126_300ms_near_focus_recamera_timing.json",
+  "implementation": {
+    "visibility_control": {"empty_probability": 0.0, "offscreen_probability": 0.30},
+    "cube_color_randomization": {"enabled": false}
+  },
+  "household_training": {
+    "enabled": true,
+    "library": "assets/grasp_objects/v8_single_objects.json",
+    "split": "train",
+    "reset_render_frames": 6,
+    "count_curriculum_policy_steps": [[0, 1]],
+    "appearance": {
+      "saturation": [0.55, 0.85],
+      "value": [0.45, 0.85],
+      "roughness": [0.4, 0.8],
+      "texture_contrast": 0.65,
+      "texture_floor": 0.35
+    }
+  }
+}

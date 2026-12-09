@@ -1,0 +1,16 @@
+{
+  "extends": "c1_rect_sim2real_visible_or_hold.json",
+  "implementation": {
+    "tabletop_appearance": {
+      "weights": {
+        "honey_wood": 0.25,
+        "american_walnut_veneer": 0.15,
+        "plywood": 0.15,
+        "terrazzo_tiles": 0.15,
+        "ivory_laminate": 0.15,
+        "graphite_laminate": 0.15
+      },
+      "texture_scale_range": [0.90, 1.10]
+    }
+  }
+}

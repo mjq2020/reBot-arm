@@ -1,0 +1,14 @@
+{
+  "extends": "c1_visible_or_hold_tabletops_sim2real_moderate_actor2x.json",
+  "ppo": {"visual_microbatch_size": 32},
+  "observation": {
+    "camera_render_size_wh": [576, 324],
+    "training_image_size_wh": [320, 320],
+    "image_resize": "area_resize_full_frame",
+    "image_history_offsets": [3, 2, 1, 0]
+  },
+  "implementation": {
+    "camera_visible_spawn": {"minimum_margin_px": 18},
+    "visibility_control": {"offscreen_margin_px": 28.8, "minimum_visible_pixels": 156}
+  }
+}

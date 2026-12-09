@@ -1,0 +1,6 @@
+{
+  "extends": "c1_actor2x_224x126_100ms.json",
+  "observation": {
+    "image_history_offsets": [9, 6, 3, 0]
+  }
+}

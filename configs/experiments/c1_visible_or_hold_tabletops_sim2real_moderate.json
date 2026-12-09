@@ -1,0 +1,24 @@
+{
+  "extends": "c1_visible_or_hold_tabletops_stress.json",
+  "implementation": {
+    "sim_to_real": {
+      "camera_translation_m": 0.005,
+      "camera_rotation_deg": 4.0,
+      "tcp_calibration_m": 0.002,
+      "home_joint_offset_deg": 0.5,
+      "drive_stiffness_fraction": 0.10,
+      "drive_damping_fraction": 0.10,
+      "cartesian_command_jitter_m": 0.0004,
+      "object_mass_fraction": 0.16,
+      "object_friction_fraction": 0.16,
+      "wood_gain_fraction": 0.10,
+      "wall_gain_fraction": 0.06,
+      "rgb_exposure_fraction": 0.12,
+      "rgb_channel_gain_fraction": 0.06,
+      "rgb_noise_std_8bit": 2.0
+    },
+    "transfer_stress": {
+      "rgb_delay_probabilities": [0.70, 0.25, 0.05]
+    }
+  }
+}

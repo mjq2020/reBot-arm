@@ -1,0 +1,41 @@
+{
+  "extends": "c1_v8_j_rollin_handoff.json",
+  "task": {
+    "policy_timeout_s": 60.0
+  },
+  "reward": {
+    "time_cost_per_s": -0.10,
+    "timeout_truncation": -2.0
+  },
+  "implementation": {
+    "stage": "C1_V8_L1_closed_yaw_smooth",
+    "closed_loop_yaw": true,
+    "pose_handoff": {
+      "xy_tolerance_m": 0.010,
+      "z_tolerance_m": 0.008,
+      "yaw_tolerance_deg": 20,
+      "request_threshold": -0.3,
+      "request_steps": 3,
+      "shaped_false_request": true,
+      "near_false_request_base_cost": 0.5,
+      "near_false_request_slope": 1.5,
+      "privileged_critic": true
+    }
+  },
+  "handoff_guidance": {
+    "reference_steps": 250,
+    "random_steps": 1400,
+    "measured_yaw_teacher": true,
+    "smooth_handoff_label": true,
+    "balance_handoff_decision": true
+  },
+  "ppo": {
+    "learning_rate": 0.00008,
+    "min_learning_rate": 0.00001,
+    "entropy_coef": 0.001,
+    "min_action_std": 0.06,
+    "max_action_std": 0.35,
+    "initial_max_iterations": 6000,
+    "save_interval": 200
+  }
+}

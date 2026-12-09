@@ -1,0 +1,22 @@
+{
+  "extends": "c1_cosine_64env_wide_4frame_segmented_rect_view.json",
+  "implementation": {
+    "sim_to_real": {
+      "camera_translation_m": 0.002,
+      "camera_rotation_deg": 2.0,
+      "tcp_calibration_m": 0.001,
+      "home_joint_offset_deg": 0.2,
+      "drive_stiffness_fraction": 0.05,
+      "drive_damping_fraction": 0.05,
+      "cartesian_command_jitter_m": 0.0002,
+      "object_mass_fraction": 0.08,
+      "object_friction_fraction": 0.08,
+      "wood_gain_fraction": 0.05,
+      "wall_gain_fraction": 0.03,
+      "rgb_exposure_fraction": 0.06,
+      "rgb_channel_gain_fraction": 0.03,
+      "rgb_noise_std_8bit": 1.0,
+      "rgb_one_step_delay_probability": 0.20
+    }
+  }
+}

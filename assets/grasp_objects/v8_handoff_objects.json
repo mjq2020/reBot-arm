@@ -1,0 +1,846 @@
+{
+  "geometry_count": 24,
+  "splits": {
+    "train": 19,
+    "holdout": 5
+  },
+  "qualification": "Correct handoff and a stable >= 50 mm object lift using the programmed close/lift in a reference trial for the selected grasp pose.",
+  "objects": [
+    {
+      "id": "proc_cuboid_00",
+      "name": "proc_cuboid_00",
+      "kind": "proc_cuboid_00",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03471164321020422,
+        0.03958424202961869,
+        0.03545070105060253
+      ],
+      "mass_kg": 0.022517206684972986,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.017725350335240364
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.03471164405345917,
+        "length_m": 0.039584241807460785,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "c1261682bb133da19fde3543f86f451dc7d5808504a8b4f8088fb345be66a142"
+    },
+    {
+      "id": "proc_cuboid_05",
+      "name": "proc_cuboid_05",
+      "kind": "proc_cuboid_05",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04390603624782116,
+        0.05161529603858567,
+        0.02656380259598293
+      ],
+      "mass_kg": 0.04987706403443782,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.013281901367008686
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.043906036764383316,
+        "length_m": 0.05161529779434204,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "5e5d0ff10b1c4b77e108a8fe2ea4e9c96248da730fe6e0b5b7f52daf851ad5fb"
+    },
+    {
+      "id": "proc_cylinder_04",
+      "name": "proc_cylinder_04",
+      "kind": "proc_cylinder_04",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.049224676882504474,
+        0.049224676882504474,
+        0.03182677432627078
+      ],
+      "mass_kg": 0.06493844720739902,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.01591338776051998
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.04922467842698097,
+        "length_m": 0.04922467842698097,
+        "yaw_constrained": false
+      },
+      "usd_sha256": "2eea1b91e8a31366aaf1dbd71f05d3c3f0cbfa65d73f1af87e991a5d178f50e1"
+    },
+    {
+      "id": "proc_hex_prism_00",
+      "name": "proc_hex_prism_00",
+      "kind": "proc_hex_prism_00",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03878816567944962,
+        0.03359153684460307,
+        0.03178053635926073
+      ],
+      "mass_kg": 0.03526812466690582,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.015890268608927727
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.03359153866767883,
+        "length_m": 0.038788165897130966,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "1abb7f10769d84423b0cd7c50b6f324457bf378d9900d23607fe42f038681ab8"
+    },
+    {
+      "id": "proc_l_block_01",
+      "name": "proc_l_block_01",
+      "kind": "proc_l_block_01",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_01.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03992473750934022,
+        0.027479576291672744,
+        0.026543336259536882
+      ],
+      "mass_kg": 0.02145035726067546,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_01",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          -0.004676817450672388,
+          0.013271667994558811
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.018125941045582294,
+        "length_m": 0.0399247370660305,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "1aa8dfeea9230ad89d3c1a6b69ecbec24710d75e1121f7fe3c33ecfffc56c949"
+    },
+    {
+      "id": "proc_l_block_03",
+      "name": "proc_l_block_03",
+      "kind": "proc_l_block_03",
+      "usd": "assets/grasp_objects/procedural/proc_l_block_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04377620764636726,
+        0.050840535464884096,
+        0.029072671242141006
+      ],
+      "mass_kg": 0.04865662492711474,
+      "family": "l_block",
+      "source": "procedural",
+      "source_identity": "proc_l_block_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          -0.013090559281408787,
+          0.0,
+          0.014536336064338684
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.017595088109374046,
+        "length_m": 0.05084053426980972,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "e4e5b5b51573829c639c5e9672f249413dff5266d224b603999266f2930ef287"
+    },
+    {
+      "id": "can",
+      "name": "can",
+      "kind": "can",
+      "usd": "assets/grasp_objects/can.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.0338296894618193,
+        0.03385712905547478,
+        0.050927499586474134
+      ],
+      "mass_kg": 0.045,
+      "family": "can",
+      "source": "YCB",
+      "source_identity": "005_tomato_soup_can",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          -7.965755374801826e-05,
+          0.0,
+          0.02337165519575802
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.03278540640832649,
+        "length_m": 0.03385712951421738,
+        "yaw_constrained": false
+      },
+      "usd_sha256": "a5760bb713ca0a1d97749705d942a122229cd4cb8d09b5f3b402e05faed6d835"
+    },
+    {
+      "id": "proc_cuboid_04",
+      "name": "proc_cuboid_04",
+      "kind": "proc_cuboid_04",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_04.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.02732652860917596,
+        0.05188418599395736,
+        0.032780257865041657
+      ],
+      "mass_kg": 0.022863891545050502,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_04",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.016390128061175346
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.02732652798295021,
+        "length_m": 0.051884185522794724,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "d80ca3a18d6ab596f450ef5c082432fa63739b8aeafd3142f3b1a29ed2d51bec"
+    },
+    {
+      "id": "proc_hex_prism_05",
+      "name": "proc_hex_prism_05",
+      "kind": "proc_hex_prism_05",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04113151796845532,
+        0.035620939456898426,
+        0.028727757110964973
+      ],
+      "mass_kg": 0.026594538219058172,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.014363878406584263
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.03562093898653984,
+        "length_m": 0.04113151878118515,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "a651b782580616cdc4793687aeb51f70d80f14c1e418f07ec434789db4cb5004"
+    },
+    {
+      "id": "proc_t_block_05",
+      "name": "proc_t_block_05",
+      "kind": "proc_t_block_05",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03795526265950078,
+        0.05352915121570724,
+        0.03114387481862934
+      ],
+      "mass_kg": 0.030414655680253616,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.015571936964988708
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.014241368509829044,
+        "length_m": 0.053529150784015656,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "a6ae7ebbb51f647796111af3ae99aaaed6d6847b27469618e37c4a7b9fcd9817"
+    },
+    {
+      "id": "proc_t_block_03",
+      "name": "proc_t_block_03",
+      "kind": "proc_t_block_03",
+      "usd": "assets/grasp_objects/procedural/proc_t_block_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.05018790701137245,
+        0.04180637144841385,
+        0.030265949326127764
+      ],
+      "mass_kg": 0.0614024808468792,
+      "family": "t_block",
+      "source": "procedural",
+      "source_identity": "proc_t_block_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.015132974833250046
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.04180637001991272,
+        "length_m": 0.05018790811300278,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "23ff20485f9aa0f204404fcdcced472f361f93ee9e4daa2a2508bb94dde0dd3d"
+    },
+    {
+      "id": "c1_rect_52x26x30",
+      "name": "c1_rect_52x26x30",
+      "family": "cuboid",
+      "kind": "cuboid",
+      "usd": "assets/grasp_objects/procedural/c1_rect_52x26x30.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.052,
+        0.026,
+        0.03
+      ],
+      "mass_kg": 0.04,
+      "source": "project",
+      "source_identity": "c1_rect_52x26x30",
+      "split": "train",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.014999999664723873
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.025999998673796654,
+        "length_m": 0.052,
+        "yaw_constrained": true
+      },
+      "usd_sha256": "42e7ac6e9171d5689bda03ed626d6b18d79617b45745c270f7467a06932a785f"
+    },
+    {
+      "id": "tape_roll_44x28",
+      "name": "tape_roll_44x28",
+      "family": "tape_roll",
+      "kind": "tape_roll",
+      "usd": "assets/grasp_objects/procedural/tape_roll_44x28.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.044,
+        0.044,
+        0.028
+      ],
+      "mass_kg": 0.032,
+      "source": "project",
+      "source_identity": "tape_roll_44x28",
+      "split": "train",
+      "handoff_label": {
+        "surface": [
+          0,
+          0,
+          0.014
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "width_m": 0.044,
+        "length_m": 0.044,
+        "yaw_constrained": false
+      },
+      "usd_sha256": "60037c3f926b4dcc0a33748dd32fefa28c12fd13cb88dfd6c41e99ea5c2e8d17"
+    },
+    {
+      "id": "proc_cylinder_00",
+      "name": "proc_cylinder_00",
+      "kind": "proc_cylinder_00",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_00.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03448443802092916,
+        0.03448443802092916,
+        0.03717304890403121
+      ],
+      "mass_kg": 0.05408939280406154,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_00",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.018586523830890656
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.034484438598155975,
+        "length_m": 0.034484438598155975,
+        "yaw_constrained": false,
+        "surface_to_tcp_m": 0.001413476169109345,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "432b96a9b4d0fea07e4948396bafc2f01a0b70f786832be1fd40582a5644b757"
+    },
+    {
+      "id": "proc_rounded_box_02",
+      "name": "proc_rounded_box_02",
+      "kind": "proc_rounded_box_02",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.030924907806293908,
+        0.04704438331634242,
+        0.035496508838538374
+      ],
+      "mass_kg": 0.059136866580268524,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.017748255282640457
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.030924906954169273,
+        "length_m": 0.047044381499290466,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": 0.0022517447173595433,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "2c3da0f0756ecda9134d781280ccf68208169a34804541bee88c27ab875336e8"
+    },
+    {
+      "id": "proc_hex_prism_03",
+      "name": "proc_hex_prism_03",
+      "kind": "proc_hex_prism_03",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04832100969476259,
+        0.04184722193217856,
+        0.05148985765865386
+      ],
+      "mass_kg": 0.04250879157161644,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.025744928047060966
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.04184722155332565,
+        "length_m": 0.04832100868225098,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": -0.005744928047060966,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "ba68adad9763abf720a0763a97c40605e3750a08a5ee980c358fbbbe2d8f5650"
+    },
+    {
+      "id": "proc_rounded_box_03",
+      "name": "proc_rounded_box_03",
+      "kind": "proc_rounded_box_03",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.036792778430329826,
+        0.04849005762571455,
+        0.04440742111640876
+      ],
+      "mass_kg": 0.020731921196667617,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.022203709930181503
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.036792777478694916,
+        "length_m": 0.04849005863070488,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": -0.002203709930181503,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "c100bf1f4a62f1e50bd5300fbaaee00432b487d0f3f392ddd9860f325ecb60c6"
+    },
+    {
+      "id": "proc_hex_prism_02",
+      "name": "proc_hex_prism_02",
+      "kind": "proc_hex_prism_02",
+      "usd": "assets/grasp_objects/procedural/proc_hex_prism_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04888424842022336,
+        0.04233500097682276,
+        0.025883219745501312
+      ],
+      "mass_kg": 0.035643904574872896,
+      "family": "hex_prism",
+      "source": "procedural",
+      "source_identity": "proc_hex_prism_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.01294161006808281
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.04233499988913536,
+        "length_m": 0.04888425022363663,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": 0.007058389931917191,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "da469d73b2e3c4a9023fe5b3bc89dff6486c4f46f01b7d1d7df22c55f847492e"
+    },
+    {
+      "id": "proc_cylinder_05",
+      "name": "proc_cylinder_05",
+      "kind": "proc_cylinder_05",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.0309065957852932,
+        0.0309065957852932,
+        0.04401946615694234
+      ],
+      "mass_kg": 0.03453060516277423,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.022009732201695442
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.030906595289707184,
+        "length_m": 0.030906595289707184,
+        "yaw_constrained": false,
+        "surface_to_tcp_m": -0.002009732201695442,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "62fa96621bf31eb8e77dae837767d7b6904cbebaeee9fd1b882862b5320a4bf1"
+    },
+    {
+      "id": "proc_rounded_box_05",
+      "name": "proc_rounded_box_05",
+      "kind": "proc_rounded_box_05",
+      "usd": "assets/grasp_objects/procedural/proc_rounded_box_05.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.03792377436039829,
+        0.027768676017071045,
+        0.042382059214379146
+      ],
+      "mass_kg": 0.058912072997965095,
+      "family": "rounded_box",
+      "source": "procedural",
+      "source_identity": "proc_rounded_box_05",
+      "split": "holdout",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.021191028878092766
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "width_m": 0.027768675237894058,
+        "length_m": 0.03792377561330795,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": -0.0011910288780927654,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "9ab462d154cde5071b3e5dbd6e3fd0eb03e63dc94a35a1260a4af951dc91eecf"
+    },
+    {
+      "id": "proc_cuboid_03",
+      "name": "proc_cuboid_03",
+      "kind": "proc_cuboid_03",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.02839631439668996,
+        0.041771269331251665,
+        0.04372198776535351
+      ],
+      "mass_kg": 0.054362163717696116,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.021860994398593903
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.02839631401002407,
+        "length_m": 0.04177127033472061,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": -0.0018609943985939022,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "677ebafde0d2ec5f03b5730a9f96d33999c84728ae5d4db086a745e931b31efb"
+    },
+    {
+      "id": "proc_cylinder_03",
+      "name": "proc_cylinder_03",
+      "kind": "proc_cylinder_03",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_03.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04158409479850243,
+        0.04158409479850243,
+        0.04271993107900729
+      ],
+      "mass_kg": 0.06912544440507583,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_03",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.021359965205192566
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.04158409312367439,
+        "length_m": 0.04158409312367439,
+        "yaw_constrained": false,
+        "surface_to_tcp_m": -0.0013599652051925655,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "7e9d38745797ab69477627d71274d48808add8e1bf35f9eddf9afe6460a7cc7d"
+    },
+    {
+      "id": "proc_cuboid_02",
+      "name": "proc_cuboid_02",
+      "kind": "proc_cuboid_02",
+      "usd": "assets/grasp_objects/procedural/proc_cuboid_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.04511059291426646,
+        0.05153904101804045,
+        0.03926089721098697
+      ],
+      "mass_kg": 0.054976598822856035,
+      "family": "cuboid",
+      "source": "procedural",
+      "source_identity": "proc_cuboid_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.019630448892712593
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.04511059448122978,
+        "length_m": 0.051539041101932526,
+        "yaw_constrained": true,
+        "surface_to_tcp_m": 0.00036955110728740734,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "39945719162984135e64ed4d10ada49ff9154c2ea9d254687b72217d8178b672"
+    },
+    {
+      "id": "proc_cylinder_02",
+      "name": "proc_cylinder_02",
+      "kind": "proc_cylinder_02",
+      "usd": "assets/grasp_objects/procedural/proc_cylinder_02.usda",
+      "scale": 1.0,
+      "size_m": [
+        0.031185288662645874,
+        0.031185288662645874,
+        0.048261775840513166
+      ],
+      "mass_kg": 0.05219478960075938,
+      "family": "cylinder",
+      "source": "procedural",
+      "source_identity": "proc_cylinder_02",
+      "split": "train",
+      "validation": "candidate_geometry_only_grasp_pending",
+      "handoff_label": {
+        "surface": [
+          0.0,
+          0.0,
+          0.024130888283252716
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "width_m": 0.031185287982225418,
+        "length_m": 0.031185287982225418,
+        "yaw_constrained": false,
+        "surface_to_tcp_m": -0.004130888283252716,
+        "minimum_tcp_above_table_m": 0.032
+      },
+      "usd_sha256": "e613b4f5fbfe02e3aa7a5a41ca6ea7a551046462cfd5ef4f4630f7c3115b8506"
+    }
+  ]
+}

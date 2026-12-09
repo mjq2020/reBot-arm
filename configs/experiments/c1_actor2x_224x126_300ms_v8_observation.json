@@ -1,0 +1,10 @@
+{
+  "extends": "../diagnostics/camera_v8_ov5647_nominal.json",
+  "implementation": {
+    "training_start_joint_positions_rad": [0.0, -1.83999, -1.73017, 1.19918, 0.0, 0.0001],
+    "training_start_reason": "View the 34 cm target with the V8 wrist camera from a TCP height of 19 cm.",
+    "observation_pitch_rad": 1.30899694,
+    "pitch_schedule_vertical_below_z_m": 0.86,
+    "pitch_schedule_observation_z_m": 0.95
+  }
+}

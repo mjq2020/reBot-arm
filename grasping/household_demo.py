@@ -29,16 +29,6 @@ class HouseholdClearingDemo(DemoCommands, HouseholdGraspEnv):
         world = quat_apply(pose[3:].expand(len(vertices), -1), vertices) + pose[:3]
         return world.amin(0), world.amax(0)
 
-    def object_max_x(self, index):
-        return self.bounds(index)[1][0]
-
-    def in_receiver(self, index):
-        low, high = self.bounds(index)
-        # Interior of the receiver plus 2 mm for solver tolerances; allow stacking.
-        return bool(low[0] >= -1.062 and high[0] <= -.638 and
-                    low[1] >= -.332 and high[1] <= .092 and
-                    low[2] >= .125 and high[2] < .63)
-
     def confirm_removed(self, index):
         # Only exclude it from future grasp scoring. Keep it visible, dynamic
         # and collidable in the bin through the end of the table.

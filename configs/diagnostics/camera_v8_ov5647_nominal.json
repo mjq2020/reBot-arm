@@ -1,0 +1,11 @@
+{
+  "extends": "../experiments/c1_actor2x_224x126_300ms.json",
+  "implementation": {
+    "camera_mount_tilt_deg": 38.0,
+    "camera_optics": {
+      "optical_center_in_end_m": [-0.0731, 0.0005, 0.0660],
+      "focal_length_mm": 3.46,
+      "sensor_window_mm": [2.688, 1.512]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "extends": "c1_v8_l4_z_strict_handoff.json",
+  "implementation": {
+    "stage": "C1_V8_L5_yaw_xy_precision",
+    "pose_handoff": {
+      "orientation_weight": 6.0,
+      "yaw_distance_scale_m": 0.12,
+      "yaw_far_floor": 0.5,
+      "fine_xy_weight": 4.0,
+      "fine_xy_scale_m": 0.015,
+      "fine_z_weight": 2.0,
+      "fine_z_scale_m": 0.010
+    }
+  },
+  "handoff_guidance": {
+    "yaw_loss_weight": 3.0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "c1_cosine_64env_wide.json",
+  "observation": {
+    "image_history_policy_steps": 4
+  }
+}

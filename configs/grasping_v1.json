@@ -1,15 +1,37 @@
 {
   "version": 1,
+  "handoff_guidance": null,
+  "handoff_rollin": null,
   "status": "C1_training_enabled_A_B_pending",
   "implementation": {
     "stage": "C1_RGB_single_cube",
     "entrypoint": "scripts/train_grasping.py",
     "object_size_xyz_m": [0.03, 0.03, 0.03],
     "object_mass_kg": 0.04,
+    "camera_visible_spawn": null,
+    "image_spawn_grid": null,
+    "hardware_servo": null,
+    "pose_handoff": null,
+    "near_yaw_shaping": null,
+    "camera_mount_tilt_deg": null,
+    "camera_optics": null,
+    "sim_to_real": null,
+    "transfer_stress": null,
+    "visibility_control": null,
+    "tabletop_appearance": null,
+    "finger_collision": "whole_hull",
+    "cube_color_randomization": {
+      "enabled": false,
+      "saturation": [0.55, 0.85],
+      "value": [0.45, 0.85]
+    },
     "object_xy_center_m": [-0.10, 0.08],
     "object_xy_randomization_half_range_m": 0.05,
     "training_start_joint_positions_rad": [0.0, -1.8246, -1.7427, 1.4889, 0.0, 0.0001],
     "start_height_above_table_m": null,
+    "observation_pitch_rad": null,
+    "pitch_schedule_vertical_below_z_m": 0.94,
+    "pitch_schedule_observation_z_m": 1.03,
     "training_start_reason": "reachable_top_down_pose_for_initial_curriculum",
     "tcp_workspace_min_m": [-0.20, -0.04, 0.775],
     "tcp_workspace_max_m": [0.02, 0.20, 0.96],
@@ -64,6 +86,7 @@
     "initial_tcp_roll_pitch": "fixed_top_down_to_be_validated_with_ik"
   },
   "reward": {
+    "first_lift": null,
     "stable_grasp_terminal": 10.0,
     "unsafe_collision_or_object_off_table_terminal": -5.0,
     "lost_grasp_before_success_terminal": -2.0,
@@ -111,7 +134,11 @@
   },
   "observation": {
     "training_image_size_wh": [160, 90],
+    "camera_render_size_wh": null,
     "image_history_policy_steps": 2,
+    "image_history_offsets": null,
+    "near_focus_blur": null,
+    "rgb_timing_trace": null,
     "image_resize": "uniform_scale_preserve_fov_update_intrinsics",
     "actor_privileged_state": false,
     "critic_privileged_state": true,
@@ -132,6 +159,7 @@
     "depth_and_candidate_networks": "to_be_selected_for_A_and_B"
   },
   "ppo": {
+    "visual_microbatch_size": 0,
     "algorithm": "PPO",
     "runner": "rsl_rl",
     "num_envs": 32,

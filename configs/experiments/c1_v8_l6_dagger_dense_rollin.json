@@ -1,0 +1,19 @@
+{
+  "extends": "c1_v8_l5_yaw_xy_precision.json",
+  "implementation": {
+    "stage": "C1_V8_L6_dagger_dense_rollin"
+  },
+  "handoff_guidance": {
+    "auxiliary_steps": 10,
+    "auxiliary_lr_ratio": 0.8,
+    "rollout_sample_fraction": 0.75
+  },
+  "handoff_rollin": {
+    "lane_fractions": [0.375, 0.25, 0.25, 0.125],
+    "far_distance_m": 0.050,
+    "near_distance_m": 0.018
+  },
+  "ppo": {
+    "min_action_std": 0.08
+  }
+}

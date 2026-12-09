@@ -1,0 +1,16 @@
+{
+  "extends": "c1_v8_l2_strict_tol_ablation.json",
+  "implementation": {
+    "stage": "C1_V8_L4_z_strict_handoff",
+    "pose_handoff": {
+      "request_threshold": -0.4,
+      "near_false_request_base_cost": 1.5,
+      "near_false_request_slope": 2.5,
+      "z_above_penalty_scale": 2.0
+    }
+  },
+  "handoff_guidance": {
+    "smooth_handoff_label": false,
+    "balance_handoff_decision": true
+  }
+}

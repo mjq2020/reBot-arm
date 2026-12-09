@@ -14,7 +14,7 @@ from grasping.object_library import EpisodeObjectSampler, sample_separated_layou
 
 
 def configure_diagnostics(cfg):
-    cfg.scene.camera.data_types = ["rgb", "instance_id_segmentation_fast"]
+    cfg.scene.camera.data_types.append("instance_id_segmentation_fast")
     cfg.scene.camera.renderer_cfg.colorize_instance_id_segmentation = False
 
 

@@ -1,0 +1,14 @@
+{
+  "extends": "c1_cosine_64env_wide_4frame_segmented_color.json",
+  "implementation": {
+    "object_size_xyz_m": [0.052, 0.026, 0.030],
+    "camera_visible_spawn": {
+      "xy_min_m": [-0.164, 0.005],
+      "xy_max_m": [-0.072, 0.155],
+      "yaw_limits_rad": [-0.25, 0.25],
+      "edge_probability": 0.30,
+      "edge_fraction": 0.15,
+      "minimum_margin_px": 5
+    }
+  }
+}

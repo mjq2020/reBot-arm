@@ -1,0 +1,33 @@
+{
+  "extends": "c1_v8_f_hardware_servo_fov.json",
+  "task": {
+    "goal": "position_open_jaws_then_scripted_grasp",
+    "policy_controls": ["approach_xyz", "align_yaw", "request_handoff", "enable_motion"],
+    "script_controls": ["hold_pose", "close_gripper", "lift_vertically", "hold"],
+    "policy_episode_ends_at": "handoff_request_or_failure_or_timeout"
+  },
+  "action": {
+    "components": ["delta_x", "delta_y", "delta_z", "delta_yaw", "request_handoff", "enable_motion"],
+    "gripper_command": "fixed_approach_aperture_programmed_close_after_handoff"
+  },
+  "implementation": {
+    "stage": "C1_V8_G_pose_handoff",
+    "pose_handoff": {
+      "center_offset_z_m": 0.020,
+      "xy_tolerance_m": 0.006,
+      "z_tolerance_m": 0.003,
+      "yaw_tolerance_deg": 12,
+      "open_aperture_m": 0.040,
+      "pad_margin_m": 0.0005,
+      "request_threshold": -0.4,
+      "request_steps": 3,
+      "close_duration_s": 24,
+      "lift_distance_m": 0.065,
+      "lift_timeout_s": 36,
+      "progress_per_m": 120,
+      "orientation_weight": 1.0,
+      "correct_bonus": 10,
+      "false_request_cost": 4
+    }
+  }
+}

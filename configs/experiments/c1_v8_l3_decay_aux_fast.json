@@ -1,0 +1,22 @@
+{
+  "extends": "c1_v8_l1_closed_yaw_smooth.json",
+  "implementation": {
+    "stage": "C1_V8_L3_decay_aux_fast",
+    "pose_handoff": {
+      "request_steps": 2
+    },
+    "near_yaw_shaping": {
+      "weight": 3.0,
+      "full_distance_m": 0.020,
+      "end_distance_m": 0.070
+    }
+  },
+  "handoff_guidance": {
+    "auxiliary_lr_min_ratio": 0.05
+  },
+  "handoff_rollin": {
+    "lane_fractions": [0.375, 0.125, 0.25, 0.25],
+    "far_distance_m": 0.050,
+    "near_distance_m": 0.018
+  }
+}

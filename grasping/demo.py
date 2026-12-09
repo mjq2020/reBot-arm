@@ -45,6 +45,16 @@ def add_receiver(cfg):
 
 
 class DemoCommands:
+    def object_max_x(self, index):
+        return self.bounds(index)[1][0]
+
+    def in_receiver(self, index):
+        low, high = self.bounds(index)
+        # Interior of the receiver plus 2 mm for solver tolerances; allow stacking.
+        return bool(low[0] >= -1.062 and high[0] <= -.638 and
+                    low[1] >= -.332 and high[1] <= .092 and
+                    low[2] >= .125 and high[2] < .63)
+
     def reset_policy_history(self):
         """Begin another policy attempt without resetting robot or object poses."""
         self.episode_length_buf.zero_()
@@ -116,6 +126,8 @@ class ClearingDemoEnv(DemoCommands, GraspEnv):
         self.object = self.objects[0]
         self.scene.sensors["object_contact"] = self.object_contacts[0]
         self.reset()
+        if layout is None:
+            return  # The training reset sampled the pose, color and camera-relative placement.
         for i, obj in enumerate(self.objects):
             pose = obj.data.default_root_pose.torch.clone()
             pose[:, :3] = torch.tensor([*layout[i], .776], device=self.device)
@@ -125,8 +137,12 @@ class ClearingDemoEnv(DemoCommands, GraspEnv):
     def object_position(self, index):
         return self.objects[index].data.root_link_pose_w.torch[0, :3]
 
-    def object_max_x(self, index):
-        return self.object_position(index)[0] + .027
+    def bounds(self, index):
+        from isaaclab.utils.math import quat_apply
+        pose = self.objects[index].data.root_link_pose_w.torch[0]
+        axes = quat_apply(pose[3:].expand(3, -1), self.cube_basis[0])
+        half = (axes.abs() * self.cube_half_size[:, None]).sum(0)
+        return pose[:3] - half, pose[:3] + half
 
     def confirm_removed(self, index):
         self.remaining.remove(index)

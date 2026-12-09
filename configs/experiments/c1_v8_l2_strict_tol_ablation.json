@@ -1,0 +1,11 @@
+{
+  "extends": "c1_v8_l1_closed_yaw_smooth.json",
+  "implementation": {
+    "stage": "C1_V8_L2_strict_tol_ablation",
+    "pose_handoff": {
+      "xy_tolerance_m": 0.006,
+      "z_tolerance_m": 0.003,
+      "yaw_tolerance_deg": 12
+    }
+  }
+}

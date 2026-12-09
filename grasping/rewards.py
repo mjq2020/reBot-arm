@@ -3,6 +3,14 @@
 import torch
 
 
+def near_yaw_potential(distance, aligned, settings):
+    span = settings["end_distance_m"] - settings["full_distance_m"]
+    t = ((settings["end_distance_m"] - distance) / span).clamp(0., 1.)
+    proximity = t.square() * (3. - 2. * t)
+    # Free-yaw objects have aligned == 1. They receive no new approach incentive.
+    return -settings["weight"] * proximity * (1. - aligned)
+
+
 def grasp_potential(distance, grip, lift, weights, lift_height):
     return (weights["reach_weight"] * torch.exp(-distance / weights["reach_distance_scale_m"])
             + weights["grasped_lift_weight"] * grip * (lift / lift_height).clamp(0, 1))

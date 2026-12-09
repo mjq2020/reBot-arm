@@ -1,0 +1,187 @@
+{
+  "source_library": "assets/grasp_objects/library.json",
+  "geometry_count": 9,
+  "objects": [
+    {
+      "id": "c1_cube",
+      "name": "C1 cube",
+      "family": "cube",
+      "kind": "cube",
+      "source": "C1",
+      "source_identity": "30mm_cube",
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "mass_kg": 0.04,
+      "scale": 1.0,
+      "usd": "assets/grasp_objects/procedural/c1_cube_30mm.usda",
+      "split": "train",
+      "usd_sha256": "0b0f3b18bd7b2071af9b2f4075add071dd893409faf2529f6d243414e13407ac"
+    },
+    {
+      "id": "banana",
+      "name": "banana",
+      "kind": "banana",
+      "usd": "assets/grasp_objects/banana.usda",
+      "scale": 0.8,
+      "size_m": [
+        0.15773916273402053,
+        0.05925303135991769,
+        0.03091946342022425
+      ],
+      "mass_kg": 0.07,
+      "family": "fruit",
+      "source": "YCB",
+      "source_identity": "011_banana",
+      "split": "train",
+      "usd_sha256": "a46e224a200362fed197c7ef4601e824138756895008f867d049fa1a5b2d60b2"
+    },
+    {
+      "id": "can",
+      "name": "can",
+      "kind": "can",
+      "usd": "assets/grasp_objects/can.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.0338296894618193,
+        0.03385712905547478,
+        0.050927499586474134
+      ],
+      "mass_kg": 0.045,
+      "family": "can",
+      "source": "YCB",
+      "source_identity": "005_tomato_soup_can",
+      "split": "train",
+      "usd_sha256": "a5760bb713ca0a1d97749705d942a122229cd4cb8d09b5f3b402e05faed6d835"
+    },
+    {
+      "id": "carton",
+      "name": "carton",
+      "kind": "carton",
+      "usd": "assets/grasp_objects/carton.usda",
+      "scale": 0.55,
+      "size_m": [
+        0.049050741529820654,
+        0.040213363583087226,
+        0.01649083690738297
+      ],
+      "mass_kg": 0.025,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "009_gelatin_box",
+      "split": "train",
+      "usd_sha256": "7a29d2a0be9306dca7505c06cb15be386e15a2dd0df6132b4db35d4ae483a3cb"
+    },
+    {
+      "id": "marker",
+      "name": "marker",
+      "kind": "marker",
+      "usd": "assets/grasp_objects/marker.usda",
+      "scale": 0.8,
+      "size_m": [
+        0.015067311903819915,
+        0.0967091500600617,
+        0.015580743918253238
+      ],
+      "mass_kg": 0.015,
+      "family": "pen",
+      "source": "YCB",
+      "source_identity": "040_large_marker",
+      "split": "train",
+      "usd_sha256": "e56763de0c01185335526375d327a01f278b5f6816e5b131181e73aa319fd2fe"
+    },
+    {
+      "id": "sugar_box",
+      "name": "sugar_box",
+      "kind": "sugar_box",
+      "usd": "assets/grasp_objects/sugar_box.usda",
+      "scale": 0.4,
+      "size_m": [
+        0.037070931559705755,
+        0.07050138315927867,
+        0.018053655220859
+      ],
+      "mass_kg": 0.03,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "004_sugar_box",
+      "split": "train",
+      "usd_sha256": "3b5e8ab9a932ac6b2f8fb2dd8728f36de911e51da226194d967fbf8b2fe0a0f5"
+    },
+    {
+      "id": "tuna_can",
+      "name": "tuna_can",
+      "kind": "tuna_can",
+      "usd": "assets/grasp_objects/tuna_can.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.042779499528270204,
+        0.04276999854810537,
+        0.016768999917007976
+      ],
+      "mass_kg": 0.04,
+      "family": "can",
+      "source": "YCB",
+      "source_identity": "007_tuna_fish_can",
+      "split": "train",
+      "usd_sha256": "64ddb415220dc080e59c2763d10ff8246b785a29c20904a3997f2bda56f94b1d"
+    },
+    {
+      "id": "pudding_box",
+      "name": "pudding_box",
+      "kind": "pudding_box",
+      "usd": "assets/grasp_objects/pudding_box.usda",
+      "scale": 0.5,
+      "size_m": [
+        0.056827169578660186,
+        0.04490847964044331,
+        0.019235685037768957
+      ],
+      "mass_kg": 0.025,
+      "family": "carton",
+      "source": "YCB",
+      "source_identity": "008_pudding_box",
+      "split": "train",
+      "usd_sha256": "5414584800b449e9898b7d67ad9d00da6686d3bae413de9d25b6ad3a0e24e3df"
+    },
+    {
+      "id": "cleanser",
+      "name": "cleanser",
+      "kind": "cleanser",
+      "usd": "assets/grasp_objects/cleanser.usda",
+      "scale": 0.45,
+      "size_m": [
+        0.046094848794605216,
+        0.11276100002018356,
+        0.030464549695002653
+      ],
+      "mass_kg": 0.06,
+      "family": "bottle",
+      "source": "YCB",
+      "source_identity": "021_bleach_cleanser",
+      "split": "train",
+      "usd_sha256": "4699d7b57fe66b575555c9d64e659b649a5e176742fda2d9177fc8553844bcae"
+    }
+  ],
+  "qualification": {
+    "gripper": "B601-DM segmented",
+    "random_pose_seeds": [
+      20261121,
+      20261122
+    ],
+    "accepted_trials_per_identity": 8,
+    "method": "Scripted physical grip and lift with the C1 success detector, no prior unsafe/lost event and success at the final hold. Four randomized layouts per seed and identity.",
+    "rejected_screening_trials": {
+      "bottle": [
+        2,
+        4
+      ],
+      "wood_block": [
+        0,
+        4
+      ]
+    }
+  }
+}

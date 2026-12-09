@@ -1,0 +1,4 @@
+{
+  "extends": "c1_v8_first_lift_control.json",
+  "reward": {"first_lift": {"weight": 1.0}}
+}

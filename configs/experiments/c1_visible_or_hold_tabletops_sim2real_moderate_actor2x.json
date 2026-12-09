@@ -1,0 +1,8 @@
+{
+  "extends": "c1_visible_or_hold_tabletops_sim2real_moderate.json",
+  "model": {
+    "conv_channels": [32, 64, 128],
+    "visual_embedding_dim": 192,
+    "actor_hidden_dims": [352, 240]
+  }
+}

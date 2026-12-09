@@ -1,0 +1,7 @@
+{
+  "extends": "c1_v8_j_rollin_handoff.json",
+  "implementation": {
+    "stage": "C1_V8_K_A_near_yaw",
+    "near_yaw_shaping": {"weight": 3.0, "full_distance_m": 0.020, "end_distance_m": 0.070}
+  }
+}

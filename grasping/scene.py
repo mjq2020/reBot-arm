@@ -14,6 +14,36 @@ def wrist_camera_mount(env, env_index=0):
             @ np.array(UsdGeom.Xformable(camera).GetLocalTransformation()).T)
 
 
+def configure_wrist_camera(camera_prim, implementation):
+    """Apply optional lens geometry in end_link coordinates to the isolated USD scene."""
+    from pxr import Gf
+
+    tilt = implementation.get("camera_mount_tilt_deg")
+    optics = implementation.get("camera_optics")
+    if tilt is None and optics is None:
+        return
+    mount = UsdGeom.Xformable(camera_prim.GetParent())
+    pose = mount.GetLocalTransformation()
+    if tilt is not None:
+        angle = np.deg2rad(tilt)
+        forward = Gf.Vec3d(float(np.cos(angle)), 0, -float(np.sin(angle)))
+        center = pose.ExtractTranslation()
+        pose = Gf.Matrix4d().SetLookAt(center, center + forward, Gf.Vec3d(0, 0, 1)).GetInverse()
+    if optics is not None:
+        camera = UsdGeom.Camera(camera_prim)
+        lens_in_mount = camera.GetLocalTransformation().ExtractTranslation()
+        meters_per_unit = UsdGeom.GetStageMetersPerUnit(camera_prim.GetStage())
+        lens_in_end = Gf.Vec3d(*optics["optical_center_in_end_m"]) / meters_per_unit
+        pose.SetTranslateOnly(lens_in_end - pose.TransformDir(lens_in_mount))
+        units_per_mm = 0.01 / meters_per_unit
+        width, height = optics["sensor_window_mm"]
+        camera.GetFocalLengthAttr().Set(optics["focal_length_mm"] * units_per_mm)
+        camera.GetHorizontalApertureAttr().Set(width * units_per_mm)
+        camera.GetVerticalApertureAttr().Set(height * units_per_mm)
+    mount.ClearXformOpOrder()
+    mount.AddTransformOp().Set(pose)
+
+
 def prepare_scene(source: Path, destination: Path, spec: dict | None = None) -> dict:
     """Flatten a snapshot without modifying the live WebRTC scene or vendor assets."""
     original = Usd.Stage.Open(str(source))
@@ -55,15 +85,7 @@ def prepare_scene(source: Path, destination: Path, spec: dict | None = None) -> 
             collision.CreateRestOffsetAttr(0.0)
     cameras = [p for p in stage.Traverse() if p.IsA(UsdGeom.Camera)]
     camera = next(p for p in cameras if p.GetName() == "RGB")
-    mount_angle = (spec or {}).get("implementation", {}).get("camera_mount_tilt_deg")
-    if mount_angle is not None:
-        import math
-        from pxr import Gf
-        mount = UsdGeom.Xformable(camera.GetParent())
-        center = mount.GetLocalTransformation().ExtractTranslation()
-        forward = Gf.Vec3d(1., 0., -math.tan(math.radians(mount_angle)))
-        mount.ClearXformOpOrder()
-        mount.AddTransformOp().Set(Gf.Matrix4d().SetLookAt(center, center + forward, Gf.Vec3d(0, 0, 1)).GetInverse())
+    configure_wrist_camera(camera, (spec or {}).get("implementation", {}))
     end = next(p for p in Usd.PrimRange(robot) if p.GetName() == "end_link")
     fingers = {}
     for p in Usd.PrimRange(robot):
@@ -90,11 +112,14 @@ def make_config(spec: dict, paths: dict, num_envs: int, seed: int, device: str):
     from isaaclab_physx.renderers import IsaacRtxRendererCfg
 
     prefix = "{ENV_REGEX_NS}/Room"
+    render_wh = spec["observation"].get("camera_render_size_wh", spec["observation"]["training_image_size_wh"])
     home = dict(spec["scripted_cycle"]["observation_joint_positions_rad"])
     # Stage C1 starts at a reachable downward-looking pose. Rotating the wrist
     # vertically at the display scene's higher pose exceeds joint 4's limit.
     home.update(dict(zip([f"joint{i}" for i in range(1, 7)], spec["implementation"]["training_start_joint_positions_rad"])))
     home.update(spec["scripted_cycle"]["observation_finger_positions_m"])
+    hardware = spec["implementation"].get("hardware_servo") or {}
+    finger_stiffness = hardware.get("finger_stiffness_n_m", 400.)
     finger_paths = paths["fingers"]
     left = next(v for k, v in finger_paths.items() if "left" in k)
     right = next(v for k, v in finger_paths.items() if "right" in k)
@@ -112,7 +137,7 @@ def make_config(spec: dict, paths: dict, num_envs: int, seed: int, device: str):
                     joint_velocity_limit=1.5,
                 ),
                 "fingers": ImplicitActuatorCfg(
-                    joint_names_expr=["finger_.*"], stiffness=400.0, damping=12.0,
+                    joint_names_expr=["finger_.*"], stiffness=finger_stiffness, damping=12.0,
                     joint_effort_limit=8.0, joint_velocity_limit=0.08,
                 ),
             },
@@ -148,7 +173,7 @@ def make_config(spec: dict, paths: dict, num_envs: int, seed: int, device: str):
         )
         camera = CameraCfg(
             prim_path=prefix + paths["camera"], spawn=None,
-            width=spec["observation"]["training_image_size_wh"][0], height=spec["observation"]["training_image_size_wh"][1],
+            width=render_wh[0], height=render_wh[1],
             data_types=["rgb"], update_period=1 / 30,
             renderer_cfg=IsaacRtxRendererCfg(enable_scene_partitioning=False),
         )
@@ -170,6 +195,19 @@ def make_config(spec: dict, paths: dict, num_envs: int, seed: int, device: str):
         )
 
     cfg = EnvCfg()
+    policy_state_dims = {"full": 27, "gripper": 2, "gripper_z": 3, "gripper_z0_z": 4, "gripper_z_dyaw": 5}
+    cfg.observation_space = policy_state_dims[spec["observation"].get("policy_state", "full")]
+    if (spec["observation"].get("near_focus_blur") or {}).get("episode_probability", 0):
+        cfg.scene.camera.data_types.append("distance_to_image_plane")
+    if spec["implementation"].get("visibility_control"):
+        from grasping.visibility_control import TARGET_RGBA
+        cfg.action_space = 6
+        cfg.scene.object.spawn.semantic_tags = [("class", "grasp_target")]
+        cfg.scene.camera.data_types.append("semantic_segmentation")
+        cfg.scene.camera.renderer_cfg.semantic_segmentation_mapping = {"class:grasp_target": TARGET_RGBA}
+    if spec["implementation"].get("sim_to_real"):
+        # PhysX must parse each separately authored material and body mass.
+        cfg.scene.replicate_physics = False
     history = max(1, round(spec["success"]["hold_duration_s"] / cfg.sim.dt))
     cfg.scene.left_contact.history_length = cfg.scene.right_contact.history_length = history
     cfg.seed = seed

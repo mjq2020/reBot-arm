@@ -1,0 +1,6 @@
+{
+  "extends": "c1_cosine_64env_wide_4frame.json",
+  "implementation": {
+    "finger_collision": "segmented"
+  }
+}

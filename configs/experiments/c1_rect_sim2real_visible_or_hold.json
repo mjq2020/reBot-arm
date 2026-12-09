@@ -1,0 +1,19 @@
+{
+  "extends": "c1_segmented_rect_view_sim2real.json",
+  "action": {
+    "components": ["delta_x", "delta_y", "delta_z", "delta_yaw", "gripper_aperture", "enable_motion"]
+  },
+  "implementation": {
+    "visibility_control": {
+      "empty_probability": 0.15,
+      "offscreen_probability": 0.15,
+      "offscreen_margin_px": 8,
+      "minimum_visible_pixels": 12,
+      "wait_duration_s": 5.0,
+      "enable_threshold": 0.0,
+      "false_enable_cost": 0.15,
+      "blind_motion_cost": 0.08,
+      "visible_wait_cost": 0.025
+    }
+  }
+}

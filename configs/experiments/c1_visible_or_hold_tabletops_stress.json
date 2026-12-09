@@ -1,0 +1,27 @@
+{
+  "extends": "c1_visible_or_hold_tabletops.json",
+  "implementation": {
+    "sim_to_real": {
+      "camera_translation_m": 0.020,
+      "camera_rotation_deg": 15.0,
+      "tcp_calibration_m": 0.006,
+      "home_joint_offset_deg": 1.5,
+      "drive_stiffness_fraction": 0.30,
+      "drive_damping_fraction": 0.30,
+      "cartesian_command_jitter_m": 0.0015,
+      "object_mass_fraction": 0.45,
+      "object_friction_fraction": 0.40,
+      "wood_gain_fraction": 0.20,
+      "wall_gain_fraction": 0.12,
+      "rgb_exposure_fraction": 0.35,
+      "rgb_channel_gain_fraction": 0.15,
+      "rgb_noise_std_8bit": 6.0,
+      "rgb_one_step_delay_probability": 0.0
+    },
+    "transfer_stress": {
+      "rgb_delay_probabilities": [0.40, 0.25, 0.20, 0.15],
+      "camera_local_x_probe_deg": 0,
+      "allow_visible_band_fallback": true
+    }
+  }
+}

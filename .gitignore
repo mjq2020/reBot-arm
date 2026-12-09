@@ -27,3 +27,6 @@ events.out.tfevents.*
 
 *.log
 /isaac-sim-assets-complete-*.zip
+
+# Rebuilt from gso_candidates.json by scripts/prepare_scanned_grasps.py.
+/assets/grasp_objects/scanned/

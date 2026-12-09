@@ -1,0 +1,41 @@
+{
+  "extends": "c1_v8_l6_dagger_dense_rollin.json",
+  "implementation": {
+    "stage": "C1_V9_B1_anchor2f_no_z",
+    "random_observation_pose": {
+      "xy_offset_min_m": [-0.06, -0.06],
+      "xy_offset_max_m": [0.03, 0.06],
+      "height_above_table_range_m": [0.12, 0.20],
+      "yaw_range_rad": [-0.7854, 0.7854],
+      "bank_size": 256
+    }
+  },
+  "observation": {
+    "image_history_policy_steps": 2,
+    "image_history_offsets": [1, 0],
+    "image_history_mode": "anchor_and_current",
+    "policy_state": "gripper",
+    "gripper_state_noise_std": 0.015
+  },
+  "action": {
+    "frame": "yaw_local"
+  },
+  "model": {
+    "spatial_projection": "spatial_softmax",
+    "actor_obs_normalization": false
+  },
+  "handoff_guidance": {
+    "reference_steps": 200,
+    "random_steps": 1800,
+    "train_capacity_per_group": 2048,
+    "validation_capacity_per_group": 256,
+    "pretrain_steps": 2400,
+    "pretrain_lr": 0.0003,
+    "anchor_samples_per_group": 384
+  },
+  "ppo": {
+    "learning_rate": 0.00012,
+    "min_learning_rate": 1.5e-05,
+    "initial_max_iterations": 6000
+  }
+}

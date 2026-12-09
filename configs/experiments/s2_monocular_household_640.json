@@ -1,0 +1,159 @@
+{
+  "scene_preset": "configs/experiments/c1_v8_f_hardware_servo_fov.json",
+  "native_wh": [
+    1152,
+    648
+  ],
+  "input_wh": [
+    640,
+    640
+  ],
+  "table_z_world_m": 0.76,
+  "tcp_above_top_m": 0.005,
+  "preopen_margin_m": 0.012,
+  "max_opening_m": 0.08,
+  "box_length_m": [
+    0.046,
+    0.08
+  ],
+  "box_width_m": [
+    0.021,
+    0.039
+  ],
+  "box_height_m": [
+    0.03,
+    0.06
+  ],
+  "home_joint_span_deg": [
+    65,
+    38,
+    44,
+    60,
+    55,
+    95
+  ],
+  "observation_end_z_above_table_m": [
+    0.085,
+    0.4
+  ],
+  "optical_depth_m": [
+    0.095,
+    0.57
+  ],
+  "target_xy_base_bounds_m": [
+    [
+      0.23,
+      -0.12
+    ],
+    [
+      0.445,
+      0.12
+    ]
+  ],
+  "cells_wh": [
+    4,
+    3
+  ],
+  "empty_probability": 0.12,
+  "render_passes": 4,
+  "num_envs": 12,
+  "train_samples": 18432,
+  "val_samples": 768,
+  "train_seed": 2471,
+  "val_seed": 9403,
+  "epochs": 48,
+  "batch_size": 24,
+  "learning_rate": 0.0005,
+  "minimum_train_samples": 1152,
+  "score_threshold": 0.5,
+  "object_library": {
+    "library": "assets/grasp_objects/library.json",
+    "heldout_families": [
+      "t_block",
+      "dumbbell"
+    ],
+    "excluded_families": [
+      "hex_prism"
+    ],
+    "validation_ids": [
+      "cracker_box",
+      "meat_can",
+      "proc_cuboid_05",
+      "proc_rounded_box_05",
+      "proc_cylinder_05",
+      "proc_ellipsoid_05",
+      "proc_capsule_05",
+      "proc_curved_bar_05",
+      "proc_l_block_05",
+      "proc_t_block_02",
+      "proc_t_block_05",
+      "proc_dumbbell_05"
+    ],
+    "ordering_seed": 306,
+    "max_extent_m": 0.12,
+    "scale_multiplier": [
+      0.86,
+      1.1
+    ],
+    "original_texture_probability": 0.5,
+    "neutral_probability": 0.28,
+    "roughness": [
+      0.24,
+      0.85
+    ]
+  },
+  "lighting": {
+    "intensity_factor": [
+      0.65,
+      1.3
+    ],
+    "warm_cool_shift": 0.11
+  },
+  "rgb_augmentation": {
+    "identity_probability": 0.2,
+    "exposure_ev": [
+      -0.45,
+      0.45
+    ],
+    "white_balance": [
+      0.9,
+      1.1
+    ],
+    "contrast": [
+      0.84,
+      1.16
+    ],
+    "saturation": [
+      0.7,
+      1.25
+    ],
+    "gamma": [
+      0.85,
+      1.18
+    ],
+    "blur_probability": 0.22,
+    "blur_sigma_px": [
+      0.45,
+      1.65
+    ],
+    "noise_probability": 0.22,
+    "noise_sd_8bit": [
+      0.7,
+      3.6
+    ],
+    "compression_probability": 0.23,
+    "jpeg_quality": [
+      58,
+      90
+    ],
+    "near_blur_probability": 0.35,
+    "near_distance_m": [
+      0.17,
+      0.27
+    ],
+    "near_blur_sigma_px": [
+      0.9,
+      2.2
+    ]
+  }
+}
