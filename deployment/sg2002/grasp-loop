@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+release_dir=$(dirname "$(readlink -f "$0")")
+command=${1:-status}
+if [ "$#" -gt 0 ]; then shift; fi
+case "$command" in
+  help|-h|--help)
+    cat <<'HELP'
+grasp-loop models                          列出设备上的已知模型
+grasp-loop preview [参数]                  校验并显示本次配置
+grasp-loop check [参数]                    在设备空闲时用相机和 TPU 做只读预检
+grasp-loop start [参数]                    启动后台连续抓取
+grasp-loop status | watch                  查看状态或实时监看
+grasp-loop stop                            停止抓取，回支撑位并失能后退出
+grasp-loop park                            独立复位停放，运行中使用当前抓取进程停放
+grasp-loop stop --hold                     原地停止并释放控制权
+
+参数适用于 preview、check 和 start
+  --model ID                  从 models 列表中选择权重
+  --model-path FILE           指定设备上的 .cvimodel 文件或模型目录，配套 policy.json 放在同一目录
+  --handoff-threshold SCORE   连续有效步的交接分数必须严格低于此值
+  --handoff-steps N           连续命中步数
+  --descent-mm MM             接管后闭爪前的下降距离，0 表示原地闭爪
+
+例如  grasp-loop start --model i-1200 --handoff-threshold -0.10 --handoff-steps 2 --descent-mm 5
+HELP
+    exit 0 ;;
+  models|preview|check|start|status|watch|stop|park) ;;
+  *) echo "Unknown command: $command (try --help)" >&2; exit 2 ;;
+esac
+# The source checkout contains the packager. The installed board bundle contains the SDK and model.
+if [ -f "$release_dir/package_loop.py" ] && [ ! -f "$release_dir/settings.json" ]; then
+    if [ "$command" = start ]; then
+        echo "正在连接抓取设备 ${GRASP_SSH_HOST:-root@192.168.66.14}，等待启动状态…" >&2
+    fi
+    remote=$(python3 -c 'import shlex, sys; print(shlex.join(sys.argv[1:]))' \
+        /userdata/rebot-grasp/continuous/grasp-loop "$command" "$@")
+    if [ "$command" = watch ]; then set -- -t; else set -- -T; fi
+    exec ssh "$@" -o ConnectTimeout=8 -p "${GRASP_SSH_PORT:-22022}" -- "${GRASP_SSH_HOST:-root@192.168.66.14}" "$remote"
+fi
+if [ -x "$release_dir/grasp" ]; then
+    exec "$release_dir/grasp" "$command" "$@"
+fi
+export LD_LIBRARY_PATH="/usr/lib:/lib:/mnt/system/lib:/mnt/system/usr/lib:/mnt/system/usr/lib/3rd:/mnt/system/lib/3rd"
+export PYTHONDONTWRITEBYTECODE=1
+if [ "$command" = watch ]; then
+    [ "$#" -eq 0 ] || { echo "watch takes no parameters" >&2; exit 2; }
+    exec python3 -u "$release_dir/board_watch.py"
+fi
+exec python3 -u "$release_dir/board_loop.py" "--$command" "$@"

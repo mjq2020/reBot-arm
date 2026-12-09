@@ -1,0 +1,8 @@
+{
+  "extends": "../../configs/experiments/c1_v8_i_guided_handoff.json",
+  "implementation": {
+    "pose_handoff": {
+      "request_threshold": -0.10
+    }
+  }
+}

@@ -1,0 +1,1284 @@
+diff --git a/src/api/index.html b/src/api/index.html
+index 00224da..09d92f5 100644
+--- a/src/api/index.html
++++ b/src/api/index.html
+@@ -2926,6 +2926,7 @@ function parseState(s) {
+   return { name: 'Unknown', detail: '' };
+ }
+ const isLive = () => S.obs && Date.now() - S.obsAt < CFG.staleMs;
++const jawPositionKnown = () => S.obs?.gripper_zero?.state !== 'index_unresolved';
+ const isOperational = () => S.state === 'Armed' || S.state === 'Moving';
+ // collision guard protective stop (observation.collision.active): enabled, but motion commands are held
+ const colHold = () => !!(S.obs && S.obs.collision && S.obs.collision.active);
+@@ -3045,7 +3046,9 @@ function connectWS() {
+       S.detSource = 'telemetry_ws';
+       S.detLastReceivedAt = performance.now();
+     }
+-    if (o.positions.length > GRIP && S.grip == null) {
++    if (!jawPositionKnown()) {
++      S.grip = null;
++    } else if (o.positions.length > GRIP && S.grip == null) {
+       S.grip = gripFrac(o.positions[GRIP]);
+     }
+   };
+@@ -9358,12 +9361,13 @@ function frame(ts) {
+     const L = S.limits[i];
+     const p = q[i] ?? 0;
+     if (i === GRIP) {
+-      const f = gripFrac(p);
+-      setText(r.val, live ? String(Math.round(f * 100)) : '--');
++      const measured = live && jawPositionKnown();
++      const f = measured ? gripFrac(p) : 0;
++      setText(r.val, measured ? String(Math.round(f * 100)) : '--');
+       r.fill.style.left = '0%'; r.fill.style.width = (f * 100).toFixed(1) + '%';
+-      setText($('grip-val'), live ? t('grip.openPct', { n: Math.round(f * 100) }) : '--%');
++      setText($('grip-val'), measured ? t('grip.openPct', { n: Math.round(f * 100) }) : '--%');
+       r.neg.classList.toggle('at-limit', f > 0.98);
+-      r.pos.classList.toggle('at-limit', f < 0.02);
++      r.pos.classList.toggle('at-limit', measured && f < 0.02);
+     } else {
+       setText(r.val, live ? fmtDeg(p) : '--');
+       if (L) {
+@@ -9467,7 +9471,7 @@ function frame(ts) {
+ }
+ 
+ function renderSimple(live, op) {
+-  const has = live && S.obs.positions.length > GRIP;
++  const has = live && jawPositionKnown() && S.obs.positions.length > GRIP;
+   const f = has ? gripFrac(S.obs.positions[GRIP]) : null;
+   const travelling = Date.now() - S.gripCmdAt < 1500 && S.grip != null;
+   const ref = travelling ? S.grip : f;
+@@ -9541,7 +9545,7 @@ function renderCart(live, op) {
+     if (Number(gr.value) !== g) gr.value = g;
+   }
+   gr.style.setProperty('--v', gr.value + '%');
+-  setText($('grip-pct'), live && S.obs.positions.length > GRIP ? Math.round(gripFrac(S.obs.positions[GRIP]) * 100) + '%' : '--%');
++  setText($('grip-pct'), live && jawPositionKnown() && S.obs.positions.length > GRIP ? Math.round(gripFrac(S.obs.positions[GRIP]) * 100) + '%' : '--%');
+   const cv = cartVelocity();
+   for (const d of cartDirs) d.classList.toggle('hot', op && Math.sign(cv[d.dataset.ax]) === Number(d.dataset.s));
+ }
+diff --git a/src/api/ws.rs b/src/api/ws.rs
+index fee1c50..1b4015a 100644
+--- a/src/api/ws.rs
++++ b/src/api/ws.rs
+@@ -90,6 +90,17 @@ fn execute_command(inner: &mut SupervisorInner, path: &str, body: &Value, epoch:
+                 .ok_or_else(|| invalid_command("enable must be boolean"))?;
+             inner.set_torque(enabled).map_err(ArmError::from)?;
+         }
++        "/api/v1/motion/refresh_startup_ranges" => {
++            if inner.is_torqued || inner.disable_pending || inner.safety.state() != &crate::safety::SafetyState::Idle {
++                return Err(invalid_command("Startup range read requires an idle controller"));
++            }
++            let mut drv = inner.driver.as_ref().ok_or_else(|| invalid_command("No physical driver"))?
++                .lock().map_err(|_| invalid_command("Driver unavailable"))?;
++            drv.refresh_startup_ranges().map_err(|e| invalid_command(&e.to_string()))?;
++        }
++        "/api/v1/motion/adopt_powered_hold" => {
++            inner.adopt_powered_hold(&positions(body.get("measured_positions"))?).map_err(ArmError::from)?;
++        }
+         "/api/v1/safety/clear_fault" => { inner.clear_fault().map_err(ArmError::from)?; }
+         "/api/v1/motion/servo" => { inner.servo(positions(body.get("targets"))?, epoch).map_err(ArmError::from)?; }
+         "/api/v1/motion/jog" => {
+diff --git a/src/driver.rs b/src/driver.rs
+index d9cf045..3e99326 100644
+--- a/src/driver.rs
++++ b/src/driver.rs
+@@ -89,10 +89,27 @@ pub fn damiao_fault_name(code: u8) -> Option<&'static str> {
+ }
+ 
+ pub trait ArmDriver: Send {
++    fn gripper_encoder_index(&self) -> Option<(i8, bool)> { None }
+     fn capabilities(&self) -> DriverCapabilities { DriverCapabilities::default() }
+ 
+     fn enable_state(&self) -> EnableState { EnableState::Unknown }
+ 
++    /// Repeat a cold-start register check if motor power arrived after the controller.
++    fn refresh_startup_ranges(&mut self) -> Result<(), ArmDriverError> {
++        Err(ArmDriverError::HardwareFault("Cold range read unsupported by this driver".into()))
++    }
++
++    /// Adopt a stationary position hold left powered across a host restart, without writing to the bus.
++    fn adopt_powered_hold(&mut self) -> Result<(), ArmDriverError> {
++        Err(ArmDriverError::HardwareFault("Powered hold adoption unsupported by this driver".into()))
++    }
++
++    /// Confirm physical torque-off. Drivers with independent power-state telemetry
++    /// can prove this even when a joint's logical position is unresolved.
++    fn confirmed_disabled(&self) -> bool {
++        self.is_feedback_valid() && self.enable_state() == EnableState::Disabled
++    }
++
+     /// Age of the last received sample for each joint. Reading a cache does not refresh it.
+     fn feedback_ages(&self) -> Vec<Option<Duration>> { Vec::new() }
+ 
+@@ -1960,6 +1977,7 @@ pub enum DamiaoControlMode {
+ 
+ pub struct DamiaoArmDriver<C: CanTransport> {
+     can: C,
++    parked_gripper: Option<ParkedGripper>,
+     motor_ids: Vec<u16>,
+     master_id: u32,
+     /// MIT / feedback mapping range per joint (must equal each motor's PMAX / VMAX / TMAX).
+@@ -1977,6 +1995,7 @@ pub struct DamiaoArmDriver<C: CanTransport> {
+     last_query_instant: Option<Instant>,
+     last_enable_command: Option<Instant>,
+     awaiting_rx_boundary: bool,
++    last_read_drained: bool,
+     is_enabling: bool,
+     last_warn_sec: AtomicU64,
+     last_refresh_instant: Option<Instant>,
+@@ -1990,6 +2009,71 @@ pub struct DamiaoArmDriver<C: CanTransport> {
+     range_check: Option<DriverRangeCheck>,
+ }
+ 
++struct ParkedGripper {
++    home: [f32; 6],
++    park: f32,
++    bounds: [f32; 2],
++    turns: i8,
++    last: Option<(Instant, f32)>,
++    candidate: Option<(i8, u8)>,
++    discontinuity: bool,
++    // Available only until the first known logical position or an observed discontinuity.
++    cold_reference_torque_nm: Option<f32>,
++    powered_reference_torque_nm: Option<f32>,
++}
++
++impl ParkedGripper {
++    fn shift(&self) -> f32 { f32::from(self.turns) * std::f32::consts::TAU }
++
++    fn valid(&self, raw: f32) -> bool {
++        !self.discontinuity && (self.bounds[0]..=self.bounds[1]).contains(&(raw - self.shift()))
++    }
++
++    fn observe(&mut self, states: &[JointState], stamp: Instant, disabled: bool, powered: bool, pmax: f32) {
++        let raw = states[6].position;
++        if let Some((prior, pos)) = self.last {
++            if prior == stamp { return; }
++            if (pos - raw).abs() >= std::f32::consts::PI { self.discontinuity = true; }
++            if stamp.duration_since(prior) > Duration::from_millis(500) { self.candidate = None; }
++        }
++        self.last = Some((stamp, raw));
++        if self.valid(raw) || self.discontinuity {
++            self.cold_reference_torque_nm = None;
++            self.powered_reference_torque_nm = None;
++        }
++        if self.valid(raw) || !(disabled || powered) || !states.iter().all(|s| s.velocity.abs() < 0.04) {
++            self.candidate = None;
++            return;
++        }
++        let Some(turns) = [-1i8, 0, 1].into_iter().find(|&t| {
++            let shift = f32::from(t) * std::f32::consts::TAU;
++            (raw - shift - self.park).abs() < 0.02
++                && self.bounds.iter().all(|b| (b + shift).abs() < pmax)
++        }) else { self.candidate = None; return; };
++        let at_park = states.iter().zip(self.home).all(|(s, h)| (s.position - h).abs() < 0.02);
++        if powered || !at_park {
++            // At cold boot the known open aperture identifies the turn without moving a motor.
++            // Check even adjacent aliases outside the +/-1 turns we support correcting.
++            let turn = std::f32::consts::TAU;
++            let logical = raw - f32::from(turns) * turn;
++            let unique = logical >= self.bounds[0] && logical <= self.bounds[1]
++                && logical - turn < self.bounds[0] - 0.02 && logical + turn > self.bounds[1] + 0.02;
++            let limit = if powered { self.powered_reference_torque_nm } else { self.cold_reference_torque_nm };
++            if !unique || !limit.is_some_and(|limit| states[6].torque.abs() < limit) {
++                self.candidate = None;
++                return;
++            }
++        }
++        let votes = match self.candidate { Some((t, n)) if t == turns => n + 1, _ => 1 };
++        if votes < 3 { self.candidate = Some((turns, votes)); return; }
++        self.turns = turns;
++        self.discontinuity = false;
++        self.cold_reference_torque_nm = None;
++        self.candidate = None;
++        tracing::info!("J7 reference verified: powered_hold={powered}, at_park={at_park}, raw={raw:.5} rad, encoder_turns={turns}, logical={:.5} rad", raw - self.shift());
++    }
++}
++
+ /// Time allowed for register replies (mode switch, range readback).
+ const REGISTER_REPLY_TIMEOUT: Duration = Duration::from_millis(50);
+ /// Time allowed per motor for the four register replies of the startup range check
+@@ -2001,6 +2085,7 @@ impl<C: CanTransport> DamiaoArmDriver<C> {
+         let dof = motor_ids.len();
+         Self {
+             can,
++            parked_gripper: None,
+             motor_ids,
+             master_id: 0,
+             limits: vec![DamiaoLimits::default(); dof],
+@@ -2017,6 +2102,7 @@ impl<C: CanTransport> DamiaoArmDriver<C> {
+             last_query_instant: None,
+             last_enable_command: None,
+             awaiting_rx_boundary: false,
++            last_read_drained: false,
+             is_enabling: false,
+             last_warn_sec: AtomicU64::new(0),
+             last_refresh_instant: None,
+@@ -2027,6 +2113,54 @@ impl<C: CanTransport> DamiaoArmDriver<C> {
+         }
+     }
+ 
++    pub fn set_parked_gripper(&mut self, home: [f32; 6], park: f32, bounds: [f32; 2]) {
++        assert_eq!(self.motor_ids.len(), 7);
++        self.parked_gripper = Some(ParkedGripper {
++            home, park, bounds, turns: 0, last: None, candidate: None, discontinuity: false, cold_reference_torque_nm: None, powered_reference_torque_nm: None,
++        });
++    }
++
++    /// Enable off-park identification of the configured unloaded opening on this cold start.
++    pub fn set_cold_gripper_reference(&mut self, trip_torque_nm: f32) {
++        if let Some(index) = &mut self.parked_gripper {
++            if index.last.is_none() && trip_torque_nm.is_finite() && trip_torque_nm > 0.0 {
++                index.cold_reference_torque_nm = Some(trip_torque_nm);
++                index.powered_reference_torque_nm = Some(trip_torque_nm);
++            }
++        }
++    }
++
++    fn cold_posvel_hold(&self) -> bool {
++        !self.is_enabled && !self.is_enabling && !self.awaiting_rx_boundary && self.last_enable_command.is_none()
++            && self.motor_ids.len() == 7 && self.control_mode == DamiaoControlMode::PosVel
++            && self.motor_status.iter().all(|&s| s == 1)
++            && self.cached_states.iter().all(|s| s.velocity.abs() < 0.04)
++            && self.last_feedback_instant.iter().all(|s| s.is_some_and(|t| t.elapsed() <= Duration::from_millis(250)))
++            && self.range_check.as_ref().is_some_and(|r| r.status == RangeCheckStatus::Passed
++                && r.joints.len() == 7 && r.joints.iter().all(|j| j.ctrl_mode == Some(damiao::CTRL_MODE_POS_VEL)))
++    }
++
++    fn check_gripper_coordinates(&self) -> Result<(), ArmDriverError> {
++        if let Some(index) = &self.parked_gripper {
++            if index.last.is_none() || !index.valid(self.cached_states[6].position) {
++                return Err(ArmDriverError::HardwareFault("Unresolved J7 encoder coordinates".into()));
++            }
++        }
++        Ok(())
++    }
++
++    fn raw_targets<'a>(&self, logical: &'a [JointTarget]) -> Result<std::borrow::Cow<'a, [JointTarget]>, ArmDriverError> {
++        self.check_gripper_coordinates()?;
++        let Some(index) = &self.parked_gripper else { return Ok(logical.into()); };
++        if !(index.bounds[0]..=index.bounds[1]).contains(&logical[6].position) {
++            return Err(ArmDriverError::HardwareFault("J7 target outside calibrated travel".into()));
++        }
++        if index.turns == 0 { return Ok(logical.into()); }
++        let mut targets = logical.to_vec();
++        targets[6].position += index.shift();
++        Ok(targets.into())
++    }
++
+     pub fn with_master_id(mut self, master_id: u32) -> Self {
+         self.master_id = master_id;
+         self
+@@ -2305,6 +2439,8 @@ impl<C: CanTransport> DamiaoArmDriver<C> {
+ }
+ 
+ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
++    fn gripper_encoder_index(&self) -> Option<(i8, bool)> { self.parked_gripper.as_ref().map(|g| (g.turns, g.last.is_some() && g.valid(self.cached_states[6].position))) }
++
+     fn capabilities(&self) -> DriverCapabilities {
+         DriverCapabilities {
+             velocity_feedback: true,
+@@ -2317,37 +2453,48 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+     }
+ 
+     fn enable_state(&self) -> EnableState {
+-        if self.awaiting_rx_boundary {
++        if self.awaiting_rx_boundary || self.motor_status.is_empty() {
+             return EnableState::Unknown;
+         }
+-        if self.last_feedback_instant.iter().any(|t| {
+-            self.last_enable_command.is_some_and(|command| t.is_none_or(|sample| sample < command))
+-        }) {
++        if self.last_feedback_instant.iter().any(|t| t.is_none_or(|sample|
++            sample.elapsed() > Duration::from_millis(250)
++                || self.last_enable_command.is_some_and(|command| sample < command))) {
+             return EnableState::Unknown;
+         }
+-        if self.is_enabled {
+-            if !self.is_feedback_valid() {
+-                return EnableState::Unknown;
+-            }
+-            // Fresh feedback from every motor reporting state 0 is physical proof of
+-            // torque-off (e.g. motor power dip), whatever the cached enable flag says.
+-            if self.motor_status.iter().all(|&state| state == 0) {
+-                return EnableState::Disabled;
+-            }
+-            if self.motor_status.iter().all(|&state| state == 1) {
+-                EnableState::Enabled
+-            } else {
+-                EnableState::Unknown
+-            }
++        if self.motor_status.iter().all(|&state| state == 0) {
++            EnableState::Disabled
++        } else if self.is_enabled && self.motor_status.iter().all(|&state| state == 1) && self.is_feedback_valid() {
++            EnableState::Enabled
+         } else {
+-            if self.motor_status.iter().all(|&state| state == 0) {
+-                EnableState::Disabled
+-            } else {
+-                EnableState::Unknown
+-            }
++            EnableState::Unknown
+         }
+     }
+ 
++    fn refresh_startup_ranges(&mut self) -> Result<(), ArmDriverError> {
++        if self.is_enabled || self.is_enabling || self.awaiting_rx_boundary || self.last_enable_command.is_some() {
++            return Err(ArmDriverError::HardwareFault("Only an unarmed cold controller can retry the range read".into()));
++        }
++        let result = self.check_mapping_ranges();
++        if result.status == RangeCheckStatus::Passed && result.joints.iter().all(|j| j.ctrl_mode.is_some()) {
++            Ok(())
++        } else {
++            Err(ArmDriverError::HardwareFault(format!("Incomplete cold motor identification: {}", result.message)))
++        }
++    }
++
++    fn adopt_powered_hold(&mut self) -> Result<(), ArmDriverError> {
++        if !self.last_read_drained || !self.cold_posvel_hold() || !self.is_feedback_valid() || self.parked_gripper.is_none() {
++            return Err(ArmDriverError::HardwareFault(
++                "Cold hold requires seven fresh, stationary, enabled POS_VEL drives with verified ranges and J7".into()));
++        }
++        self.joint_modes.fill(Some(DamiaoControlMode::PosVel));
++        self.is_enabled = true;
++        self.pending_rearm = false;
++        Ok(())
++    }
++
++    fn confirmed_disabled(&self) -> bool { self.enable_state() == EnableState::Disabled }
++
+     fn feedback_ages(&self) -> Vec<Option<Duration>> {
+         self.last_feedback_instant.iter().map(|t| t.map(|t| t.elapsed())).collect()
+     }
+@@ -2391,6 +2538,8 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+         if !self.supports_mit_mode_switch() {
+             return Err(ArmDriverError::Protocol("joint mode switching needs the POS_VEL base mode".into()));
+         }
++        let raw_hold = self.raw_targets(hold)?;
++        let hold = raw_hold.as_ref();
+         let target: Vec<DamiaoControlMode> = modes.iter().map(|m| match m {
+             JointMode::Position => self.control_mode,
+             JointMode::Mit => DamiaoControlMode::Mit,
+@@ -2426,6 +2575,9 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+     fn range_check(&self) -> Option<DriverRangeCheck> { self.range_check.clone() }
+ 
+     fn is_feedback_valid(&self) -> bool {
++        // A native angle with no verified logical index is not a usable joint sample.
++        // In particular set_driver must not seed a braking target from it on boot.
++        if self.gripper_encoder_index().is_some_and(|(_, valid)| !valid) { return false; }
+         if self.last_feedback_instant.is_empty() {
+             return false;
+         }
+@@ -2530,6 +2682,7 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+             }
+             Ok(())
+         } else {
++            self.check_gripper_coordinates()?;
+             // Fast-path: only if !pending_rearm && is_enabled && feedback_valid && all state == 1
+             if !self.pending_rearm
+                 && self.is_enabled
+@@ -2673,6 +2826,7 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+             });
+         }
+ 
++        let targets = self.raw_targets(targets)?;
+         match self.control_mode {
+             DamiaoControlMode::PosVel => {
+                 // Per joint: POS_VEL, MIT for joints switched by set_joint_modes, both when unconfirmed.
+@@ -2802,10 +2956,30 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+             }
+         }
+ 
++        self.last_read_drained = rx_drained;
++        let powered_hold = rx_drained && self.cold_posvel_hold();
++        if let Some(index) = &mut self.parked_gripper {
++            if let Some(stamp) = self.last_feedback_instant[6] {
++                let motors_off = !self.is_enabled && !self.is_enabling && !self.awaiting_rx_boundary
++                    && self.motor_status.iter().all(|&s| s == 0);
++                if !motors_off {
++                    if !powered_hold { index.candidate = None; }
++                    index.cold_reference_torque_nm = None;
++                }
++                let disabled = motors_off && rx_drained
++                    && self.last_feedback_instant.iter().all(|t| t.is_some_and(|v| v.elapsed() <= Duration::from_millis(100)));
++                let old_turns = index.turns;
++                if disabled || self.last_enable_command.is_some() || self.is_enabled || self.is_enabling {
++                    index.powered_reference_torque_nm = None;
++                }
++                index.observe(&self.cached_states, stamp, disabled, powered_hold, self.limits[6].p_max);
++                if index.turns != old_turns { self.last_target_frames[6] = None; }
++            }
++        }
+         // Evaluate feedback age only after receive() explicitly reports an empty
+         // queue. If the bounded budget expires first, defer recovery to the next
+         // tick so a frame beyond the budget cannot be mistaken for a bus timeout.
+-        if rx_drained && self.is_enabled && !self.is_enabling
++        if rx_drained && self.is_enabled && !self.is_enabling && self.check_gripper_coordinates().is_ok()
+             && self.enable_state() == EnableState::Enabled {
+             for (i, &id) in self.motor_ids.iter().enumerate() {
+                 let stale = self
+@@ -2874,7 +3048,10 @@ impl<C: CanTransport> ArmDriver for DamiaoArmDriver<C> {
+                 self.last_refresh_instant = Some(Instant::now());
+             }
+         }
+-        Ok(self.cached_states.clone())
++        // Enable and stale-feedback holds use the native positions in cached_states.
++        let mut measured = self.cached_states.clone();
++        if let Some(index) = &self.parked_gripper { measured[6].position -= index.shift(); }
++        Ok(measured)
+     }
+ }
+ 
+diff --git a/src/main.rs b/src/main.rs
+index b33173d..fe744e8 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -224,6 +224,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let config_dof = config.dof;
+     let feetech_config = config.feetech.clone();
+     let gripper_index = config.gripper_index();
++    #[cfg(target_os = "linux")]
++    let dm_park = config.gripper_policy.as_ref().and_then(|g| {
++        let park = g.parked_encoder_rad?;
++        let guard = g.closing_guard?;
++        let lim = &config.limits[6];
++        Some((config.home_positions[..6].try_into().expect("validated seven-axis profile"), park,
++              [lim.min_position, lim.max_position], guard.trip_torque_nm))
++    });
+     let supervisor = Arc::new(ArmSupervisor::new(config));
+     supervisor.set_follower(follower).await;
+     start_blackbox(&supervisor, cli.blackbox_dir.as_deref(), &system, started);
+@@ -251,6 +259,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                     if let Some(limits) = damiao_limits {
+                         driver = driver.with_joint_limits(limits)?;
+                     }
++                    if let Some((home, park, bounds, trip_torque_nm)) = dm_park {
++                        driver.set_parked_gripper(home, park, bounds);
++                        driver.set_cold_gripper_reference(trip_torque_nm);
++                    }
+                     // Read-only register check before anything can enable the motors.
+                     driver.check_mapping_ranges();
+                     supervisor.set_driver(Box::new(driver)).await;
+diff --git a/src/model.rs b/src/model.rs
+index 196c6de..dbe377d 100644
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -439,9 +439,25 @@ pub enum HoldingMode {
+ 
+ pub type HoldingDetection = HoldingMode;
+ 
++/// Local closing-load cutoff for position control, including whole-arm trajectories.
++#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
++pub struct GripperClosingGuard {
++    /// Also apply the release load threshold as an instantaneous cutoff during closure.
++    /// Old profiles enabled this cutoff implicitly.
++    #[serde(default = "default_true")]
++    pub limit_closing_on_torque: bool,
++    pub trip_torque_nm: f32,
++    pub release_opening_m: f32,
++}
++
+ /// Gripper action parameters (`/api/v1/action/gripper`).
+ #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+ pub struct GripperPolicy {
++    /// Optional B601-DM park reference for resolving a one-turn J7 power-on discontinuity.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub parked_encoder_rad: Option<f32>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub closing_guard: Option<GripperClosingGuard>,
+     /// J7 at 0 % open (rad).
+     pub closed_rad: f32,
+     /// J7 at 100 % open (rad).
+@@ -471,6 +487,8 @@ impl GripperPolicy {
+     /// J7 motor's real TMAX 10 (0.12 × 10 / 18).
+     pub fn rebot_dm() -> Self {
+         Self {
++            parked_encoder_rad: None,
++            closing_guard: None,
+             closed_rad: 0.0,
+             open_rad: -5.7,
+             holding_gap_rad: 0.30,
+@@ -1197,12 +1215,27 @@ impl ArmConfig {
+         if let Some(g) = &self.gripper_policy {
+             let lim = self.gripper_index().and_then(|idx| self.limits.get(idx));
+             let in_lim = |v: f32| lim.is_some_and(|l| v >= l.min_position && v <= l.max_position);
++            if let Some(park) = g.parked_encoder_rad {
++                if self.dof != 7 || self.gripper_index() != Some(6)
++                    || !(g.open_rad.min(g.closed_rad)..=g.open_rad.max(g.closed_rad)).contains(&park)
++                    || (g.closed_rad - g.open_rad).abs() >= std::f32::consts::TAU - 0.04
++                    || g.closing_guard.is_none_or(|guard| g.opening_m(park) < guard.release_opening_m) {
++                    return Err("J7 park reference must be a verified open position within one turn".into());
++                }
++            }
+             if ![g.closed_rad, g.open_rad, g.holding_gap_rad, g.holding_torque_nm, g.squeeze_rad].iter().all(|v| v.is_finite())
+                 || !in_lim(g.closed_rad) || !in_lim(g.open_rad) || (g.closed_rad - g.open_rad).abs() < 0.1
+                 || g.holding_gap_rad < 0.0 || g.holding_torque_nm < 0.0
+                 || !(0.0..=0.5).contains(&g.squeeze_rad) || g.settle_ms == 0 || g.settle_ms > 5000 {
+                 return Err("Invalid gripper policy (open/closed inside the gripper joint limits, 0 <= squeeze_rad <= 0.5)".into());
+             }
++            if let Some(guard) = g.closing_guard {
++                if !guard.trip_torque_nm.is_finite() || guard.trip_torque_nm <= 0.0
++                    || !guard.release_opening_m.is_finite() || guard.release_opening_m <= g.opening_m(g.closed_rad)
++                    || guard.release_opening_m > g.opening_m(g.open_rad) {
++                    return Err("Invalid gripper closing guard limits".into());
++                }
++            }
+             if let Some(frac) = g.holding_load_fraction {
+                 if !frac.is_finite() || !(0.0..=1.0).contains(&frac) {
+                     return Err("Invalid gripper policy: holding_load_fraction must be in 0.0..=1.0".into());
+@@ -1557,6 +1590,9 @@ pub struct GripperZeroObservation {
+     /// `ok`, `out_of_range`, `checked`, or `calib_invalid`.
+     pub state: String,
+     pub j7: f32,
++    /// Signed turns added to the logical setpoint at the motor interface.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub encoder_turns: Option<i8>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub offset_rad: Option<f32>,
+ }
+diff --git a/src/supervisor.rs b/src/supervisor.rs
+index 00ee237..084e6d2 100644
+--- a/src/supervisor.rs
++++ b/src/supervisor.rs
+@@ -238,6 +238,8 @@ pub struct SupervisorInner {
+     pub active_lease: Option<ActiveLease>,
+     pub lease_generation_counter: u64,
+     pub gripper_stalled: bool,
++    // Maximum allowed J7 position in closing-direction coordinates after contact.
++    closing_guard_cap: Option<f32>,
+     pub gripper_high_torque_ticks: u32,
+     pub gripper_low_torque_ticks: u32,
+     pub gripper_stall_sign: f32,
+@@ -438,6 +440,7 @@ impl SupervisorInner {
+             active_lease: None,
+             lease_generation_counter: 0,
+             gripper_stalled: false,
++            closing_guard_cap: None,
+             gripper_high_torque_ticks: 0,
+             gripper_low_torque_ticks: 0,
+             gripper_stall_sign: 0.0,
+@@ -1000,12 +1003,12 @@ impl SupervisorInner {
+             let poll_start = Instant::now();
+             while poll_start.elapsed() < Duration::from_millis(25) {
+                 let _ = drv.read_joint_states();
+-                if drv.is_feedback_valid() && drv.enable_state() == EnableState::Disabled {
++                if drv.confirmed_disabled() {
+                     break;
+                 }
+                 std::thread::sleep(Duration::from_millis(2));
+             }
+-            if !drv.is_feedback_valid() || drv.enable_state() != EnableState::Disabled {
++            if !drv.confirmed_disabled() {
+                 return Err(SafetyError::ClearFaultRejected("Torque disable has not been confirmed by fresh hardware feedback".into()));
+             }
+         }
+@@ -1030,7 +1033,11 @@ impl SupervisorInner {
+         } else {
+             None
+         };
+-        let gripper = if let (Some(idx), Some(policy)) = (self.config.gripper_index(), self.config.gripper_policy.as_ref()) {
++        let gripper_zero = self.gripper_zero_observation();
++        let jaw_index_valid = !gripper_zero.as_ref().is_some_and(|z| z.state == "index_unresolved");
++        let gripper = if !jaw_index_valid {
++            None
++        } else if let (Some(idx), Some(policy)) = (self.config.gripper_index(), self.config.gripper_policy.as_ref()) {
+             if let Some(&rad) = self.measured_positions.get(idx) {
+                 let span = policy.open_rad - policy.closed_rad;
+                 let fraction = if span.abs() < 1e-6 { 0.0 } else { ((rad - policy.closed_rad) / span).clamp(0.0, 1.0) };
+@@ -1064,7 +1071,7 @@ impl SupervisorInner {
+             enable_state: self.driver.as_ref().map_or(if self.is_torqued { EnableState::Enabled } else { EnableState::Disabled }, |d| d.lock().map_or(EnableState::Unknown, |drv| drv.enable_state())),
+             feedback_age_ms: self.driver.as_ref().and_then(|d| d.lock().ok().map(|drv| drv.feedback_ages().iter().map(|a| a.map(|v| v.as_millis().min(u64::MAX as u128) as u64)).collect())).unwrap_or_else(|| vec![Some(0); self.config.dof]),
+             disable_pending: self.disable_pending,
+-            feedback_valid: self.hardware_feedback_fresh(Duration::from_millis(250)),
++            feedback_valid: jaw_index_valid && self.hardware_feedback_fresh(Duration::from_millis(250)),
+             commanded_positions: self.commanded_positions.clone(),
+             action: self.last_action.clone(),
+             previous_action: self.previous_action.as_ref().filter(|(_, until)| timestamp < *until).map(|(a, _)| a.clone()),
+@@ -1078,7 +1085,7 @@ impl SupervisorInner {
+             residual_torques: self.residual_torques,
+             collision: self.collision_observation(),
+             power: self.power_observation(),
+-            gripper_zero: self.gripper_zero_observation(),
++            gripper_zero,
+             tcp,
+             gripper,
+             loads: (driver_capabilities.load_feedback && self.loads.len() == self.config.dof).then(|| self.loads.clone()),
+@@ -1288,6 +1295,44 @@ impl SupervisorInner {
+         (!failures.is_empty()).then(|| failures.join("; "))
+     }
+ 
++    /// A new lease can adopt an unloaded hold only by binding it to a verified encoder sample.
++    /// This path never performs the enable handshake or its torque-off rollback.
++    pub fn adopt_powered_hold(&mut self, expected: &[f32]) -> Result<SafetyState, SafetyError> {
++        self.gravity_comp_servo_busy()?;
++        self.collision_hold_check()?;
++        if self.estop_pending() { return Err(SafetyError::EStopActive); }
++        if self.safety.state() != &SafetyState::Idle || self.is_torqued || self.disable_pending
++            || self.driver_config_error.is_some() || self.handover_settling_since.is_some()
++            || self.config.dof != 7 || expected.len() != 7 || self.gripper_stalled
++            || self.gripper_zero_observation().is_none_or(|z| z.state != "ok") {
++            return Err(SafetyError::ClearFaultRejected("Controller cannot adopt an idle powered hold".into()));
++        }
++        let policy = self.config.gripper_policy.as_ref().ok_or(SafetyError::FeedbackUnavailable)?;
++        let guard = policy.closing_guard.ok_or(SafetyError::FeedbackUnavailable)?;
++        {
++            let mut drv = self.driver.as_ref().ok_or(SafetyError::FeedbackUnavailable)?
++                .lock().map_err(|_| SafetyError::FeedbackUnavailable)?;
++            let states = drv.read_joint_states().map_err(|_| SafetyError::FeedbackUnavailable)?;
++            if !drv.is_feedback_valid() || !Self::states_valid(&states, drv.capabilities(), 7, None)
++                || states.len() != 7 || policy.opening_m(states[6].position) < guard.release_opening_m
++                || states[6].torque.abs() >= guard.trip_torque_nm
++                || !states.iter().zip(expected).zip(&self.config.limits).all(|((s, q), lim)|
++                    q.is_finite() && (s.position - q).abs() < 0.012 && s.velocity.abs() < 0.04
++                        && (lim.min_position..=lim.max_position).contains(&s.position)
++                        && s.temperature < self.config.max_temperature) {
++                return Err(SafetyError::ClearFaultRejected("Starting pose, open jaw or motor feedback changed".into()));
++            }
++            if self.estop_pending() { return Err(SafetyError::EStopActive); }
++            drv.adopt_powered_hold().map_err(|e| SafetyError::ClearFaultRejected(e.to_string()))?;
++            Self::apply_feedback(&mut self.measured_positions, &mut self.measured_velocities, &mut self.torques,
++                &mut self.temperatures, &mut self.loads, 7, &states, None);
++            self.feedback_numeric_valid = true;
++            self.last_can_feedback_instant = drv.feedback_ages().into_iter().collect::<Option<Vec<_>>>()
++                .and_then(|ages| ages.into_iter().max()).and_then(|age| Instant::now().checked_sub(age));
++        }
++        self.arm_at_measured_pose(None)
++    }
++
+     pub fn set_torque(&mut self, enable: bool) -> Result<SafetyState, SafetyError> {
+         // Torque changes and re-arming are refused in gravity compensation: exit first.
+         self.gravity_comp_servo_busy()?;
+@@ -1408,38 +1453,42 @@ impl SupervisorInner {
+                 );
+             }
+ 
+-            // Initialize commanded_positions to verified measured_positions to prevent sudden jumps
+-            self.commanded_positions = self.measured_positions.clone();
+-            self.target_positions = self.measured_positions.clone();
+-            // Preserve gripper holding position when re-arming an already torqued arm so grasped objects are not released
+-            if let Some(g_cmd) = prev_gripper_cmd {
+-                if let Some(grip_idx) = self.config.gripper_index() {
+-                    self.commanded_positions[grip_idx] = g_cmd;
+-                    self.target_positions[grip_idx] = g_cmd;
+-                }
+-            }
+-            self.commanded_velocities = vec![0.0; self.config.dof];
+-            self.commanded_accelerations.fill(0.0);
+-            if self.driver.is_none() { self.measured_velocities.fill(0.0); }
+-            self.active_trajectory = None;
+-            self.pending_normal_unload = false;
+-            self.unload_settle = None;
+-            self.watchdog_park = None;
+-            self.servo_target = None;
+-
+-            let state = self.safety.set_torque(true)?;
+-            self.is_torqued = true;
+-            self.pending_rearm = false;
+-            self.disable_pending = false;
+-            let now = Instant::now();
+-            self.last_heartbeat = now;
+-            self.last_motion_frame = now;
+-            Ok(state)
++            self.arm_at_measured_pose(prev_gripper_cmd)
+         } else {
+             self.torque_off(false)
+         }
+     }
+ 
++    fn arm_at_measured_pose(&mut self, prev_gripper_cmd: Option<f32>) -> Result<SafetyState, SafetyError> {
++        // Initialize commanded_positions to verified measured_positions to prevent sudden jumps
++        self.commanded_positions = self.measured_positions.clone();
++        self.target_positions = self.measured_positions.clone();
++        // Preserve gripper holding position when re-arming an already torqued arm so grasped objects are not released
++        if let Some(g_cmd) = prev_gripper_cmd {
++            if let Some(grip_idx) = self.config.gripper_index() {
++                self.commanded_positions[grip_idx] = g_cmd;
++                self.target_positions[grip_idx] = g_cmd;
++            }
++        }
++        self.commanded_velocities = vec![0.0; self.config.dof];
++        self.commanded_accelerations.fill(0.0);
++        if self.driver.is_none() { self.measured_velocities.fill(0.0); }
++        self.active_trajectory = None;
++        self.pending_normal_unload = false;
++        self.unload_settle = None;
++        self.watchdog_park = None;
++        self.servo_target = None;
++
++        let state = self.safety.set_torque(true)?;
++        self.is_torqued = true;
++        self.pending_rearm = false;
++        self.disable_pending = false;
++        let now = Instant::now();
++        self.last_heartbeat = now;
++        self.last_motion_frame = now;
++        Ok(state)
++    }
++
+     /// Torque off at the resting pose. `stillness_verified` is set by the unload settle,
+     /// which judged stationarity over its hold window; otherwise the current velocity
+     /// sample must be within the resting-pose limit.
+@@ -1524,7 +1573,14 @@ impl SupervisorInner {
+                     || matches!(self.safety.state(), SafetyState::Idle)
+                 );
+                 if can_unload {
+-                    let home = self.config.resting_positions().to_vec();
++                    if let Err(reason) = self.check_gripper_release_for_park() {
++                        tracing::warn!("Park refused: {reason}");
++                        return;
++                    }
++                    let mut home = self.config.resting_positions().to_vec();
++                    if let Some(i) = self.guarded_gripper_index() {
++                        home[i] = self.measured_positions[i];
++                    }
+                     let clamped_start: Vec<f32> = self
+                         .commanded_positions
+                         .iter()
+@@ -1691,8 +1747,7 @@ impl SupervisorInner {
+             return;
+         }
+         let Some(d) = self.driver.as_ref() else { return; };
+-        let off = d.lock().is_ok_and(|drv| drv.capabilities().enable_feedback && drv.is_feedback_valid()
+-            && drv.enable_state() == EnableState::Disabled);
++        let off = d.lock().is_ok_and(|drv| drv.capabilities().enable_feedback && drv.confirmed_disabled());
+         if !off || !self.hardware_feedback_fresh(Duration::from_millis(250)) { return; }
+         if let Ok(mut drv) = d.lock() { drv.set_torque_flag(false); }
+         tracing::warn!("Motors report Disabled with fresh feedback in {:?}: torque is off (is_torqued = false); the fault stays latched until clear_fault",
+@@ -2060,6 +2115,9 @@ impl SupervisorInner {
+     /// Conditions for parking automatically when the lease watchdog expires.
+     /// Returns the reason the park is not allowed, or `None` when it is.
+     fn watchdog_park_blocker(&self) -> Option<String> {
++        if self.config.gripper_policy.as_ref().is_some_and(|g| g.closing_guard.is_some()) {
++            return Some("guarded grasp: lease loss requires stationary hold".into());
++        }
+         let Some(policy) = &self.config.resting_pose else { return Some("no resting pose configured".into()); };
+         if !self.supports_automatic_unload() { return Some("driver lacks velocity/torque/enable feedback".into()); }
+         if self.e_stop_latched.load(Ordering::SeqCst) { return Some("E-stop latched".into()); }
+@@ -2283,6 +2341,12 @@ impl SupervisorInner {
+         limits: &[crate::model::JointLimit],
+     ) -> Result<(u64, u64, f64), ArmError> {
+         let mut target_positions = target_positions;
++        if kind == "home" {
++            self.check_gripper_release_for_park()?;
++            if let Some(i) = self.guarded_gripper_index() {
++                if let Some(jaw) = target_positions.get_mut(i) { *jaw = self.measured_positions[i]; }
++            }
++        }
+         self.gravity_comp_motion_busy()?;
+         self.collision_hold_check()?;
+         if self.handover_settling_since.is_some() {
+@@ -2461,6 +2525,7 @@ impl SupervisorInner {
+     /// the park started.
+     /// A park whose path enters a keep-out box is `WORKSPACE_VIOLATION`.
+     pub fn unload_action(&mut self) -> Result<Option<u64>, ArmError> {
++        self.check_gripper_release_for_park()?;
+         self.park_rejection = None;
+         self.execute_stop(StopPolicy::NormalUnload);
+         if let Some(e) = self.park_rejection.take() { return Err(e.into()); }
+@@ -2926,7 +2991,10 @@ impl SupervisorInner {
+         self.config.gripper_policy.as_ref()?;
+         let j7 = self.measured_positions.get(idx).copied().unwrap_or(0.0);
+         let offset_rad = self.gripper_calib_offset.or(self.last_zero_check_offset);
+-        let state = if self.gripper_calib_invalid {
++        let index = self.driver.as_ref().and_then(|d| d.lock().ok()?.gripper_encoder_index());
++        let state = if index.is_some_and(|(_, valid)| !valid) {
++            "index_unresolved".to_string()
++        } else if self.gripper_calib_invalid {
+             "calib_invalid".to_string()
+         } else if self.gripper_zero_checked {
+             "checked".to_string()
+@@ -2943,6 +3011,7 @@ impl SupervisorInner {
+         Some(crate::model::GripperZeroObservation {
+             state,
+             j7,
++            encoder_turns: index.map(|(turns, _)| turns),
+             offset_rad,
+         })
+     }
+@@ -3207,6 +3276,65 @@ impl SupervisorInner {
+         self.safety.trigger_fault_coded(FaultCode::ServoNoBrake, reason);
+     }
+ 
++    fn guarded_gripper_index(&self) -> Option<usize> {
++        self.config.gripper_policy.as_ref()?.closing_guard?;
++        self.config.gripper_index()
++    }
++
++    fn fresh_gripper_feedback(&self, i: usize) -> bool {
++        self.feedback_numeric_valid && self.measured_positions[i].is_finite() && self.torques[i].is_finite()
++            && self.driver.as_ref().is_none_or(|d| d.lock().is_ok_and(|drv| {
++                drv.capabilities().torque_feedback && drv.is_feedback_valid() &&
++                drv.feedback_ages().get(i).copied().flatten().is_some_and(|age| age <= Duration::from_millis(100))
++            }))
++    }
++
++    fn check_gripper_release_for_park(&self) -> Result<(), MotionError> {
++        let Some(i) = self.guarded_gripper_index() else { return Ok(()) };
++        let policy = self.config.gripper_policy.as_ref().unwrap();
++        let guard = policy.closing_guard.unwrap();
++        if !self.fresh_gripper_feedback(i) || self.closing_guard_cap.is_some()
++            || policy.opening_m(self.measured_positions[i]) < guard.release_opening_m
++            || self.torques[i].abs() >= guard.trip_torque_nm {
++            return Err(MotionError::InvalidCommand("Guarded park requires fresh feedback confirming opened jaws and released load".into()));
++        }
++        Ok(())
++    }
++
++    // Run after ALL reference generators and before either output path. A drop in
++    // torque does not re-arm closure; a measured, unloaded opening must precede it.
++    fn limit_gripper_closure(&mut self) {
++        let Some(i) = self.guarded_gripper_index() else { return };
++        if !self.is_torqued { return; }
++        let policy = self.config.gripper_policy.as_ref().unwrap();
++        let guard = policy.closing_guard.unwrap();
++        let sign = (policy.closed_rad - policy.open_rad).signum();
++        let q = self.measured_positions[i] * sign;
++        if !q.is_finite() { return; } // Invalid numeric hardware states are rejected before bus output.
++        let requested = self.commanded_positions[i] * sign;
++        let fresh = self.fresh_gripper_feedback(i);
++        let overloaded = self.torques[i].abs() >= guard.trip_torque_nm;
++        let closing_stall = self.gripper_stalled && self.gripper_stall_sign * sign > 0.0;
++        let trip = guard.limit_closing_on_torque && overloaded
++            && (requested >= q || self.commanded_velocities[i] * sign > 0.0);
++        if !fresh || closing_stall || trip {
++            self.closing_guard_cap = Some(self.closing_guard_cap.map_or(q, |cap| cap.min(q)));
++        }
++        if let Some(cap) = self.closing_guard_cap {
++            let opening_requested = self.target_positions[i] * sign < cap - 0.001;
++            if fresh && !overloaded && opening_requested && policy.opening_m(sign * q) >= guard.release_opening_m {
++                self.closing_guard_cap = None;
++                return;
++            }
++            let bound = cap.min(q);
++            if requested >= bound || self.commanded_velocities[i] * sign > 0.0 {
++                self.commanded_positions[i] = requested.min(bound) * sign;
++                self.commanded_velocities[i] = (self.commanded_velocities[i] * sign).min(0.0) * sign;
++                self.commanded_accelerations[i] = 0.0;
++            }
++        }
++    }
++
+     /// J7 stall freeze for whole-arm references. A joint quintic (park, home, presets), path or
+     /// replay writes all seven joints each tick; without this a J7 target past an object in the
+     /// jaw is driven at full motor torque (the stall latch alone is overwritten next tick, and
+@@ -3248,6 +3376,7 @@ impl SupervisorInner {
+     /// open [`PARK_RELEASE_OPEN_RAD`] past the contact, then close (stall-protected gripper
+     /// moves), then the unload settle. Returns true while the release owns the tick.
+     fn step_park_release(&mut self) -> bool {
++        if self.guarded_gripper_index().is_some() { return false; }
+         let next = match self.park_release {
+             None if self.park_gripper_contact => ParkRelease::Opening,
+             Some(ParkRelease::Opening) => ParkRelease::Closing,
+@@ -3391,6 +3520,15 @@ impl SupervisorInner {
+                             &states,
+                             loads.as_deref(),
+                         );
++                        // A disabled motor has no active target. Keep its hold in the newly
++                        // verified coordinates ahead of lease acquisition and the enable handshake.
++                        if !self.is_torqued && driver.gripper_encoder_index().is_some_and(|(_, valid)| valid)
++                            && driver.enable_state() == EnableState::Disabled && self.last_can_feedback_instant.is_some() {
++                            let j = 6;
++                            self.commanded_positions[j] = states[j].position;
++                            self.target_positions[j] = states[j].position;
++                            self.commanded_velocities[j] = 0.0;
++                        }
+                     }
+                 }
+                 if let Some(status) = driver.motor_status() {
+@@ -3722,8 +3860,7 @@ impl SupervisorInner {
+                 self.apply_stop_policy(StopPolicy::ThermalTrip);
+             }
+         if self.disable_pending {
+-            let confirmed = self.driver.as_ref().is_none_or(|d| d.lock().is_ok_and(|drv|
+-                drv.is_feedback_valid() && drv.enable_state() == EnableState::Disabled));
++            let confirmed = self.driver.as_ref().is_none_or(|d| d.lock().is_ok_and(|drv| drv.confirmed_disabled()));
+             if confirmed {
+                 self.is_torqued = false;
+                 self.pending_rearm = false;
+@@ -4079,6 +4216,8 @@ impl SupervisorInner {
+             }
+         }
+ 
++        self.limit_gripper_closure();
++
+         for i in 0..self.config.dof {
+             self.commanded_accelerations[i] = if self.safety.state().is_stopped() { 0.0 }
+                 else { (self.commanded_velocities[i] - before_velocities[i]) / servo_dt as f32 };
+@@ -4743,3 +4882,119 @@ impl ArmSupervisor {
+         self.inner.read().await.gripper_calibration_response()
+     }
+ }
++
++#[cfg(test)]
++mod closing_guard_tests {
++    use super::*;
++    use crate::model::GripperClosingGuard;
++
++    fn guarded() -> SupervisorInner {
++        let mut profile = ArmConfig::rebot_dm();
++        profile.gripper_policy.as_mut().unwrap().closing_guard = Some(GripperClosingGuard {
++            limit_closing_on_torque: true, trip_torque_nm: 0.23, release_opening_m: 0.063,
++        });
++        profile.validate().unwrap();
++        let mut arm = SupervisorInner::new(profile);
++        arm.set_torque(true).unwrap();
++        arm
++    }
++
++    #[test]
++    fn first_sample_caps_moving_jaw_without_preload_and_does_not_restart_when_torque_falls() {
++        let mut arm = guarded();
++        // Recorded trip load, in motion, with the controller still requesting closure.
++        arm.measured_positions[6] = -0.91;
++        arm.commanded_positions[6] = -0.885;
++        arm.commanded_velocities[6] = 0.48;
++        arm.torques[6] = -0.23198986;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -0.91);
++        assert_eq!(arm.commanded_velocities[6], 0.);
++        arm.torques[6] = 0.005;
++        for _ in 0..250 {
++            arm.commanded_positions[6] = 0.;
++            arm.limit_gripper_closure();
++            assert_eq!(arm.commanded_positions[6], -0.91);
++        }
++        arm.target_positions[6] = -4.5;
++        arm.commanded_positions[6] = -4.5;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -4.5);
++        assert!(arm.check_gripper_release_for_park().is_err());
++        arm.measured_positions[6] = -4.5;
++        arm.limit_gripper_closure();
++        assert!(arm.check_gripper_release_for_park().is_ok());
++    }
++
++    #[test]
++    fn free_travel_above_release_load_preserves_stall_and_release_interlocks() {
++        let mut arm = guarded();
++        arm.config.gripper_policy.as_mut().unwrap().closing_guard.as_mut().unwrap().limit_closing_on_torque = false;
++        arm.measured_positions[6] = -0.91;
++        arm.commanded_positions[6] = -0.885;
++        arm.commanded_velocities[6] = 0.48;
++        arm.torques[6] = -0.27594662;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -0.885);
++        assert!(arm.closing_guard_cap.is_none());
++        arm.gripper_stalled = true;
++        arm.gripper_stall_sign = 1.0;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -0.91);
++        assert_eq!(arm.commanded_velocities[6], 0.);
++        arm.gripper_stalled = false;
++        arm.torques[6] = 0.01;
++        arm.commanded_positions[6] = 0.;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -0.91);
++
++        arm.target_positions[6] = -4.5;
++        arm.commanded_positions[6] = -4.5;
++        arm.measured_positions[6] = -4.5;
++        arm.torques[6] = -0.27594662;
++        arm.limit_gripper_closure();
++        assert!(arm.check_gripper_release_for_park().is_err());
++        arm.torques[6] = 0.01;
++        arm.limit_gripper_closure();
++        assert!(arm.check_gripper_release_for_park().is_ok());
++        arm.feedback_numeric_valid = false;
++        arm.commanded_positions[6] = -4.4;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -4.5);
++    }
++
++    #[test]
++    fn stale_feedback_and_lease_loss_do_not_advance_a_loaded_arm() {
++        let mut arm = guarded();
++        arm.measured_positions[6] = -1.85;
++        arm.commanded_positions[6] = -1.8;
++        arm.feedback_numeric_valid = false;
++        arm.limit_gripper_closure();
++        assert_eq!(arm.commanded_positions[6], -1.85);
++        arm.feedback_numeric_valid = true;
++        assert!(arm.unload_action().is_err());
++        let home = arm.config.home_positions.clone();
++        assert!(arm.jog_action(home, None, None, "home").is_err());
++        arm.last_heartbeat = Instant::now() - arm.lease_timeout - Duration::from_secs(1);
++        arm.tick(0.02);
++        assert!(arm.safety.state().is_stopped());
++        assert!(!arm.pending_normal_unload);
++        assert_eq!(arm.commanded_positions[6], -1.85);
++    }
++
++    #[test]
++    fn explicit_empty_park_preserves_open_jaw_through_torque_off() {
++        let mut arm = guarded();
++        arm.lease_enabled = false;
++        arm.measured_positions[6] = -4.5;
++        arm.commanded_positions[6] = -4.5;
++        arm.target_positions[6] = -4.5;
++        assert!(arm.unload_action().unwrap().is_some());
++        for _ in 0..1000 {
++            let obs = arm.tick(0.02);
++            assert!((obs.positions[6]+4.5).abs() < 0.001);
++            if !obs.is_torqued { return; }
++        }
++        panic!("Park did not finish");
++    }
++}
+diff --git a/tests/test_damiao_range_check.rs b/tests/test_damiao_range_check.rs
+index 53b21aa..b72725b 100644
+--- a/tests/test_damiao_range_check.rs
++++ b/tests/test_damiao_range_check.rs
+@@ -164,3 +164,83 @@ async fn gravity_comp_needs_a_passed_range_check_and_the_observation_publishes_i
+     assert_eq!(blocker.code, "DRIVER_RANGE_UNVERIFIED");
+     assert_eq!(obs.gravity_comp.blocker.unwrap().code, "DRIVER_RANGE_UNVERIFIED");
+ }
++
++fn cold_hold(mixed: bool, wrong_mode: bool, shifted: bool) -> (DamiaoArmDriver<MockCanTransport>, Vec<f32>) {
++    let mut d = rebot_dm_driver();
++    let park = -3.425_f32;
++    d.set_parked_gripper([0.0; 6], park, [-5.56, 1.534]);
++    d.set_cold_gripper_reference(0.23);
++    for id in 1..=7 {
++        let mode = if wrong_mode && id == 3 { damiao::CTRL_MODE_MIT } else { damiao::CTRL_MODE_POS_VEL };
++        motor(d.can_mut(), id, mode, profile_ranges(id));
++    }
++    d.check_mapping_ranges();
++    let mut positions = Vec::new();
++    for _ in 0..3 {
++        for id in 1..=7 {
++            let mut f = feedback(id, u8::from(!(mixed && id == 2)));
++            let q = if id == 7 && shifted { park + std::f32::consts::TAU }
++                else if id == 7 { park } else if id == 1 { 1.55 } else { 0.05 };
++            let native = ((q + 12.5) * 65535.0 / 25.0).round() as u16;
++            f.data[1..3].copy_from_slice(&native.to_be_bytes());
++            d.can_mut().provide_rx_frame(f);
++        }
++        positions = d.read_joint_states().unwrap().iter().map(|s| s.position).collect();
++    }
++    (d, positions)
++}
++
++#[test]
++fn powered_hold_only_adopts_verified_seven_axis_posvel_without_actuation() {
++    for (mixed, wrong_mode, stale) in [(false, false, false), (true, false, false), (false, true, false), (false, false, true)] {
++        let (mut d, _) = cold_hold(mixed, wrong_mode, false);
++        if stale { std::thread::sleep(Duration::from_millis(260)); }
++        assert_eq!(d.adopt_powered_hold().is_ok(), !mixed && !wrong_mode && !stale);
++        assert!(d.can_mut().take_tx_frames().iter().all(|f| f.id == 0x7ff
++            && (f.data[2] == damiao::REG_READ || f.data[2] == 0xcc)));
++    }
++}
++
++#[tokio::test]
++async fn cold_grasp_hold_seeds_all_targets_including_jaw_from_actual_encoders() {
++    for shifted in [false, true] {
++        let (d, q) = cold_hold(false, false, shifted);
++        assert_eq!(d.gripper_encoder_index(), Some((i8::from(shifted), true)));
++        assert!((q[6] + 3.425).abs() < 0.002);
++        let mut config = ArmConfig::rebot_dm();
++        let p = config.gripper_policy.as_mut().unwrap();
++        p.closing_guard = Some(armd::model::GripperClosingGuard {
++            limit_closing_on_torque: true, trip_torque_nm: 0.23, release_opening_m: 0.04,
++        });
++        let sup = ArmSupervisor::new(config);
++        sup.set_driver(Box::new(d)).await;
++        let mut arm = sup.inner().write().await;
++        arm.commanded_positions[6] = 0.7;
++        arm.target_positions[6] = 0.7;
++        let mut wrong = q.clone();
++        wrong[2] += 0.1;
++        assert!(arm.adopt_powered_hold(&wrong).is_err());
++        assert!(!arm.is_torqued);
++        assert!(arm.adopt_powered_hold(&q).is_ok());
++        assert_eq!(arm.commanded_positions, q);
++        assert_eq!(arm.target_positions, q);
++        assert!(arm.is_torqued);
++        assert!(arm.adopt_powered_hold(&q).is_err());
++    }
++}
++
++
++#[test]
++fn late_driver_power_can_finish_identification_using_only_register_reads() {
++    let mut d = rebot_dm_driver();
++    assert_eq!(d.check_mapping_ranges().status, RangeCheckStatus::Unverified);
++    for id in 1..=7 { motor(d.can_mut(), id, damiao::CTRL_MODE_POS_VEL, profile_ranges(id)); }
++    d.refresh_startup_ranges().unwrap();
++    assert_eq!(d.range_check().unwrap().status, RangeCheckStatus::Passed);
++    assert!(d.can_mut().take_tx_frames().iter().all(|f| f.id == 0x7ff
++        && (f.data[2] == damiao::REG_READ || f.data[2] == 0xcc)));
++    d.set_torque(true).unwrap();
++    d.can_mut().take_tx_frames();
++    assert!(d.refresh_startup_ranges().is_err());
++    assert!(d.can_mut().take_tx_frames().is_empty());
++}
+diff --git a/tests/test_damiao_smoothness.rs b/tests/test_damiao_smoothness.rs
+index c075148..b86cc1b 100644
+--- a/tests/test_damiao_smoothness.rs
++++ b/tests/test_damiao_smoothness.rs
+@@ -248,3 +248,151 @@ fn all_motors_reporting_disabled_override_cached_enable_flag() {
+     driver.read_joint_states().unwrap();
+     assert_eq!(driver.enable_state(), EnableState::Disabled);
+ }
++
++fn parked_samples(driver: &mut DamiaoArmDriver<MockCanTransport>, raw: f32, state: u8, j1: f32) -> f32 {
++    let frames: Vec<_> = (1..=7).map(|id| {
++        let mut f = feedback_frame(id, state, if id == 7 { raw } else if id == 1 { j1 } else { 0.0 });
++        f.data[3..6].copy_from_slice(&[0x80, 0x08, 0x00]); // stationary, unloaded
++        f
++    }).collect();
++    driver.can_mut().provide_rx_frames(&frames);
++    driver.read_joint_states().unwrap()[6].position
++}
++
++#[test]
++fn cold_open_reference_allows_a_checked_transfer_from_an_offset_pose() {
++    let mut d = DamiaoArmDriver::new(MockCanTransport::new(), (1..=7).collect());
++    let park = -3.4247806;
++    let raw = 2.8589687;
++    d.set_parked_gripper([0.0; 6], park, [-5.565957, 1.534043]);
++    d.set_cold_gripper_reference(0.23);
++    for _ in 0..2 { parked_samples(&mut d, raw, 0, 0.062); }
++    for _ in 0..5 { d.read_joint_states().unwrap(); }
++    assert_eq!(d.gripper_encoder_index(), Some((0, false)));
++    let angle = parked_samples(&mut d, raw, 0, 0.062);
++    assert!((angle - park).abs() < 0.002);
++    assert_eq!(d.gripper_encoder_index(), Some((1, true)));
++    assert_eq!(d.enable_state(), EnableState::Disabled);
++    assert!(d.can_mut().take_tx_frames().iter().all(|f| f.id == 0x7ff));
++
++    // The six arm axes can target support while J7 holds its native position.
++    let mut target = vec![JointTarget::position(0.0); 7];
++    target[6].position = angle;
++    d.write_joint_targets(&target).unwrap();
++    let tx = d.can_mut().take_tx_frames();
++    assert_eq!(tx.len(), 7);
++    assert!((f32::from_le_bytes(tx[6].data[..4].try_into().unwrap()) - raw).abs() < 0.002);
++    for _ in 0..5 { parked_samples(&mut d, park, 0, 0.062); }
++    assert_eq!(d.gripper_encoder_index(), Some((1, false)), "in-service discontinuity needs the established park check");
++}
++
++#[test]
++fn cold_reference_rejects_ambiguous_turns_load_and_previously_enabled_drives() {
++    let park = -3.425;
++    let raw = park + std::f32::consts::TAU;
++    for (bounds, loaded, enabled) in [([-10.0, 1.53], false, false), ([-5.56, 1.53], true, false),
++                                      ([-5.56, 1.53], false, true)] {
++        let mut d = DamiaoArmDriver::new(MockCanTransport::new(), (1..=7).collect());
++        d.set_parked_gripper([0.0; 6], park, bounds);
++        d.set_cold_gripper_reference(0.23);
++        for sample in 0..6 {
++            for id in 1..=7 {
++                let mut f = feedback_frame(id, u8::from(enabled && sample == 1), if id == 7 { raw } else { 0.07 });
++                f.data[3..6].copy_from_slice(&[0x80, 0x08, 0x00]);
++                if id == 7 && loaded { f.data[5] = 0xe0; }
++                d.can_mut().provide_rx_frame(f);
++            }
++            d.read_joint_states().unwrap();
++        }
++        assert_eq!(d.gripper_encoder_index(), Some((0, false)));
++        assert!(!d.is_feedback_valid());
++    }
++}
++
++#[test]
++fn j7_reindexes_only_at_disabled_park_and_sends_native_targets() {
++    let mut d = DamiaoArmDriver::new(MockCanTransport::new(), (1..=7).collect());
++    let park = -3.425;
++    let raw = park + std::f32::consts::TAU;
++    d.set_parked_gripper([0.0; 6], park, [-5.56, 1.534]);
++    for (state, j1, j7) in [(1, 0.0, raw), (0, 0.1, raw), (0, 0.0, raw+0.1)] {
++        for _ in 0..4 { parked_samples(&mut d, j7, state, j1); }
++        assert_eq!(d.gripper_encoder_index(), Some((0, false)));
++        assert!(!d.is_feedback_valid());
++        assert!(d.write_joint_targets(&vec![JointTarget::position(0.0);7]).is_err());
++    }
++    parked_samples(&mut d, raw, 0, 0.0);
++    for _ in 0..6 { d.read_joint_states().unwrap(); }
++    assert_eq!(d.gripper_encoder_index(), Some((0, false)));
++    parked_samples(&mut d, raw, 0, 0.0);
++    assert!((parked_samples(&mut d, raw, 0, 0.0) - park).abs() < 0.001);
++    assert_eq!(d.gripper_encoder_index(), Some((1, true)));
++    let mut target = vec![JointTarget::position(0.05); 7];
++    target[6].position = park + 0.05;
++    d.can_mut().take_tx_frames();
++    d.write_joint_targets(&target).unwrap();
++    let tx = d.can_mut().take_tx_frames();
++    assert_eq!(tx.len(), 7);
++    for (i, f) in tx.iter().enumerate() {
++        let sent = f32::from_le_bytes(f.data[0..4].try_into().unwrap());
++        let expected = if i == 6 { raw + 0.05 } else { 0.05 };
++        assert!((sent - expected).abs() < 1e-5);
++    }
++    target[6].position = 1.60;
++    assert!(d.write_joint_targets(&target).is_err());
++    // A whole turn appearing during motion cannot change the index or emit targets.
++    parked_samples(&mut d, park, 1, 0.0);
++    assert_eq!(d.gripper_encoder_index(), Some((1, false)));
++    for _ in 0..3 { parked_samples(&mut d, park, 0, 0.0); }
++    assert_eq!(d.gripper_encoder_index(), Some((0, true)));
++}
++
++#[tokio::test]
++async fn cold_mount_never_seeds_braking_from_an_unresolved_native_angle() {
++    use armd::{model::ArmConfig, safety::SafetyState, supervisor::ArmSupervisor};
++    let mut cfg = ArmConfig::rebot_dm();
++    cfg.home_positions.fill(0.0);
++    let mut d = DamiaoArmDriver::new(MockCanTransport::new(), (1..=7).collect());
++    d.set_parked_gripper([0.0; 6], -3.425, [-5.56, 1.534]);
++    parked_samples(&mut d, -3.425 + std::f32::consts::TAU, 0, 0.0);
++    let sup = ArmSupervisor::new(cfg);
++    sup.set_driver(Box::new(d)).await;
++    let obs = sup.tick(0.02).await;
++    assert_eq!(obs.safety_state, SafetyState::Idle);
++    assert!(!obs.is_torqued);
++    assert_eq!(obs.gripper_zero.unwrap().state, "index_unresolved");
++    assert!(!obs.feedback_valid);
++    assert!(obs.gripper.is_none());
++    assert!(obs.commanded_positions[6].abs() < 0.01);
++}
++
++#[test]
++fn lost_j7_index_preserves_bus_fault_but_recognizes_physical_torque_off() {
++    use armd::{model::ArmConfig, safety::{FaultReason, SafetyState}, supervisor::SupervisorInner};
++
++    let mut d = DamiaoArmDriver::new(MockCanTransport::new(), (1..=7).collect());
++    d.set_parked_gripper([0.0; 6], -3.425, [-5.56, 1.534]);
++    assert!(!d.confirmed_disabled());
++    parked_samples(&mut d, -3.425, 1, 0.0);
++    d.set_torque_flag(true);
++    parked_samples(&mut d, 0.934, 1, 0.0);
++    assert!(!d.is_feedback_valid());
++    assert!(!d.confirmed_disabled());
++    parked_samples(&mut d, 0.934, 0, 0.0);
++    assert!(d.confirmed_disabled());
++    thread::sleep(Duration::from_millis(260));
++    assert!(!d.confirmed_disabled());
++    parked_samples(&mut d, 0.934, 0, 0.0);
++    let mut inner = SupervisorInner::new(ArmConfig::rebot_dm()).with_driver(Box::new(d));
++    inner.is_torqued = true;
++    inner.safety.trigger_fault(FaultReason::BusLoss);
++    let obs = inner.tick(0.02);
++    assert_eq!(obs.safety_state, SafetyState::Fault(FaultReason::BusLoss));
++    assert_eq!(obs.enable_state, EnableState::Disabled);
++    assert!(!obs.is_torqued);
++    assert!(inner.shutdown_ready());
++    assert!(!obs.feedback_valid);
++    assert!(obs.gripper.is_none());
++    assert!(inner.clear_fault().is_err());
++    assert!(inner.set_torque(true).is_err());
++}
+diff --git a/tests/test_stage1a_so_arm101.rs b/tests/test_stage1a_so_arm101.rs
+index 4c79240..136360a 100644
+--- a/tests/test_stage1a_so_arm101.rs
++++ b/tests/test_stage1a_so_arm101.rs
+@@ -48,6 +48,8 @@ fn so_arm101_config() -> ArmConfig {
+     c.home_positions = vec![0.0; 6];
+     c.gripper_joint = Some(5);
+     c.gripper_policy = Some(GripperPolicy {
++        parked_encoder_rad: None,
++        closing_guard: None,
+         closed_rad: 0.0,
+         open_rad: 1.0,
+         holding_gap_rad: 0.05,
